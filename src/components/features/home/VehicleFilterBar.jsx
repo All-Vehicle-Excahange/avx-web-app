@@ -603,6 +603,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
   const brandInputRef = useRef(null);
   const locationInputRef = useRef(null);
   const searchTimerRef = useRef(null);
+  const popularCitiesRef = useRef([]);
   const mobileTriggerRef = useRef(null);
   const isFirstRender = useRef(true);
   const isConsultFirstRender = useRef(true);
@@ -714,6 +715,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     try {
       const res = await getPopularCityAndState();
       if (res?.data && Array.isArray(res.data)) {
+        popularCitiesRef.current = res.data;
         setLocationSuggestions(res.data);
       }
     } catch (err) {
@@ -721,9 +723,26 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     }
   };
 
+  const resetToPopularCities = () => {
+    if (popularCitiesRef.current && popularCitiesRef.current.length > 0) {
+      setLocationSuggestions(popularCitiesRef.current);
+    } else {
+      fetchPopularCities();
+    }
+  };
+
+  const handleClearLocation = (e) => {
+    if (e) e.stopPropagation();
+    setLocation("");
+    setCityId(null);
+    setStateId(null);
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    resetToPopularCities();
+  };
+
   const searchCities = async (term) => {
     if (!term || term.trim().length < 2) {
-      fetchPopularCities();
+      resetToPopularCities();
       return;
     }
     setIsSearchingCities(true);
@@ -769,7 +788,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     setStateId(null);
 
     if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
-    searchTimerRef.current = setTimeout(() => searchCities(val), 350);
+    if (!val || val.trim().length < 2) {
+      resetToPopularCities();
+    } else {
+      searchTimerRef.current = setTimeout(() => searchCities(val), 350);
+    }
   };
 
   useEffect(() => {
@@ -805,6 +828,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
       setLocation("");
       setCityId(null);
       setStateId(null);
+      resetToPopularCities();
       return;
     }
     if (val.startsWith("state-")) {
@@ -896,6 +920,9 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
       containerRef.current.scrollLeft = 0;
     }
     if (tabName === "location") {
+      if (!location || location.trim().length < 2) {
+        resetToPopularCities();
+      }
       setTimeout(() => locationInputRef.current?.focus({ preventScroll: true }), 50);
     }
     if (tabName === "brand") {
@@ -1667,12 +1694,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           <span className="text-xs font-semibold text-white/50">Location</span>
                           {location && (
                             <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLocation("");
-                                setCityId(null);
-                                setStateId(null);
-                              }}
+                              onClick={handleClearLocation}
                               className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
                             >
                               Clear
@@ -1695,6 +1717,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                                     setCityId(item.cityId);
                                     setStateId(item.stateId);
                                   }
+                                  resetToPopularCities();
                                   openNextAvailableTab("location");
                                 }}
                                 className="flex items-center justify-between gap-4 py-2 px-3 hover:bg-white/10 rounded-lg text-left cursor-pointer"
@@ -1996,12 +2019,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           <span className="text-xs font-semibold text-white/50">Location</span>
                           {location && (
                             <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLocation("");
-                                setCityId(null);
-                                setStateId(null);
-                              }}
+                              onClick={handleClearLocation}
                               className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
                             >
                               Clear
@@ -2024,6 +2042,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                                     setCityId(item.cityId);
                                     setStateId(item.stateId);
                                   }
+                                  resetToPopularCities();
                                   openNextAvailableTab("location");
                                 }}
                                 className="flex items-center justify-between gap-4 py-2 px-3 hover:bg-white/10 rounded-lg text-left cursor-pointer"
@@ -2345,7 +2364,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           </div>
         </div>
 
-        {/* VEHICLE TOOLS & SERVICES (SEPARATE SECTION BELOW FILTER CARD) */}
+        {/* VEHICLE TOOLS & SERVICES (DESKTOP VERSION: SEPARATE SECTION BELOW FILTER CARD WITH MT-7) */}
         <div id="vehicle-tools-section" className="w-full mt-7 select-none relative z-10">
           <div className="flex items-center justify-between w-full mb-3.5 px-1">
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
@@ -2464,36 +2483,147 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           </div>
         </div>
       </div>
-      {/* MOBILE FILTER SEARCH BAR */}
+
+      {/* MOBILE-ONLY SECTION (< lg): VEHICLE TOOLS ON TOP, SEARCH BAR ON BOTTOM */}
+      <div className="lg:hidden w-full max-w-md mx-auto px-1 z-20">
+        {/* VEHICLE TOOLS & SERVICES (COMPACT ONE-FOLD UI) */}
+        <div id="mobile-vehicle-tools-section" className="w-full select-none relative z-10 mb-[72px]">
+          <div className="flex items-center justify-between w-full mb-1.5 px-1">
+            <h3 className="text-xs font-bold text-white font-primary tracking-tight">
+              Vehicle Tools &amp; Services
+            </h3>
+            <span className="text-[11px] text-white/50 font-medium hidden sm:inline">
+              Quick and reliable checks for your vehicle, all in one place.
+            </span>
+          </div>
+
+          {/* 6 Compact Squircle Service Cards */}
+          <div className="grid grid-cols-3 gap-1.5 w-full">
+            <Link
+              href="/vehicle-tools/e-challan-check"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-fourth/15 text-fourth shrink-0">
+                <FileText className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">E-Challan</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/rc-details"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-indigo-500/15 text-indigo-400 shrink-0">
+                <CreditCard className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">RC</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Details</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/finance-check"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-cyan-500/15 text-cyan-400 shrink-0">
+                <Landmark className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">Finance</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/insurance-check"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-sky-500/15 text-sky-400 shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">Insurance</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/puc-fitness-check"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-emerald-500/15 text-emerald-400 shrink-0">
+                <Leaf className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">PUC &amp;</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Fitness</span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/used-vehicle-valuation"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+            >
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-amber-500/15 text-amber-400 shrink-0">
+                <TrendingUp className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[10px] font-bold text-white truncate">Valuation</span>
+                <span className="text-[9px] font-medium text-white/70 truncate">Vehicle</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* MOBILE FIXED FLOATING/MORPHING SEARCH BAR (SMOOTHLY SWIPES TO RIGHT-SIDE ICON ON SCROLL) */}
       <div
         ref={mobileTriggerRef}
-        className={`lg:hidden fixed z-40 transition-all duration-500 ease-in-out ${isScrolled
-          ? "bottom-4 right-4 w-14"
-          : "bottom-4 right-4 w-[calc(100%-2rem)] md:right-[calc(50%-14rem)] md:w-[28rem]"
-          }`}
+        className={`lg:hidden fixed z-40 transition-all duration-500 ease-in-out ${
+          isScrolled
+            ? "bottom-4 right-4 w-14 h-14"
+            : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
+        }`}
       >
-        <div className="relative">
-          <button
-            onClick={() => {
-              setMobileOpen(true);
-              setActiveTab("location");
-            }}
-            className={`w-full flex items-center justify-center transition-all duration-500 ease-in-out cursor-pointer whitespace-nowrap overflow-hidden rounded-full ${isScrolled
-              ? "h-14 bg-fourth shadow-lg"
-              : "h-14 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)]"
-              }`}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(true);
+            setActiveTab("location");
+          }}
+          className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${
+            isScrolled
+              ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
+              : "bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)] pl-5 pr-2"
+          }`}
+          aria-label="Search vehicles"
+        >
+          {/* Text: collapses width and fades out smoothly on scroll */}
+          <span
+            className={`font-medium text-white text-sm sm:text-base tracking-wide transition-all duration-500 ease-in-out whitespace-nowrap overflow-hidden ${
+              isScrolled
+                ? "max-w-0 opacity-0 pointer-events-none"
+                : "max-w-[220px] opacity-100"
+            }`}
           >
-            <Search size={22} className="text-white shrink-0" />
-            <span
-              className={`font-medium text-white transition-all duration-500 ease-in-out overflow-hidden ${isScrolled
-                ? "max-w-0 opacity-0 ml-0 pointer-events-none"
-                : "max-w-[150px] opacity-100 ml-2"
-                }`}
-            >
-              Start your search
-            </span>
-          </button>
-        </div>
+            Start your search
+          </span>
+
+          {/* Search Icon Container: only icon is bg-fourth, fills w-14 when scrolled */}
+          <div
+            className={`flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${
+              isScrolled
+                ? "w-full h-full bg-transparent text-white"
+                : "w-10 h-10 rounded-full bg-fourth text-white shadow-md shadow-fourth/30 group-hover:scale-105"
+            }`}
+          >
+            <Search size={isScrolled ? 22 : 18} className="text-white shrink-0" />
+          </div>
+        </button>
       </div>
 
       {/* MOBILE FULLSCREEN DRAWER -> NOW A PROPER MODAL BOX */}
@@ -2594,55 +2724,6 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             </button>
           </div>
 
-          {/* Quick Vehicle Tools strip in Mobile */}
-          <div className="px-5 py-2.5 bg-white/5 border-b border-white/5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-semibold text-white/50 uppercase tracking-wider shrink-0">
-              Checks:
-            </span>
-            <Link
-              href="/vehicle-tools/e-challan-check"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold shrink-0"
-            >
-              E-Challan
-            </Link>
-            <Link
-              href="/vehicle-tools/rc-details"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold shrink-0"
-            >
-              RC Details
-            </Link>
-            <Link
-              href="/vehicle-tools/finance-check"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold shrink-0"
-            >
-              Finance
-            </Link>
-            <Link
-              href="/vehicle-tools/insurance-check"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-semibold shrink-0"
-            >
-              Insurance
-            </Link>
-            <Link
-              href="/vehicle-tools/puc-fitness-check"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold shrink-0"
-            >
-              PUC
-            </Link>
-            <Link
-              href="/vehicle-tools/used-vehicle-valuation"
-              onClick={() => setMobileOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold shrink-0"
-            >
-              Valuation
-            </Link>
-          </div>
-
           {/* Popular Brands */}
           <div className="px-5 mt-4">
             <div className="flex items-center gap-2 mb-2">
@@ -2728,100 +2809,100 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             />
           </div>
 
-          {/* Vehicle Type */}
-          <div className="px-5 mt-5">
-            <label className="block text-sm font-semibold text-white/90 mb-3">
-              Vehicle Type
-            </label>
-            <div className="grid grid-cols-2 gap-3.5">
-              {/* 2 Wheeler Card */}
-              <button
-                type="button"
-                onClick={() => {
-                  setVehicleType((prev) => (prev === "2 Wheeler" ? "" : "2 Wheeler"));
-                  setVehicleTypeError(false);
-                  setFuelType("");
-                  setBodyType("");
-                }}
-                className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "2 Wheeler"
-                  ? "border-blue-500 bg-blue-500/10 text-white"
-                  : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
-                  }`}
-              >
-                <div className="flex items-center justify-between w-full">
-                  <div
-                    className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "2 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
-                  >
-                    <Bike className="w-5 h-5" />
-                  </div>
-                  <span
-                    className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "2 Wheeler"
-                      ? "border-blue-500 bg-blue-500"
-                      : "border-neutral-700"
-                      }`}
-                  >
-                    {vehicleType === "2 Wheeler" && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                    )}
-                  </span>
-                </div>
-                <span className="text-[15px] font-bold mt-4 leading-tight">
-                  2 Wheeler
-                </span>
-                <span className="text-[11px] text-gray-500 mt-1">
-                  Bike • Scooter
-                </span>
-              </button>
-
-              {/* 4 Wheeler Card */}
-              <button
-                type="button"
-                onClick={() => {
-                  setVehicleType((prev) => (prev === "4 Wheeler" ? "" : "4 Wheeler"));
-                  setVehicleTypeError(false);
-                  setFuelType("");
-                  setBodyType("");
-                }}
-                className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "4 Wheeler"
-                  ? "border-blue-500 bg-blue-500/10 text-white"
-                  : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
-                  }`}
-              >
-                <div className="flex items-center justify-between w-full">
-                  <div
-                    className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "4 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
-                  >
-                    <Car className="w-5 h-5" />
-                  </div>
-                  <span
-                    className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "4 Wheeler"
-                      ? "border-blue-500 bg-blue-500"
-                      : "border-neutral-700"
-                      }`}
-                  >
-                    {vehicleType === "4 Wheeler" && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                    )}
-                  </span>
-                </div>
-                <span className="text-[15px] font-bold mt-4 leading-tight">
-                  4 Wheeler
-                </span>
-                <span className="text-[11px] text-gray-500 mt-1">
-                  Cars • SUVs • EV
-                </span>
-              </button>
-            </div>
-            {vehicleTypeError && (
-              <span className="text-xs text-red-500 font-medium mt-1.5 block">
-                * Please select a vehicle type
-              </span>
-            )}
-          </div>
-
           {/* CONDITIONAL SECTIONS */}
           {internalActiveType === "consult" ? (
             <>
+              {/* Vehicle Type (Only for Consultant tab) */}
+              <div className="px-5 mt-5">
+                <label className="block text-sm font-semibold text-white/90 mb-3">
+                  Vehicle Type
+                </label>
+                <div className="grid grid-cols-2 gap-3.5">
+                  {/* 2 Wheeler Card */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVehicleType((prev) => (prev === "2 Wheeler" ? "" : "2 Wheeler"));
+                      setVehicleTypeError(false);
+                      setFuelType("");
+                      setBodyType("");
+                    }}
+                    className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "2 Wheeler"
+                      ? "border-blue-500 bg-blue-500/10 text-white"
+                      : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
+                      }`}
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <div
+                        className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "2 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
+                      >
+                        <Bike className="w-5 h-5" />
+                      </div>
+                      <span
+                        className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "2 Wheeler"
+                          ? "border-blue-500 bg-blue-500"
+                          : "border-neutral-700"
+                          }`}
+                      >
+                        {vehicleType === "2 Wheeler" && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        )}
+                      </span>
+                    </div>
+                    <span className="text-[15px] font-bold mt-4 leading-tight">
+                      2 Wheeler
+                    </span>
+                    <span className="text-[11px] text-gray-500 mt-1">
+                      Bike • Scooter
+                    </span>
+                  </button>
+
+                  {/* 4 Wheeler Card */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVehicleType((prev) => (prev === "4 Wheeler" ? "" : "4 Wheeler"));
+                      setVehicleTypeError(false);
+                      setFuelType("");
+                      setBodyType("");
+                    }}
+                    className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "4 Wheeler"
+                      ? "border-blue-500 bg-blue-500/10 text-white"
+                      : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
+                      }`}
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <div
+                        className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "4 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
+                      >
+                        <Car className="w-5 h-5" />
+                      </div>
+                      <span
+                        className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "4 Wheeler"
+                          ? "border-blue-500 bg-blue-500"
+                          : "border-neutral-700"
+                          }`}
+                      >
+                        {vehicleType === "4 Wheeler" && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        )}
+                      </span>
+                    </div>
+                    <span className="text-[15px] font-bold mt-4 leading-tight">
+                      4 Wheeler
+                    </span>
+                    <span className="text-[11px] text-gray-500 mt-1">
+                      Cars • SUVs • EV
+                    </span>
+                  </button>
+                </div>
+                {vehicleTypeError && (
+                  <span className="text-xs text-red-500 font-medium mt-1.5 block">
+                    * Please select a vehicle type
+                  </span>
+                )}
+              </div>
+
               {/* Consultant Price Range */}
               <div className="px-5 mt-5">
                 <div className="flex justify-between items-center mb-3">
@@ -3048,6 +3129,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 setBodyType("");
                 setBrand("");
                 setLocation("");
+                resetToPopularCities();
                 setBudget("");
                 setPriceRange("");
                 setMinPrice(50000);
