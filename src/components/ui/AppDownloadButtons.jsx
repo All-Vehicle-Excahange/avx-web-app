@@ -39,11 +39,12 @@ export function GooglePlayButton({
   variant = "dark",
   className = "",
   disableRedirect = false,
+  url = PLAY_STORE_URL,
   onClick,
   ...props
 }) {
   const baseClass = getButtonBaseClass(variant);
-  const handleDefaultClick = useDownloadClick(PLAY_STORE_URL, disableRedirect);
+  const handleDefaultClick = useDownloadClick(url, disableRedirect);
 
   const handleClick = (e) => {
     if (onClick) {
@@ -95,11 +96,12 @@ export function AppStoreButton({
   variant = "dark",
   className = "",
   disableRedirect = false,
+  url = APP_STORE_URL,
   onClick,
   ...props
 }) {
   const baseClass = getButtonBaseClass(variant);
-  const handleDefaultClick = useDownloadClick(APP_STORE_URL, disableRedirect);
+  const handleDefaultClick = useDownloadClick(url, disableRedirect);
 
   const handleClick = (e) => {
     if (onClick) {
@@ -143,6 +145,8 @@ export default function AppDownloadButtons({
   className = "",
   buttonClassName = "",
   disableRedirect = false,
+  playStoreUrl = PLAY_STORE_URL,
+  appStoreUrl = APP_STORE_URL,
   ...props
 }) {
   const directionClass =
@@ -161,11 +165,13 @@ export default function AppDownloadButtons({
         variant={variant}
         className={buttonClassName}
         disableRedirect={disableRedirect}
+        url={playStoreUrl}
       />
       <AppStoreButton
         variant={variant}
         className={buttonClassName}
         disableRedirect={disableRedirect}
+        url={appStoreUrl}
       />
     </div>
   );

@@ -141,15 +141,63 @@ export default function HamburgerDrawer({ open, onClose }) {
                 </div>
               </div>
 
-              {/* BUYER TOOLS */}
+              {/* VEHICLE TOOLS & CHECKS */}
               <div>
                 <span className="text-[11px] uppercase font-black tracking-widest text-primary/50 mb-3.5 block">
-                  BUYER TOOLS
+                  VEHICLE TOOLS &amp; CHECKS
                 </span>
                 <div className="space-y-2 flex flex-col">
                   <TabItem
+                    id="e-challan"
+                    label="E-Challan Check"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/e-challan-check"
+                    onClose={onClose}
+                  />
+                  <TabItem
+                    id="rc-details"
+                    label="RC Details Lookup"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/rc-details"
+                    onClose={onClose}
+                  />
+                  <TabItem
+                    id="finance-check"
+                    label="Vehicle Finance Check"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/finance-check"
+                    onClose={onClose}
+                  />
+                  <TabItem
+                    id="insurance-check"
+                    label="Insurance Validity"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/insurance-check"
+                    onClose={onClose}
+                  />
+                  <TabItem
+                    id="puc-fitness"
+                    label="PUC &amp; Fitness Check"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/puc-fitness-check"
+                    onClose={onClose}
+                  />
+                  <TabItem
+                    id="valuation"
+                    label="Used Vehicle Valuation"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools/used-vehicle-valuation"
+                    onClose={onClose}
+                  />
+                  <TabItem
                     id="wishlist"
-                    label="Wishlist"
+                    label="Saved Wishlist"
                     hoveredTab={hoveredTab}
                     setHoveredTab={setHoveredTab}
                     href="/user/details/wishlist"

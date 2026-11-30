@@ -2,7 +2,7 @@
 import { useState } from "react";
 import StickyHeroNavbar from "./StickyHeroNavbar";
 import VehicleFilterBar from "./VehicleFilterBar";
-import { Car, User2 } from "lucide-react";
+import { Car, ShieldCheck, CheckCircle2, Headphones } from "lucide-react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
@@ -23,13 +23,17 @@ export default function HeroSection() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   return (
-    <section className="relative h-screen w-full">
-      {/* Swiper Background */}
-      <div className="absolute inset-0 w-full h-full z-0">
+    <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-x-clip overflow-y-visible bg-linear-to-b from-[#15161a] via-[#101114] to-[#0b0c0e]">
+      {/* Top Banner Carousel - Clean normal image on mobile, dark gradient on desktop */}
+      <div
+        className="absolute top-0 inset-x-0 h-full sm:h-[75%] lg:h-[78%] z-0 overflow-hidden pointer-events-none [mask-image:none] sm:[mask-image:linear-gradient(to_bottom,#000_0%,#000_84%,rgba(0,0,0,0)_100%)] [webkit-mask-image:none] sm:[webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_84%,rgba(0,0,0,0)_100%)]"
+      >
         <Swiper
           modules={[Autoplay, EffectFade]}
           effect="fade"
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          fadeEffect={{ crossFade: true }}
+          speed={1200}
+          autoplay={{ delay: 3500, disableOnInteraction: false }}
           loop={true}
           allowTouchMove={false}
           className="w-full h-full"
@@ -37,91 +41,71 @@ export default function HeroSection() {
         >
           {slidesData.map((slide, index) => (
             <SwiperSlide key={slide.id}>
-              {/* Desktop Image */}
-              <Image
-                src={`/${slide.id}.webp`}
-                fill
-                className="hidden md:block w-full h-full object-cover"
-                alt={`Hero background ${slide.title}`}
-                priority={index === 0}
-              />
-              {/* Mobile Image */}
-              <Image
-                src={`/sm${slide.id}.webp`}
-                fill
-                className="block md:hidden w-full h-full object-cover"
-                alt={`Hero background mobile ${slide.title}`}
-                priority={index === 0}
-              />
+              {/* Responsive Hero Banner Image: Mobile (< sm) uses new-mobile-*.webp, Desktop (>= sm) uses new*.webp */}
+              <div className="block sm:hidden w-full h-full relative">
+                <Image
+                  src={`/new-mobile-${slide.id}.webp`}
+                  fill
+                  className="w-full h-full object-cover transition-opacity duration-1000 object-top"
+                  alt={`Hero mobile background ${slide.id}`}
+                  priority={index === 0}
+                />
+              </div>
+              <div className="hidden sm:block w-full h-full relative">
+                <Image
+                  src={`/new${slide.id}.webp`}
+                  fill
+                  className="w-full h-full object-cover transition-opacity duration-1000"
+                  alt={`Hero background ${slide.id}`}
+                  priority={index === 0}
+                />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {/* Normal uniform dark overlay across whole image - ensures text contrast on mobile & desktop */}
+        <div className="absolute inset-0 bg-black/35 z-1" />
+        <div className="hidden md:block absolute inset-0 bg-linear-to-r from-black/85 via-black/40 to-transparent z-1" />
+        
+        {/* Desktop-only black gradient fade effect at bottom of banner */}
+        <div className="hidden sm:block absolute inset-x-0 bottom-0 sm:h-28 bg-linear-to-b from-transparent to-[#101114] z-1" />
       </div>
 
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/45 z-0" />
-
-      {/*  TOP GRADIENT SCRIM (KEY FIX) */}
-      <div className="absolute top-0 left-0 right-0 h-32 z-1 bg-linear-to-b from-black/70 via-black/40 to-transparent" />
+      {/* TOP GRADIENT SCRIM - provides clear contrast for navbar and heading */}
+      <div className="absolute top-0 left-0 right-0 h-40 sm:h-32 z-1 bg-linear-to-b from-black/60 via-black/20 to-transparent pointer-events-none" />
 
       {/* Navbar */}
       <StickyHeroNavbar onScrollChange={setCollapsed} />
 
-      {/* Hero Content */}
-      <div
-        className={`relative z-10 flex flex-col items-center justify-center h-full transition-opacity duration-300 ${collapsed ? "opacity-0" : "opacity-100"
-          }`}
-      >
-        <div className="text-center max-w-3xl px-4 select-none flex flex-col items-center gap-2 mb-4 animate-fade-up h-auto justify-center lg:-mt-32">
-          <span className="text-xs text-fourth md:text-sm uppercase tracking-[0.3em]  font-semibold drop-shadow-md">
-            One Ecosystem. Every Side.
-          </span>
-          <h1 className="text-3xl md:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black text-white  w-full max-w-5xl tracking-tight drop-shadow-xl font-primary transition-all duration-300">
-            <span className="block md:inline text-primary mb-1 md:mb-0">{slidesData[activeSlideIndex].prefix}</span>
-            <span className="hidden md:inline"> </span>
-            <span className="block md:inline text-3xl md:text-3xl lg:text-3xl xl:text-4xl 2xl:text-5xl">{slidesData[activeSlideIndex].text}</span>
+      {/* Hero Content Fold - Left-Aligned Content at Top, Filter Bar on Clean Gradient Below */}
+      <div className="relative z-10 w-full flex-1 flex flex-col justify-between items-center pt-24 sm:pt-28 lg:pt-28 pb-8 sm:pb-12 lg:pb-12 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto overflow-visible">
+        {/* Left-Aligned Hero Content (Headline, Subtitle, Trust Badges) - shifted down on mobile */}
+        <div className="w-full flex flex-col items-start text-left select-none mt-14 sm:mt-14 lg:mt-20 xl:mt-24 mb-4 sm:mb-6 lg:mb-8">
+          {/* Badge */}
+          {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[11px] sm:text-xs font-semibold text-white/90 shadow-sm mb-3 sm:mb-4">
+            <Car className="w-3.5 h-3.5 text-fourth" />
+            <span>India&apos;s Used Vehicle Platform</span>
+          </div> */}
+
+          {/* Main Headline */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold text-white tracking-tight leading-[1.12] drop-shadow-2xl font-primary mb-3 sm:mb-4">
+            Buy & Sell Vehicles <br />
+            <span className="text-fourth">with Confidence .</span>
           </h1>
-          <p className="text-base md:text-base lg:text-base xl:text-lg 2xl:text-xl text-white/80 font-medium tracking-wide drop-shadow-md transition-all duration-300">
-            One trusted marketplace.
+
+          {/* Marketplace Subtitle */}
+          <p className="text-xs sm:text-sm md:text-base text-white/85 font-medium max-w-xl leading-relaxed drop-shadow-md mb-5 sm:mb-6">
+            Explore verified used cars, bikes and trusted vehicle consultants. Compare vehicles, connect with sellers and get complete vehicle support all in one place.
           </p>
+
         </div>
 
+        {/* Filter Bar & Vehicle Tools Section - Positioned on the dark gradient */}
+        <div className="w-full max-w-[1400px] mt-auto mb-4 sm:mb-6 lg:mb-8">
+          <VehicleFilterBar />
+        </div>
       </div>
-
-      {/* Tab Links with Bottom Border */}
-      <div className={`absolute bottom-[calc(20vh+5.5rem)] left-1/2 -translate-x-1/2 z-40 hidden lg:flex items-center gap-8 select-none transition-opacity duration-300 ${collapsed ? "opacity-0" : "opacity-100"}`}>
-        <button
-          onClick={() => setActiveTab("vehicles")}
-          className={`flex items-center gap-2 pb-2 border-b-2 transition-all duration-300 cursor-pointer ${activeTab === "vehicles"
-            ? "border-primary text-primary font-semibold"
-            : "border-transparent text-primary/60 hover:text-primary hover:border-primary/50"
-            }`}
-        >
-          <Car size={20} />
-          <span className="text-base tracking-wide">Vehicle</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("consult")}
-          className={`flex items-center gap-2 pb-2 border-b-2 transition-all duration-300 cursor-pointer ${activeTab === "consult"
-            ? "border-primary text-primary font-semibold"
-            : "border-transparent text-primary/60 hover:text-primary hover:border-primary/50"
-            }`}
-        >
-          <User2 size={20} />
-          <span className="text-base tracking-wide">Consultant</span>
-        </button>
-      </div>
-
-      {/* Filter Bar – sticks to bottom INSIDE hero */}
-      <div className="absolute -bottom-6 left-0 right-0 z-20">
-        <VehicleFilterBar activeType={activeTab} />
-      </div>
-
-      {/* Scroll Indicator - hints user to scroll */}
-      {/* <div className="absolute bottom-2 left-1/2 scroll-indicator z-20">
-        <ChevronDown className="text-primary/70 w-6 h-6" />
-      </div> */}
     </section>
   );
 }
