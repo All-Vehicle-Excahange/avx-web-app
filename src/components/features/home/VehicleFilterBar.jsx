@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
+import Link from "next/link";
 import {
   Search,
   X,
@@ -17,6 +18,17 @@ import {
   Tag,
   Clock,
   ChevronRight,
+  ChevronDown,
+  Layers,
+  FileText,
+  CreditCard,
+  Landmark,
+  ShieldCheck,
+  Leaf,
+  TrendingUp,
+  Shield,
+  Users,
+  CheckCircle2,
 } from "lucide-react";
 import { useRouter } from "next/router";
 import {
@@ -130,6 +142,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
   const [budget, setBudget] = useState("");
   const [brandOptions, setBrandOptions] = useState([]);
   const [brandSearch, setBrandSearch] = useState("");
+  const [isBrandsLoading, setIsBrandsLoading] = useState(true);
 
   /* ================= RECENT SEARCHES API (NAVBAR EQUIVALENT) ================= */
   const queryClient = useQueryClient();
@@ -588,6 +601,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
   const containerRef = useRef(null);
   const brandInputRef = useRef(null);
+  const locationInputRef = useRef(null);
   const searchTimerRef = useRef(null);
   const mobileTriggerRef = useRef(null);
   const isFirstRender = useRef(true);
@@ -839,6 +853,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     currentFuel = fuelType,
     currentBody = bodyType,
   ) => {
+    setIsBrandsLoading(true);
     try {
       const mappedBodyType =
         vehicleType &&
@@ -866,6 +881,8 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
       }
     } catch (error) {
       console.error("Error fetching brands:", error);
+    } finally {
+      setIsBrandsLoading(false);
     }
   };
 
@@ -875,16 +892,37 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     forceBody = null,
   ) => {
     setActiveTab(tabName);
+    if (containerRef.current) {
+      containerRef.current.scrollLeft = 0;
+    }
+    if (tabName === "location") {
+      setTimeout(() => locationInputRef.current?.focus({ preventScroll: true }), 50);
+    }
     if (tabName === "brand") {
       const f = forceFuel || fuelType;
       const b = forceBody || bodyType;
       fetchBrands(f, b);
-      setTimeout(() => brandInputRef.current?.focus(), 100);
+      setTimeout(() => brandInputRef.current?.focus({ preventScroll: true }), 50);
     }
     if (tabName === "service" && serviceOptions.length === 0) {
       fetchServices();
     }
   };
+
+  useEffect(() => {
+    if (activeTab === "location") {
+      const timer = setTimeout(() => {
+        locationInputRef.current?.focus({ preventScroll: true });
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+    if (activeTab === "brand") {
+      const timer = setTimeout(() => {
+        brandInputRef.current?.focus({ preventScroll: true });
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [activeTab]);
 
   const fetchServices = async () => {
     try {
@@ -946,7 +984,41 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
   const [internalActiveType, setInternalActiveType] = useState(() =>
     getNormalizedType(activeType),
   );
+  const [heroMainTab, setHeroMainTab] = useState(() => {
+    if (activeType?.toLowerCase().startsWith("consult")) return "consult";
+    if (activeType?.toLowerCase().includes("bike") || activeType?.toLowerCase().includes("two")) return "bikes";
+    return "cars";
+  });
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const handleHeroTabSwitch = (tab) => {
+    setHeroMainTab(tab);
+    if (containerRef.current) {
+      containerRef.current.scrollLeft = 0;
+    }
+    if (tab === "cars") {
+      setInternalActiveType("vehicle");
+      setVehicleType("4 Wheeler");
+      setVehicleTypeError(false);
+      setActiveTab(null);
+    } else if (tab === "bikes") {
+      setInternalActiveType("vehicle");
+      setVehicleType("2 Wheeler");
+      setVehicleTypeError(false);
+      setBodyType("");
+      setActiveTab(null);
+    } else if (tab === "consult") {
+      setInternalActiveType("consult");
+      setVehicleTypeError(false);
+      setActiveTab(null);
+      setVehicleType("");
+    } else if (tab === "tools") {
+      const el = document.getElementById("vehicle-tools-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  };
 
   useEffect(() => {
     if (mobileOpen) {
@@ -956,7 +1028,17 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
   // Keep internalActiveType in sync when the parent changes the activeType prop
   useEffect(() => {
-    setInternalActiveType(getNormalizedType(activeType));
+    const norm = getNormalizedType(activeType);
+    setInternalActiveType(norm);
+    if (norm === "consult") {
+      setHeroMainTab("consult");
+      setVehicleType("");
+    } else if (activeType?.toLowerCase().includes("bike") || activeType?.toLowerCase().includes("two")) {
+      setHeroMainTab("bikes");
+      setVehicleType("2 Wheeler");
+    } else if (!vehicleType && heroMainTab !== "consult") {
+      setVehicleType("4 Wheeler");
+    }
   }, [activeType]);
 
   useEffect(() => {
@@ -973,8 +1055,8 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
   const TAB_ORDER =
     internalActiveType === "consult"
-      ? ["location", "vehicle", "priceRange", "service", "availability"]
-      : ["location", "vehicle", "bodyType", "fuel", "brand", "budget"];
+      ? ["location", "vehicleType", "priceRange", "service", "availability"]
+      : ["location", "bodyType", "fuel", "brand", "budget"];
 
   const openNextAvailableTab = (currentTab, latestValue = null) => {
     const currentIndex = TAB_ORDER.indexOf(currentTab);
@@ -1098,10 +1180,10 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
   }, [activeTab, showTypeDropdown]);
 
   const handleSearch = async () => {
-    if (!vehicleType && internalActiveType !== "consult") {
-      setVehicleTypeError(false);
-      handleActiveTabChange("vehicle");
-      return;
+    let effectiveVehicleType = vehicleType;
+    if (!effectiveVehicleType && internalActiveType !== "consult") {
+      effectiveVehicleType = heroMainTab === "bikes" ? "2 Wheeler" : "4 Wheeler";
+      setVehicleType(effectiveVehicleType);
     }
 
     if (vehicleSearchQuery && vehicleSearchQuery.trim()) {
@@ -1228,130 +1310,129 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           outline-offset: -1px;
         }
 
-        .lg-glass-dropdown {
-          background: rgba(20, 20, 20, 0.75);
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          box-shadow:
-            0 24px 64px rgba(0,0,0,0.5),
-            inset 0 1px 0 rgba(255,255,255,0.08);
-        }
-
-        /* ====== LIQUID GLASS SEARCH BAR – DESKTOP ====== */
-        .lg-glass-bar {
+        /* ==========================================================================
+           GLASS EFFECT (DARK GLASSMORPHISM THEME)
+           ========================================================================== */
+        .unified-glass-card {
           position: relative;
           width: 100%;
           max-width: 1400px;
-          border-radius: 56px;
+          border-top-right-radius: 28px;
+          border-bottom-right-radius: 28px;
+          border-bottom-left-radius: 28px;
           background: linear-gradient(
             135deg,
-            rgba(255,255,255,0.22) 0%,
-            rgba(255,255,255,0.10) 40%,
-            rgba(255,255,255,0.06) 70%,
-            rgba(255,255,255,0.14) 100%
+            rgba(255, 255, 255, 0.20) 0%,
+            rgba(255, 255, 255, 0.08) 40%,
+            rgba(255, 255, 255, 0.05) 70%,
+            rgba(255, 255, 255, 0.14) 100%
           );
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          border: 1.5px solid rgba(255,255,255,0.28);
+          backdrop-filter: blur(36px) saturate(190%);
+          -webkit-backdrop-filter: blur(36px) saturate(190%);
+          border: 1.5px solid rgba(255, 255, 255, 0.28);
           box-shadow:
-            0 2px 0 0 rgba(255,255,255,0.35) inset,
-            0 -1px 0 0 rgba(0,0,0,0.10) inset,
-            0 24px 64px rgba(0,0,0,0.28),
-            0 8px 24px rgba(0,0,0,0.20),
-            0 0 0 0.5px rgba(255,255,255,0.12);
+            0 28px 70px rgba(0, 0, 0, 0.55),
+            0 8px 24px rgba(0, 0, 0, 0.25);
           overflow: visible;
-          transition: box-shadow 0.3s ease, transform 0.3s ease;
+          transition: box-shadow 0.3s ease;
         }
 
-        /* Glossy top-shine reflection */
-        .lg-glass-bar::before {
+        .unified-glass-card.tl-square,
+        .unified-glass-card.tl-square::before {
+          border-top-left-radius: 0px !important;
+        }
+        .unified-glass-card.tl-round,
+        .unified-glass-card.tl-round::before {
+          border-top-left-radius: 28px !important;
+        }
+
+        .unified-glass-card::before {
           content: '';
           position: absolute;
           inset: 0;
-          border-radius: 56px;
+          border-top-right-radius: 28px;
+          border-bottom-right-radius: 28px;
+          border-bottom-left-radius: 28px;
           background: linear-gradient(
             180deg,
-            rgba(255,255,255,0.30) 0%,
-            rgba(255,255,255,0.08) 40%,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.06) 35%,
             transparent 60%
           );
           pointer-events: none;
           z-index: 1;
         }
 
-        /* Animated light-sweep reflection – uses opacity pulse, no horizontal overflow */
-        .lg-glass-bar::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: 56px;
-          background: linear-gradient(
-            105deg,
-            transparent 0%,
-            rgba(255,255,255,0.10) 50%,
-            transparent 100%
-          );
-          animation: glassPulse 5s ease-in-out infinite;
-          pointer-events: none;
-          z-index: 2;
-        }
-
-        @keyframes glassPulse {
-          0%, 100% { opacity: 0; }
-          50%       { opacity: 1; }
+        .lg-glass-dropdown {
+          background: rgba(18, 18, 22, 0.95);
+          backdrop-filter: blur(32px) saturate(180%);
+          -webkit-backdrop-filter: blur(32px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.20);
+          box-shadow:
+            0 24px 64px rgba(0, 0, 0, 0.75),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+          color: #ffffff;
         }
 
         .lg-glass-inner {
           position: relative;
-          z-index: 10;
+          z-index: 50;
           width: 100%;
-          height: 70px;
+          height: 100%;
+          overflow: visible;
         }
 
-        /* Filter section hover glass highlight */
+        /* Filter section hover highlight */
         .lg-filter-section {
-          flex: 1;
+          flex: 1 1 0%;
+          min-width: 0;
           position: relative;
-          padding-left: 1rem;
-          padding-right: 1rem;
+          padding-left: 0.75rem;
+          padding-right: 0.75rem;
           height: 100%;
           display: flex;
           flex-direction: column;
           justify-content: center;
-          border-radius: 52px;
           cursor: pointer;
-          transition: background 0.25s ease;
-          min-width: 0;
+          transition: background 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .lg-filter-section:first-child {
+        .unified-glass-card.tl-square .lg-filter-section:first-child {
           padding-left: 1.25rem;
+          border-top-left-radius: 0px;
+          border-bottom-left-radius: 26px;
+        }
+        .unified-glass-card.tl-round .lg-filter-section:first-child {
+          padding-left: 1.25rem;
+          border-top-left-radius: 26px;
+          border-bottom-left-radius: 26px;
         }
 
         .lg-filter-section:hover {
-          background: rgba(255,255,255,0.14);
+          background: rgba(255, 255, 255, 0.08);
         }
 
         .lg-filter-section.active {
-          background: rgba(255,255,255,0.20);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.05);
+          background: rgba(255, 255, 255, 0.12);
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.20);
         }
 
-        /* Labels – original style: medium-weight, normal case, primary color */
+        /* Labels: Pure crisp white */
         .lg-label {
-          font-size: 14px;
-          font-weight: 600;
-          color: #fff;
+          font-size: 13px;
+          font-weight: 700;
+          color: #ffffff;
           white-space: nowrap;
           line-height: 1.2;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
-        /* Values – original style: text-sm font-medium */
+        /* Values: Translucent white */
         .lg-value {
-          font-size: 13px;
-          font-weight: 500;
-          color: rgba(255,255,255,0.85);
+          font-size: 12px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.85);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1359,78 +1440,80 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
         .lg-value.placeholder {
           font-weight: 400;
-          color: rgba(255,255,255,0.45);
+          color: rgba(255, 255, 255, 0.50);
         }
 
         .lg-value.error {
-          color: #f87171;
-          font-weight: 500;
+          color: #ef4444;
+          font-weight: 600;
         }
 
-        /* Thin translucent divider */
+        /* Thin divider */
         .lg-divider {
           width: 1px;
-          height: 36px;
-          background: rgba(255,255,255,0.20);
+          height: 34px;
+          background: rgba(255, 255, 255, 0.18);
           flex-shrink: 0;
-          margin: 0 2px;
+          margin: 0 1px;
           border-radius: 1px;
         }
 
-        /* Search button */
+        /* Search button – circular blue button */
         .lg-search-btn {
-          width: 52px;
-          height: 52px;
+          width: 50px;
+          height: 50px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.96);
-          border: none;
+          background: var(--color-fourth);
+          border: 1px solid rgba(255, 255, 255, 0.35);
+          color: #fff;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
           flex-shrink: 0;
           box-shadow:
-            0 4px 16px rgba(0,0,0,0.22),
-            0 1px 0 rgba(255,255,255,0.9) inset;
-          transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
-          color: #111;
+            0 8px 24px rgba(0, 123, 255, 0.45);
+          transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .lg-search-btn:hover {
-          background: rgba(255, 255, 255, 0.2);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          background: #0069d9;
           color: #fff;
-          transform: scale(1.05);
+          transform: scale(1.06);
           box-shadow:
-            0 8px 28px rgba(0,0,0,0.30),
-            0 1px 0 rgba(255,255,255,0.5) inset;
+            0 12px 28px rgba(0, 123, 255, 0.60);
         }
 
         .lg-search-btn:active {
           transform: scale(0.95);
         }
 
-        /* Input inside glass bar – matches .lg-value style */
+        /* Input inside bar */
         .lg-input {
           width: 100%;
+          min-width: 0;
+          max-width: 100%;
           background: transparent;
           border: none;
           outline: none;
-          font-size: 13px;
-          font-weight: 500;
-          color: rgba(255,255,255,0.85);
+          padding: 0;
+          margin: 0;
+          line-height: 1.2;
+          font-size: 12px;
+          font-weight: 600;
+          color: #ffffff;
+          display: block;
         }
 
         .lg-input::placeholder {
-          color: rgba(255,255,255,0.40);
-          font-weight: 500;
+          color: rgba(255, 255, 255, 0.50);
+          font-weight: 400;
         }
 
         .lg-clear-btn {
           padding: 4px;
           border-radius: 9999px;
-          color: rgba(255, 255, 255, 0.4);
+          color: rgba(255, 255, 255, 0.60);
           transition: all 0.2s ease;
           display: flex;
           align-items: center;
@@ -1438,183 +1521,293 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
         }
         .lg-clear-btn:hover {
           background-color: rgba(255, 255, 255, 0.15);
-          color: #fff;
+          color: #ffffff;
           transform: scale(1.1);
         }
       `}</style>
-      <div className="hidden lg:flex absolute bottom-[20vh] left-0 right-0 z-30 justify-center items-center px-4">
-        <div className="lg-glass-bar">
+      <div className="hidden lg:flex flex-col items-center justify-center w-full max-w-[1400px] mx-auto px-4 z-30">
+        {/* HERO NAVIGATION TABS (CARS, BIKES, CONSULTANTS) WITH SYMMETRICAL MATCHING RADIUS ON BOTH LEFT & RIGHT */}
+        <div className="flex items-end justify-start w-full -mb-[1px] z-30 select-none relative pl-0">
+          {/* CONTINUOUS TAB ROOF WRAPPER - SAME 24PX RADIUS ON BOTH LEFT AND RIGHT, NO EXTRA SLOPES */}
+          <div className="flex items-center h-[46px] rounded-tl-[24px] rounded-tr-[24px] bg-linear-to-b from-white/16 via-white/10 to-white/[0.04] backdrop-blur-2xl border-t border-l border-r border-white/30 border-b-transparent shadow-[0_-4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] p-1 gap-1">
+            {/* TAB 1: CARS */}
+            <button
+              type="button"
+              onClick={() => handleHeroTabSwitch("cars")}
+              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
+                heroMainTab === "cars"
+                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
+              }`}
+            >
+              <Car
+                className={`w-4 h-4 transition-all duration-300 ${
+                  heroMainTab === "cars"
+                    ? "text-fourth"
+                    : "text-white/75 group-hover:text-white"
+                }`}
+              />
+              <span
+                className={`text-xs sm:text-sm tracking-tight transition-colors ${
+                  heroMainTab === "cars"
+                    ? "font-bold text-white"
+                    : "font-medium text-white/75 group-hover:text-white"
+                }`}
+              >
+                Cars
+              </span>
+            </button>
+
+            {/* TAB 2: BIKES */}
+            <button
+              type="button"
+              onClick={() => handleHeroTabSwitch("bikes")}
+              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
+                heroMainTab === "bikes"
+                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
+              }`}
+            >
+              <Bike
+                className={`w-4 h-4 transition-all duration-300 ${
+                  heroMainTab === "bikes"
+                    ? "text-fourth"
+                    : "text-white/75 group-hover:text-white"
+                }`}
+              />
+              <span
+                className={`text-xs sm:text-sm tracking-tight transition-colors ${
+                  heroMainTab === "bikes"
+                    ? "font-bold text-white"
+                    : "font-medium text-white/75 group-hover:text-white"
+                }`}
+              >
+                Bikes
+              </span>
+            </button>
+
+            {/* TAB 3: CONSULTANTS */}
+            <button
+              type="button"
+              onClick={() => handleHeroTabSwitch("consult")}
+              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
+                heroMainTab === "consult"
+                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
+              }`}
+            >
+              <User
+                className={`w-4 h-4 transition-all duration-300 ${
+                  heroMainTab === "consult"
+                    ? "text-fourth"
+                    : "text-white/75 group-hover:text-white"
+                }`}
+              />
+              <span
+                className={`text-xs sm:text-sm tracking-tight transition-colors ${
+                  heroMainTab === "consult"
+                    ? "font-bold text-white"
+                    : "font-medium text-white/75 group-hover:text-white"
+                }`}
+              >
+                Consultants
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* MAIN FILTER CARD (SEAMLESS GLASS CARD - NO NESTED INNER BOX) */}
+        <div className={`unified-glass-card tl-square relative w-full h-[76px] sm:h-[80px] rounded-tr-[28px] rounded-b-[28px] flex items-center p-0 pr-3 transition-all duration-200 ${activeTab !== null ? "z-50" : "z-20"}`}>
           <div ref={containerRef} className="lg-glass-inner">
-            <div className="relative z-10 flex items-center w-full h-full pr-2 pl-0 text-primary gap-0">
-              {/* SECTION: LOCATION */}
-              <div
-                className={`lg-filter-section${activeTab === "location" ? " active" : ""}`}
-                onClick={() => handleActiveTabChange("location")}
-              >
-                <div className="lg-label">Location</div>
-                <input
-                  type="text"
-                  placeholder="Search city"
-                  className="lg-input"
-                  value={location}
-                  onChange={handleLocationChange}
-                />
-                {activeTab === "location" && (
-                  <div className="absolute top-[110%] left-0 z-50 dropdown-active w-[360px] lg-glass-dropdown rounded-xl p-2">
-                    <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                      <span className="text-xs font-semibold text-white/50">
-                        Location
-                      </span>
-                      {location && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setLocation("");
-                            setCityId(null);
-                            setStateId(null);
-                          }}
-                          className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
-                        >
-                          Clear
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1 max-h-[300px] overflow-y-auto custom-scrollbar">
-                      {locationSuggestions.length > 0 ? (
-                        locationSuggestions.map((item) => (
-                          <button
-                            key={
-                              item.isStateOnly
-                                ? `state-${item.stateId}`
-                                : item.cityId
-                            }
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (item.isStateOnly) {
-                                setLocation(item.stateName);
-                                setCityId(null);
-                                setStateId(item.stateId);
-                              } else {
-                                setLocation(
-                                  `${item.cityName}, ${item.stateName}`,
-                                );
-                                setCityId(item.cityId);
-                                setStateId(item.stateId);
-                              }
-                              openNextAvailableTab("location");
-                            }}
-                            className="flex items-center justify-between gap-4 py-2 px-3 hover:bg-white/10 rounded-lg text-left cursor-pointer"
-                          >
-                            <span className="text-sm font-semibold text-white">
-                              {item.isStateOnly
-                                ? item.stateName
-                                : item.cityName}
-                            </span>
-                            <span className="text-xs text-white/60">
-                              {item.isStateOnly ? "State" : item.stateName}
-                            </span>
-                          </button>
-                        ))
-                      ) : (
-                        <div className="py-3 px-3 text-sm text-white/60 text-center">
-                          {location.length > 0
-                            ? "No cities found"
-                            : "Loading..."}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="lg-divider" />
-
-              {/* SECTION: VEHICLE TYPE */}
-              <div
-                className={`lg-filter-section${activeTab === "vehicle" ? " active" : ""}`}
-                onClick={() => handleActiveTabChange("vehicle")}
-              >
-                <div className="lg-label">Vehicle Type</div>
-                <div
-                  className={
-                    vehicleTypeError
-                      ? "lg-value error"
-                      : vehicleType
-                        ? "lg-value"
-                        : "lg-value placeholder"
-                  }
-                >
-                  {vehicleTypeError
-                    ? "* Required"
-                    : vehicleType || "Select vehicle type"}
-                </div>
-                {activeTab === "vehicle" && (
-                  <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
-                    <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                      <span className="text-xs font-semibold text-white/50">
-                        Vehicle Type
-                      </span>
-                      {vehicleType && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setVehicleType("");
-                            setVehicleTypeError(false);
-                            setFuelType("");
-                            setBodyType("");
-                            setBrand("");
-                            setMakerId(null);
-                          }}
-                          className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
-                        >
-                          Clear
-                        </button>
-                      )}
-                    </div>
-                    {VEHICLE_TYPES.map((type) => (
-                      <button
-                        key={type.id}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setVehicleType(type.label);
-                          setVehicleTypeError(false);
-                          setFuelType("");
-                          setBodyType("");
-                          openNextAvailableTab("vehicle");
-                        }}
-                        className="w-full py-2 px-3 hover:bg-white/10 rounded-lg text-left text-sm font-semibold cursor-pointer"
-                      >
-                        {type.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="lg-divider" />
-
-              {/* CONDITIONAL SECTIONS */}
+            <div className="relative z-10 flex items-center w-full h-full text-white gap-0">
               {internalActiveType === "consult" ? (
                 <>
-                  {/* PRICE RANGE */}
+                  {/* SECTION 1: LOCATION (CONSULTANT) */}
+                  <div
+                    className={`lg-filter-section${activeTab === "location" ? " active" : ""}`}
+                    onClick={() => {
+                      handleActiveTabChange("location");
+                      setTimeout(() => locationInputRef.current?.focus({ preventScroll: true }), 0);
+                    }}
+                  >
+                    <div className="flex items-center gap-2.5 w-full">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <MapPin className="w-4 h-4 text-emerald-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Location</div>
+                        {activeTab === "location" ? (
+                          <input
+                            ref={locationInputRef}
+                            type="text"
+                            size={1}
+                            placeholder={location || "Search city"}
+                            className="lg-input"
+                            value={location}
+                            onChange={handleLocationChange}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (activeTab !== "location") {
+                                handleActiveTabChange("location");
+                              }
+                              locationInputRef.current?.focus({ preventScroll: true });
+                            }}
+                          />
+                        ) : (
+                          <div className={location ? "lg-value" : "lg-value placeholder"}>
+                            {location || "Search city"}
+                          </div>
+                        )}
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-emerald-400" : ""}`} />
+                    </div>
+                    {activeTab === "location" && (
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[360px] lg-glass-dropdown rounded-xl p-2">
+                        <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
+                          <span className="text-xs font-semibold text-white/50">Location</span>
+                          {location && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLocation("");
+                                setCityId(null);
+                                setStateId(null);
+                              }}
+                              className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1 max-h-[300px] overflow-y-auto custom-scrollbar">
+                          {locationSuggestions.length > 0 ? (
+                            locationSuggestions.map((item) => (
+                              <button
+                                key={item.isStateOnly ? `state-${item.stateId}` : item.cityId}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (item.isStateOnly) {
+                                    setLocation(item.stateName);
+                                    setCityId(null);
+                                    setStateId(item.stateId);
+                                  } else {
+                                    setLocation(`${item.cityName}, ${item.stateName}`);
+                                    setCityId(item.cityId);
+                                    setStateId(item.stateId);
+                                  }
+                                  openNextAvailableTab("location");
+                                }}
+                                className="flex items-center justify-between gap-4 py-2 px-3 hover:bg-white/10 rounded-lg text-left cursor-pointer"
+                              >
+                                <span className="text-sm font-semibold text-white">
+                                  {item.isStateOnly ? item.stateName : item.cityName}
+                                </span>
+                                <span className="text-xs text-white/60">
+                                  {item.isStateOnly ? "State" : item.stateName}
+                                </span>
+                              </button>
+                            ))
+                          ) : (
+                            <div className="py-3 px-3 text-sm text-white/60 text-center">
+                              {location.length > 0 ? "No cities found" : "Loading..."}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="lg-divider" />
+
+                  {/* SECTION 2: VEHICLE TYPE (CONSULTANT) */}
+                  <div
+                    className={`lg-filter-section${activeTab === "vehicleType" ? " active" : ""}`}
+                    onClick={() => handleActiveTabChange("vehicleType")}
+                  >
+                    <div className="flex items-center gap-2.5 w-full">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        {vehicleType === "2 Wheeler" ? (
+                          <Bike className="w-4 h-4 text-blue-400" />
+                        ) : vehicleType === "4 Wheeler" ? (
+                          <Car className="w-4 h-4 text-blue-400" />
+                        ) : (
+                          <Layers className="w-4 h-4 text-blue-400" />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Vehicle Type</div>
+                        <div className={vehicleType ? "lg-value" : "lg-value placeholder"}>
+                          {vehicleType || "Select type"}
+                        </div>
+                      </div>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${
+                          activeTab === "vehicleType" ? "rotate-180 text-blue-400" : ""
+                        }`}
+                      />
+                    </div>
+                    {activeTab === "vehicleType" && (
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
+                        <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
+                          <span className="text-xs font-semibold text-white/50">Vehicle Type</span>
+                          {vehicleType && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setVehicleType("");
+                              }}
+                              className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex flex-col">
+                          {VEHICLE_TYPES.map((type) => (
+                            <button
+                              key={type.id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setVehicleType(type.label);
+                                openNextAvailableTab("vehicleType", type.label);
+                              }}
+                              className={`w-full py-2 px-3 rounded-lg text-left text-sm font-semibold transition-colors cursor-pointer ${
+                                vehicleType === type.label
+                                  ? "bg-white/15 text-white"
+                                  : "text-white/80 hover:bg-white/10 hover:text-white"
+                              }`}
+                            >
+                              {type.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="lg-divider" />
+
+                  {/* SECTION 3: PRICE RANGE (CONSULTANT) */}
                   <div
                     className={`lg-filter-section${activeTab === "priceRange" ? " active" : ""}`}
                     onClick={() => handleActiveTabChange("priceRange")}
                   >
-                    <div className="lg-label">Price Range</div>
-                    <div
-                      className={
-                        priceRange ? "lg-value" : "lg-value placeholder"
-                      }
-                    >
-                      {priceRange || "Select price"}
+                    <div className="flex items-center gap-2.5 w-full">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <span className="font-bold text-xs text-yellow-400">₹</span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Price Range</div>
+                        <div className={priceRange ? "lg-value" : "lg-value placeholder"}>
+                          {priceRange || "Select price"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "priceRange" ? "rotate-180 text-yellow-400" : ""}`} />
                     </div>
                     {activeTab === "priceRange" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Price Range
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Price Range</span>
                           {priceRange && (
                             <button
                               onClick={(e) => {
@@ -1643,24 +1836,30 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                       </div>
                     )}
                   </div>
+
                   <div className="lg-divider" />
-                  {/* SERVICE */}
+
+                  {/* SECTION 4: SERVICE (CONSULTANT) */}
                   <div
                     className={`lg-filter-section${activeTab === "service" ? " active" : ""}`}
                     onClick={() => handleActiveTabChange("service")}
                   >
-                    <div className="lg-label">Service</div>
-                    <div
-                      className={service ? "lg-value" : "lg-value placeholder"}
-                    >
-                      {service || "Select service"}
+                    <div className="flex items-center gap-2.5 w-full">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4 text-purple-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Service</div>
+                        <div className={service ? "lg-value" : "lg-value placeholder"}>
+                          {service || "Select service"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "service" ? "rotate-180 text-purple-400" : ""}`} />
                     </div>
                     {activeTab === "service" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-[280px] lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[280px] lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Service
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Service</span>
                           {service && (
                             <button
                               onClick={(e) => {
@@ -1697,26 +1896,30 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                       </div>
                     )}
                   </div>
+
                   <div className="lg-divider" />
-                  {/* AVAILABILITY */}
+
+                  {/* SECTION 5: AVAILABILITY (CONSULTANT) */}
                   <div
                     className={`lg-filter-section${activeTab === "availability" ? " active" : ""}`}
                     onClick={() => handleActiveTabChange("availability")}
                   >
-                    <div className="lg-label">Availability</div>
-                    <div
-                      className={
-                        availability ? "lg-value" : "lg-value placeholder"
-                      }
-                    >
-                      {availability || "Select availability"}
+                    <div className="flex items-center gap-2.5 w-full">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <Clock className="w-4 h-4 text-cyan-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Availability</div>
+                        <div className={availability ? "lg-value" : "lg-value placeholder"}>
+                          {availability || "Select availability"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "availability" ? "rotate-180 text-cyan-400" : ""}`} />
                     </div>
                     {activeTab === "availability" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Availability
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Availability</span>
                           {availability && (
                             <button
                               onClick={(e) => {
@@ -1748,29 +1951,129 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 </>
               ) : (
                 <>
-                  {/* BODY TYPE */}
+                  {/* SECTION 1: LOCATION (VEHICLE) */}
+                  <div
+                    className={`lg-filter-section${activeTab === "location" ? " active" : ""}`}
+                    onClick={() => {
+                      handleActiveTabChange("location");
+                      setTimeout(() => locationInputRef.current?.focus({ preventScroll: true }), 0);
+                    }}
+                  >
+                    <div className="flex items-center gap-2 w-full">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Location</div>
+                        {activeTab === "location" ? (
+                          <input
+                            ref={locationInputRef}
+                            type="text"
+                            size={1}
+                            placeholder={location || "Search city"}
+                            className="lg-input"
+                            value={location}
+                            onChange={handleLocationChange}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (activeTab !== "location") {
+                                handleActiveTabChange("location");
+                              }
+                              locationInputRef.current?.focus({ preventScroll: true });
+                            }}
+                          />
+                        ) : (
+                          <div className={location ? "lg-value" : "lg-value placeholder"}>
+                            {location || "Search city"}
+                          </div>
+                        )}
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-emerald-400" : ""}`} />
+                    </div>
+                    {activeTab === "location" && (
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[360px] lg-glass-dropdown rounded-xl p-2">
+                        <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
+                          <span className="text-xs font-semibold text-white/50">Location</span>
+                          {location && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLocation("");
+                                setCityId(null);
+                                setStateId(null);
+                              }}
+                              className="text-xs underline text-white hover:text-white/80 font-semibold transition-colors cursor-pointer"
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1 max-h-[300px] overflow-y-auto custom-scrollbar">
+                          {locationSuggestions.length > 0 ? (
+                            locationSuggestions.map((item) => (
+                              <button
+                                key={item.isStateOnly ? `state-${item.stateId}` : item.cityId}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (item.isStateOnly) {
+                                    setLocation(item.stateName);
+                                    setCityId(null);
+                                    setStateId(item.stateId);
+                                  } else {
+                                    setLocation(`${item.cityName}, ${item.stateName}`);
+                                    setCityId(item.cityId);
+                                    setStateId(item.stateId);
+                                  }
+                                  openNextAvailableTab("location");
+                                }}
+                                className="flex items-center justify-between gap-4 py-2 px-3 hover:bg-white/10 rounded-lg text-left cursor-pointer"
+                              >
+                                <span className="text-sm font-semibold text-white">
+                                  {item.isStateOnly ? item.stateName : item.cityName}
+                                </span>
+                                <span className="text-xs text-white/60">
+                                  {item.isStateOnly ? "State" : item.stateName}
+                                </span>
+                              </button>
+                            ))
+                          ) : (
+                            <div className="py-3 px-3 text-sm text-white/60 text-center">
+                              {location.length > 0 ? "No cities found" : "Loading..."}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="lg-divider" />
+
+                  {/* SECTION 2: BODY TYPE */}
                   <div
                     className={`lg-filter-section${activeTab === "bodyType" ? " active" : ""}`}
                     onClick={() => {
                       if (!vehicleType) {
-                        handleActiveTabChange("vehicle");
-                        return;
+                        setVehicleType(heroMainTab === "bikes" ? "2 Wheeler" : "4 Wheeler");
                       }
                       handleActiveTabChange("bodyType");
                     }}
                   >
-                    <div className="lg-label">Body Type</div>
-                    <div
-                      className={bodyType ? "lg-value" : "lg-value placeholder"}
-                    >
-                      {bodyType || "Select body type"}
+                    <div className="flex items-center gap-2 w-full">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <CarFront className="w-3.5 h-3.5 text-indigo-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Body Type</div>
+                        <div className={bodyType ? "lg-value" : "lg-value placeholder"}>
+                          {bodyType || "Select body type"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "bodyType" ? "rotate-180 text-indigo-400" : ""}`} />
                     </div>
                     {activeTab === "bodyType" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Body Type
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Body Type</span>
                           {bodyType && (
                             <button
                               onClick={(e) => {
@@ -1804,24 +2107,30 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                       </div>
                     )}
                   </div>
+
                   <div className="lg-divider" />
-                  {/* FUEL TYPE */}
+
+                  {/* SECTION 4: FUEL TYPE */}
                   <div
                     className={`lg-filter-section${activeTab === "fuel" ? " active" : ""}`}
                     onClick={() => handleActiveTabChange("fuel")}
                   >
-                    <div className="lg-label">Fuel Type</div>
-                    <div
-                      className={fuelType ? "lg-value" : "lg-value placeholder"}
-                    >
-                      {fuelType || "Select fuel type"}
+                    <div className="flex items-center gap-2 w-full">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <Fuel className="w-3.5 h-3.5 text-amber-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Fuel Type</div>
+                        <div className={fuelType ? "lg-value" : "lg-value placeholder"}>
+                          {fuelType || "Select fuel type"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "fuel" ? "rotate-180 text-amber-400" : ""}`} />
                     </div>
                     {activeTab === "fuel" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Fuel Type
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Fuel Type</span>
                           {fuelType && (
                             <button
                               onClick={(e) => {
@@ -1850,37 +2159,52 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                       </div>
                     )}
                   </div>
+
                   <div className="lg-divider" />
-                  {/* BRAND (INLINE SEARCH) */}
+
+                  {/* SECTION 5: BRAND */}
                   <div
                     className={`lg-filter-section${activeTab === "brand" ? " active" : ""}`}
-                    onClick={() => handleActiveTabChange("brand")}
+                    onClick={() => {
+                      handleActiveTabChange("brand");
+                      setTimeout(() => brandInputRef.current?.focus({ preventScroll: true }), 0);
+                    }}
                   >
-                    <div className="lg-label">Brand</div>
-                    {activeTab === "brand" ? (
-                      <input
-                        ref={brandInputRef}
-                        type="text"
-                        placeholder={brand || "Search brand"}
-                        className="lg-input"
-                        value={brandSearch}
-                        onChange={(e) => setBrandSearch(e.target.value)}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleActiveTabChange("brand");
-                        }}
-                      />
-                    ) : (
-                      <div className={brand ? "lg-value" : "lg-value placeholder"}>
-                        {brand || "Search brand"}
+                    <div className="flex items-center gap-2 w-full">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <Tag className="w-3.5 h-3.5 text-cyan-400" />
                       </div>
-                    )}
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Brand</div>
+                        {activeTab === "brand" ? (
+                          <input
+                            ref={brandInputRef}
+                            type="text"
+                            size={1}
+                            placeholder={brand || "Search brand"}
+                            className="lg-input"
+                            value={brandSearch}
+                            onChange={(e) => setBrandSearch(e.target.value)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (activeTab !== "brand") {
+                                handleActiveTabChange("brand");
+                              }
+                              brandInputRef.current?.focus({ preventScroll: true });
+                            }}
+                          />
+                        ) : (
+                          <div className={brand ? "lg-value" : "lg-value placeholder"}>
+                            {brand || "Search brand"}
+                          </div>
+                        )}
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "brand" ? "rotate-180 text-cyan-400" : ""}`} />
+                    </div>
                     {activeTab === "brand" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-[300px] lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[320px] lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Brand
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Brand</span>
                           {(brand || brandSearch) && (
                             <button
                               onClick={(e) => {
@@ -1896,50 +2220,77 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           )}
                         </div>
                         <div className="flex flex-col max-h-[250px] overflow-y-auto custom-scrollbar">
-                          {filteredBrands.map((b) => (
-                            <button
-                              key={b.makeId}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setBrand(b.makeName);
-                                setMakerId(b.makeId);
-                                setBrandSearch("");
-                                openNextAvailableTab("brand");
-                              }}
-                              className="w-full py-1.5 px-3 hover:bg-white/10 rounded-lg text-left text-sm font-semibold cursor-pointer flex items-center gap-2 text-white"
-                            >
-                              {b.logo && (
-                                <img
-                                  src={b.logo}
-                                  alt={b.makeDisplay}
-                                  className="w-5 h-5 object-contain rounded bg-white p-0.5 shrink-0"
-                                />
-                              )}
-                              <span>{b.makeDisplay}</span>
-                            </button>
-                          ))}
+                          {isBrandsLoading && brandOptions.length === 0 ? (
+                            <div className="flex flex-col gap-1 p-1">
+                              {[...Array(6)].map((_, i) => (
+                                <div
+                                  key={i}
+                                  className="w-full py-2 px-3 rounded-lg flex items-center gap-2.5 animate-pulse"
+                                >
+                                  <div className="w-5 h-5 rounded bg-white/10 shrink-0" />
+                                  <div
+                                    className="h-3.5 rounded bg-white/10"
+                                    style={{ width: `${55 + (i % 4) * 15}%` }}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          ) : filteredBrands.length > 0 ? (
+                            filteredBrands.map((b) => (
+                              <button
+                                key={b.makeId}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setBrand(b.makeName);
+                                  setMakerId(b.makeId);
+                                  setBrandSearch("");
+                                  openNextAvailableTab("brand");
+                                }}
+                                className="w-full py-1.5 px-3 hover:bg-white/10 rounded-lg text-left text-sm font-semibold cursor-pointer flex items-center gap-2 text-white"
+                              >
+                                {b.logo && (
+                                  <img
+                                    src={b.logo}
+                                    alt={b.makeDisplay}
+                                    className="w-5 h-5 object-contain rounded bg-white p-0.5 shrink-0"
+                                  />
+                                )}
+                                <span>{b.makeDisplay}</span>
+                              </button>
+                            ))
+                          ) : (
+                            <div className="py-3 px-3 text-sm text-white/60 text-center">
+                              No brands found
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
                   </div>
+
                   <div className="lg-divider" />
-                  {/* BUDGET */}
+
+                  {/* SECTION 6: BUDGET */}
                   <div
                     className={`lg-filter-section${activeTab === "budget" ? " active" : ""}`}
                     onClick={() => handleActiveTabChange("budget")}
                   >
-                    <div className="lg-label">Budget</div>
-                    <div
-                      className={budget ? "lg-value" : "lg-value placeholder"}
-                    >
-                      {budget || "Select budget"}
+                    <div className="flex items-center gap-2 w-full">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <span className="font-bold text-xs text-yellow-400">₹</span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="lg-label">Budget</div>
+                        <div className={budget ? "lg-value" : "lg-value placeholder"}>
+                          {budget || "Select budget"}
+                        </div>
+                      </div>
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "budget" ? "rotate-180 text-yellow-400" : ""}`} />
                     </div>
                     {activeTab === "budget" && (
-                      <div className="absolute top-[110%] left-0 z-50 dropdown-active w-60 lg-glass-dropdown rounded-xl p-2">
+                      <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
                         <div className="flex justify-between items-center px-2 py-1 mb-1 border-b border-white/10">
-                          <span className="text-xs font-semibold text-white/50">
-                            Budget
-                          </span>
+                          <span className="text-xs font-semibold text-white/50">Budget</span>
                           {budget && (
                             <button
                               onClick={(e) => {
@@ -1960,7 +2311,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                               setBudget(range);
                               openNextAvailableTab("budget");
                             }}
-                            className="w-full py-2 px-3 hover:bg-white/10 rounded-lg text-left text-sm font-semibold cursor-pointer"
+                            className="w-full py-2 px-3 hover:bg-white/10 rounded-lg text-left text-sm font-semibold cursor-pointer text-white"
                           >
                             {range}
                           </button>
@@ -1971,24 +2322,145 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 </>
               )}
 
-              <div className="pl-2 pr-2 flex items-center">
+              <div className="pl-2 pr-1 flex items-center shrink-0">
                 <button
                   onClick={handleSearch}
-                  className="lg-search-btn"
                   disabled={isSearching}
+                  className="h-[48px] px-5 sm:px-6 rounded-2xl bg-fourth hover:brightness-105 active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm shadow-black/20 hover:shadow-md transition-all cursor-pointer whitespace-nowrap"
+                  aria-label={internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
                 >
                   {isSearching ? (
                     <Loader2
-                      className="animate-spin"
-                      size={20}
-                      strokeWidth={2.5}
+                      className="animate-spin w-4 h-4"
                     />
                   ) : (
-                    <Search size={20} strokeWidth={2.5} />
+                    <Search className="w-4 h-4" strokeWidth={2.5} />
                   )}
+                  <span className="font-semibold tracking-tight">
+                    {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
+                  </span>
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* VEHICLE TOOLS & SERVICES (SEPARATE SECTION BELOW FILTER CARD) */}
+        <div id="vehicle-tools-section" className="w-full mt-7 select-none relative z-10">
+          <div className="flex items-center justify-between w-full mb-3.5 px-1">
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+              <h3 className="text-lg sm:text-xl font-black text-white font-primary tracking-tight">
+                Vehicle Tools &amp; Services
+              </h3>
+              <span className="text-xs sm:text-sm text-white/60 font-medium hidden sm:inline">
+                Quick and reliable checks for your vehicle, all in one place.
+              </span>
+            </div>
+          </div>
+
+          {/* 6 Individual Squircle Service Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 w-full">
+            <Link
+              href="/vehicle-tools/e-challan-check"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-fourth/15 text-fourth group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <FileText className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  E-Challan
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Check
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/rc-details"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-500/15 text-indigo-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  RC
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Details
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/finance-check"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-500/15 text-cyan-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  Finance
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Check
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/insurance-check"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-sky-500/15 text-sky-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  Insurance
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Check
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/puc-fitness-check"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <Leaf className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  PUC &amp;
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Fitness
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/vehicle-tools/used-vehicle-valuation"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-500/15 text-amber-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white transition-colors">
+                  Vehicle
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white/80 transition-colors">
+                  Valuation
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </div>
@@ -2045,10 +2517,12 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           <div className="p-5 pb-1 flex justify-between items-start">
             <div>
               <h2 className="text-xl font-bold text-white tracking-tight">
-                Search Vehicles
+                {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
               </h2>
               <p className="text-gray-400 text-sm mt-1">
-                Filter inventory and find vehicles instantly
+                {internalActiveType === "consult"
+                  ? "Find trusted auto consultants near you"
+                  : "Filter inventory and find vehicles instantly"}
               </p>
             </div>
             <button
@@ -2062,34 +2536,111 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             </button>
           </div>
 
-          {/* Tab Switcher (Vehicle / Consultant) */}
+          {/* Tab Switcher (Cars / Bikes / Consultant) */}
           <div className="flex px-5 mt-3 border-b border-[#222]">
             <button
               onClick={() => {
+                setHeroMainTab("cars");
                 setInternalActiveType("vehicle");
+                setVehicleType("4 Wheeler");
                 setActiveTab("location");
               }}
-              className={`flex-1 pb-2.5 text-[15px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"}`}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
+                heroMainTab === "cars" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+              }`}
             >
-              <Car size={20} strokeWidth={1.5} />
-              Vehicle
-              {internalActiveType === "vehicle" && (
+              <Car size={18} strokeWidth={1.5} />
+              Cars
+              {heroMainTab === "cars" && internalActiveType === "vehicle" && (
                 <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
               )}
             </button>
+
             <button
               onClick={() => {
-                setInternalActiveType("consult");
+                setHeroMainTab("bikes");
+                setInternalActiveType("vehicle");
+                setVehicleType("2 Wheeler");
+                setBodyType("");
                 setActiveTab("location");
               }}
-              className={`flex-1 pb-2.5 text-[15px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"}`}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
+                heroMainTab === "bikes" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+              }`}
             >
-              <User size={20} strokeWidth={1.5} />
+              <Bike size={18} strokeWidth={1.5} />
+              Bikes
+              {heroMainTab === "bikes" && internalActiveType === "vehicle" && (
+                <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
+              )}
+            </button>
+
+            <button
+              onClick={() => {
+                setHeroMainTab("consult");
+                setInternalActiveType("consult");
+                setVehicleType("");
+                setActiveTab("location");
+              }}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
+                internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              <User size={18} strokeWidth={1.5} />
               Consultant
               {internalActiveType === "consult" && (
                 <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
               )}
             </button>
+          </div>
+
+          {/* Quick Vehicle Tools strip in Mobile */}
+          <div className="px-5 py-2.5 bg-white/5 border-b border-white/5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span className="text-[11px] font-semibold text-white/50 uppercase tracking-wider shrink-0">
+              Checks:
+            </span>
+            <Link
+              href="/vehicle-tools/e-challan-check"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold shrink-0"
+            >
+              E-Challan
+            </Link>
+            <Link
+              href="/vehicle-tools/rc-details"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold shrink-0"
+            >
+              RC Details
+            </Link>
+            <Link
+              href="/vehicle-tools/finance-check"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold shrink-0"
+            >
+              Finance
+            </Link>
+            <Link
+              href="/vehicle-tools/insurance-check"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-semibold shrink-0"
+            >
+              Insurance
+            </Link>
+            <Link
+              href="/vehicle-tools/puc-fitness-check"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold shrink-0"
+            >
+              PUC
+            </Link>
+            <Link
+              href="/vehicle-tools/used-vehicle-valuation"
+              onClick={() => setMobileOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold shrink-0"
+            >
+              Valuation
+            </Link>
           </div>
 
           {/* Popular Brands */}
@@ -2187,7 +2738,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               <button
                 type="button"
                 onClick={() => {
-                  setVehicleType("2 Wheeler");
+                  setVehicleType((prev) => (prev === "2 Wheeler" ? "" : "2 Wheeler"));
                   setVehicleTypeError(false);
                   setFuelType("");
                   setBodyType("");
@@ -2226,7 +2777,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               <button
                 type="button"
                 onClick={() => {
-                  setVehicleType("4 Wheeler");
+                  setVehicleType((prev) => (prev === "4 Wheeler" ? "" : "4 Wheeler"));
                   setVehicleTypeError(false);
                   setFuelType("");
                   setBodyType("");
@@ -2523,7 +3074,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               ) : (
                 <>
                   <Search size={18} />
-                  Search Vehicles
+                  {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
                 </>
               )}
             </button>
