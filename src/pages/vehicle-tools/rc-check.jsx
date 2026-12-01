@@ -390,16 +390,17 @@ Hypothecation: ${rcData.finance.financier_name}`;
 
   return (
     <VehicleToolLayout
-      activeToolId="rc-details"
-      title="RC Details Online Check"
-      metaTitle="Check Vehicle RC Details Online Free — Registration, Owner, RTO & Insurance | Reecomm"
-      metaDescription="Verify vehicle RC details online for cars & bikes across all Indian RTOs. Check owner name, registration date, fitness expiry, vehicle specs, insurance validity and bank hypothecation instantly."
-      canonicalUrl="https://www.reecomm.com/vehicle-tools/rc-details"
+      activeToolId="rc-check"
+      title="RC Check Online"
+      metaTitle="Check RC Online Free — Vehicle Registration, Owner, RTO & Insurance | Reecomm"
+      metaDescription="Check vehicle RC online for cars and bikes across Indian RTOs. Verify owner name, registration date, fitness, specs, insurance validity and hypothecation instantly on Reecomm."
+      canonicalUrl="https://www.reecomm.com/vehicle-tools/rc-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
       hideDefaultTrustBadges={true}
       hideDefaultFaqs={true}
       hideDefaultCta={true}
+      faqs={SEO_FAQS}
     >
       {/* =========================================================================
           MAIN PAGE CONTAINER (MATCHING EXACT FOOTER CONTAINER LINE, NO EXTRA PADDING)
@@ -413,7 +414,7 @@ Hypothecation: ${rcData.finance.financier_name}`;
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-            <Link href="/vehicle-tools/rc-details" className="hover:text-white transition-colors">
+            <Link href="/vehicle-tools" className="hover:text-white transition-colors">
               Vehicle Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
@@ -429,7 +430,7 @@ Hypothecation: ${rcData.finance.financier_name}`;
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Get All RC Information From <br className="hidden sm:inline" />
+                Check RC Online From <br className="hidden sm:inline" />
                 Vehicle Registration No.
               </h1>
 

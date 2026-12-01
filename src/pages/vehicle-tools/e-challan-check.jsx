@@ -35,10 +35,10 @@ import {
 // Top services navigation row
 const TOP_SERVICES = [
   {
-    id: "rc-details",
+    id: "rc-check",
     title: "RC Details",
     icon: CreditCard,
-    href: "/vehicle-tools/rc-details",
+    href: "/vehicle-tools/rc-check",
     iconColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
   },
   {
@@ -230,14 +230,15 @@ export default function EChallanCheckPage() {
     <VehicleToolLayout
       activeToolId="e-challan"
       title="E-Challan Check"
-      metaTitle="Check Vehicle E-Challan Online by Number | Reecomm"
-      metaDescription="Check available vehicle traffic challans online using your registration number. View violation details, challan amount, date, location and payment status with Reecomm."
+      metaTitle="Check Online Challan for Car & Bike by Number | Reecomm"
+      metaDescription="Check online challan for car and bike using your registration number. View traffic violations, challan amount, date, location and payment status on Reecomm."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/e-challan-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
       hideDefaultTrustBadges={true}
       hideDefaultFaqs={true}
       hideDefaultCta={true}
+      faqs={SEO_FAQS}
     >
       {/* =========================================================================
           MAIN PAGE CONTAINER
@@ -251,7 +252,7 @@ export default function EChallanCheckPage() {
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-            <Link href="/vehicle-tools/rc-details" className="hover:text-white transition-colors">
+            <Link href="/vehicle-tools" className="hover:text-white transition-colors">
               Vehicle Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
@@ -267,8 +268,8 @@ export default function EChallanCheckPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check Vehicle E-Challan <br className="hidden sm:inline" />
-                Online by Number
+                Check Online Challan for <br className="hidden sm:inline" />
+                Car &amp; Bike by Number
               </h1>
 
               {/* Accent Underline */}

@@ -156,11 +156,11 @@ export default function HamburgerDrawer({ open, onClose }) {
                     onClose={onClose}
                   />
                   <TabItem
-                    id="rc-details"
+                    id="rc-check"
                     label="RC Details Lookup"
                     hoveredTab={hoveredTab}
                     setHoveredTab={setHoveredTab}
-                    href="/vehicle-tools/rc-details"
+                    href="/vehicle-tools/rc-check"
                     onClose={onClose}
                   />
                   <TabItem

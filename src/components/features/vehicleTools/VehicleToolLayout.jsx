@@ -35,10 +35,10 @@ export const VEHICLE_TOOLS_NAV = [
     desc: "Check pending traffic challans & violations",
   },
   {
-    id: "rc-details",
-    title: "RC Details",
-    shortTitle: "RC Details",
-    href: "/vehicle-tools/rc-details",
+    id: "rc-check",
+    title: "RC Check",
+    shortTitle: "RC Check",
+    href: "/vehicle-tools/rc-check",
     icon: CreditCard,
     color: "from-white/10 to-transparent",
     badgeColor: "text-white/80 bg-white/10 border-white/15",
@@ -129,6 +129,52 @@ export default function VehicleToolLayout({
           content={metaDescription || subheading}
         />
         <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
+        {canonicalUrl && (
+          <meta property="og:url" content={canonicalUrl} />
+        )}
+        {Array.isArray(faqs) && faqs.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question || faq.q || "",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.answer || faq.a || "",
+                  },
+                })),
+              }),
+            }}
+          />
+        )}
+        {canonicalUrl && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                name: metaTitle || title,
+                url: canonicalUrl,
+                applicationCategory: "UtilitiesApplication",
+                operatingSystem: "Any",
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "INR",
+                },
+                description:
+                  metaDescription ||
+                  subheading ||
+                  `${title} online on Reecomm.`,
+              }),
+            }}
+          />
+        )}
       </Head>
 
       <div className="min-h-screen bg-transparent text-[#fffef7] flex flex-col font-secondary">
@@ -145,7 +191,12 @@ export default function VehicleToolLayout({
                   Home
                 </Link>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-white/70">Vehicle Tools</span>
+                <Link
+                  href="/vehicle-tools"
+                  className="text-white/70 hover:text-white transition-colors"
+                >
+                  Vehicle Tools
+                </Link>
                 <ChevronRight className="w-3.5 h-3.5" />
                 <span className="text-white font-medium">{title}</span>
               </nav>

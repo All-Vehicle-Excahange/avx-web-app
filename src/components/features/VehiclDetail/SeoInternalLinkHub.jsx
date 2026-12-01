@@ -157,7 +157,13 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     {
       label: "How to Buy a Used Car Safely",
       href: "/blog/how-to-buy-used-car-safely-india",
-    }
+    },
+    { label: "Vehicle RC Check", href: "/vehicle-tools/rc-check" },
+    {
+      label: "Online Challan Check",
+      href: "/vehicle-tools/e-challan-check",
+    },
+    { label: "All Vehicle Tools", href: "/vehicle-tools" }
   );
 
   // Filter out duplicates

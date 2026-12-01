@@ -144,6 +144,22 @@ const nextConfig = {
         destination: "/auto-consultant/aabadmotors",
         permanent: true,
       },
+      // Vehicle tools — keyword-friendly canonicals (UI unchanged)
+      {
+        source: "/vehicle-tools/rc-details",
+        destination: "/vehicle-tools/rc-check",
+        permanent: true,
+      },
+      {
+        source: "/vehicle-tools/echallan-check",
+        destination: "/vehicle-tools/e-challan-check",
+        permanent: true,
+      },
+      {
+        source: "/check-rc-challan",
+        destination: "/vehicle-tools/e-challan-check",
+        permanent: true,
+      },
     ];
   },
   images: {

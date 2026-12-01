@@ -33,10 +33,10 @@ import {
 // Top services navigation row
 const TOP_SERVICES = [
   {
-    id: "rc-details",
+    id: "rc-check",
     title: "RC Details",
     icon: CreditCard,
-    href: "/vehicle-tools/rc-details",
+    href: "/vehicle-tools/rc-check",
     iconColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
   },
   {
@@ -222,6 +222,7 @@ export default function PucFitnessCheckPage() {
       hideDefaultTrustBadges={true}
       hideDefaultFaqs={true}
       hideDefaultCta={true}
+      faqs={SEO_FAQS}
     >
       {/* =========================================================================
           MAIN PAGE CONTAINER
@@ -235,7 +236,7 @@ export default function PucFitnessCheckPage() {
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-            <Link href="/vehicle-tools/rc-details" className="hover:text-white transition-colors">
+            <Link href="/vehicle-tools" className="hover:text-white transition-colors">
               Vehicle Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />

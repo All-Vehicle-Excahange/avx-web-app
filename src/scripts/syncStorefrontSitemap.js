@@ -122,21 +122,25 @@ function updateRootSitemapPointer(nowIso) {
     throw new Error(`Missing root sitemap: ${ROOT_SITEMAP}`);
   }
   let root = fs.readFileSync(ROOT_SITEMAP, "utf8");
-  const staticLoc = `${SITE_URL}/sitemaps/storefronts.xml`;
+  const dynamicLoc = `${SITE_URL}/api/sitemap/storefronts.xml`;
 
   root = root.replace(
-    /https:\/\/www\.reecomm\.com\/api\/sitemap\/storefronts\.xml/g,
-    staticLoc
+    /https:\/\/www\.reecomm\.com\/sitemaps\/storefronts\.xml/g,
+    dynamicLoc
   );
   root = root.replace(
     new RegExp(
-      `(<loc>${staticLoc.replace(/\./g, "\\.")}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`
+      `(<loc>${dynamicLoc.replace(/\./g, "\\.")}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`
     ),
     `$1${nowIso}$2`
   );
   root = root.replace(
+    /<!-- Storefront Listings \(cron-synced static INDEX — all consultants\) -->/,
+    "<!-- Storefront Listings (dynamic API INDEX — all consultants) -->"
+  );
+  root = root.replace(
     /<!-- Storefront Listings \(dynamic, paginated INDEX — all consultants\) -->/,
-    "<!-- Storefront Listings (cron-synced static INDEX — all consultants) -->"
+    "<!-- Storefront Listings (dynamic API INDEX — all consultants) -->"
   );
 
   // Refresh lastmod on related dynamic GEO / brand / model / search sitemaps
@@ -244,7 +248,7 @@ async function syncStorefrontSitemap() {
 
   updateRootSitemapPointer(nowIso);
   console.log(
-    `[syncStorefrontSitemap] Updated public/sitemap.xml → ${SITE_URL}/sitemaps/storefronts.xml`
+    `[syncStorefrontSitemap] Updated public/sitemap.xml → ${SITE_URL}/api/sitemap/storefronts.xml`
   );
 
   const result = {
@@ -253,7 +257,7 @@ async function syncStorefrontSitemap() {
     pages: totalPages,
     storefrontLocs,
     pageFiles,
-    indexUrl: `${SITE_URL}/sitemaps/storefronts.xml`,
+    indexUrl: `${SITE_URL}/api/sitemap/storefronts.xml`,
     rootSitemapUrl: `${SITE_URL}/sitemap.xml`,
   };
 

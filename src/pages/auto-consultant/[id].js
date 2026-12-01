@@ -1,6 +1,7 @@
 import StoreFront from "@/components/features/storeFront/StoreFront";
 import React from "react";
 import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useQuery } from "@tanstack/react-query";
 import { getStoreFrontByUsernameQuery } from "@/queries/user.queries";
@@ -191,6 +192,22 @@ function StoreFrontPage({ seo }) {
       </Head>
       {/* First body copy for crawlers (Google often ignores meta when app banner wins) */}
       <p className="sr-only">{displayDescription}</p>
+      {seo?.geoParentLinks?.length > 0 && (
+        <nav
+          aria-label="Related used vehicle searches"
+          className="mx-auto max-w-6xl px-4 pt-3 pb-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/55"
+        >
+          {seo.geoParentLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:text-white/90 underline-offset-2 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
       <StoreFront />
     </>
   );
@@ -375,11 +392,39 @@ export async function getStaticProps(context) {
     },
   };
 
-  // Cross-link city hub for crawlers via description enrichment
+  // Cross-link city / category GEO parents for crawlers (non-breaking nav above storefront)
   const citySlug = city
     .toLowerCase()
     .replace(/\s+/g, "-")
     .replace(/[^\w-]/g, "");
+  const stateSlug = state
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w-]/g, "");
+  const kindSlug = vehicleWord === "bikes" ? "two-wheelers" : "cars";
+  const kindLabel = vehicleWord === "bikes" ? "Two Wheelers" : "Cars";
+
+  const geoParentLinks = [];
+  if (citySlug) {
+    geoParentLinks.push({
+      label: `Used ${kindLabel} in ${city}`,
+      href: `/search/buy-used-${kindSlug}-${citySlug}`,
+    });
+  }
+  if (stateSlug && stateSlug !== citySlug) {
+    geoParentLinks.push({
+      label: `Used ${kindLabel} in ${state}`,
+      href: `/search/buy-used-${kindSlug}-${stateSlug}`,
+    });
+  }
+  geoParentLinks.push({
+    label: `Buy used ${kindLabel.toLowerCase()}`,
+    href: `/search/buy-used-${kindSlug}`,
+  });
+  geoParentLinks.push({
+    label: "Vehicle tools",
+    href: "/vehicle-tools",
+  });
 
   return {
     props: {
@@ -395,8 +440,9 @@ export async function getStaticProps(context) {
         state,
         availableVehicles,
         cityHubHref: citySlug
-          ? `/search/buy-used-${vehicleWord === "bikes" ? "two-wheelers" : "cars"}-${citySlug}`
+          ? `/search/buy-used-${kindSlug}-${citySlug}`
           : null,
+        geoParentLinks,
         dealerSchema,
         faqSchema,
         itemListSchema: itemListSchema || null,

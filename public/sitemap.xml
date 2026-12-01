@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Vehicle Listings (cron-synced static INDEX — all SEO-active pages) -->
+  <!-- Vehicle Listings (dynamic API INDEX — all SEO-active pages) -->
   <sitemap>
-    <loc>https://www.reecomm.com/sitemaps/vehicles.xml</loc>
-    <lastmod>2026-11-08T07:16:28.099Z</lastmod>
+    <loc>https://www.reecomm.com/api/sitemap/vehicles.xml</loc>
+    <lastmod>2026-12-01T08:00:00.000Z</lastmod>
   </sitemap>
-  <!-- Storefront Listings (cron-synced static INDEX — all consultants) -->
+  <!-- Storefront Listings (dynamic API INDEX — all consultants) -->
   <sitemap>
-    <loc>https://www.reecomm.com/sitemaps/storefronts.xml</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <loc>https://www.reecomm.com/api/sitemap/storefronts.xml</loc>
+    <lastmod>2026-12-01T08:00:00.000Z</lastmod>
   </sitemap>
   <!-- Geo-Brands & City Combinations (dynamic) -->
   <sitemap>

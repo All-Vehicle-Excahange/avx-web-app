@@ -5,7 +5,7 @@
  * - Paginates GET /homefeed/vehicles/seo (size=100) until every page is fetched
  * - Writes public/sitemaps/vehicles-1.xml … vehicles-N.xml
  * - Writes public/sitemaps/vehicles.xml (sitemap index)
- * - Points public/sitemap.xml vehicle entry at /sitemaps/vehicles.xml
+ * - Points public/sitemap.xml vehicle entry at /api/sitemap/vehicles.xml (live)
  *
  * Usage: node src/scripts/syncVehicleSitemap.js
  *        npm run sync:vehicle-sitemap
@@ -159,24 +159,27 @@ function updateRootSitemapPointer(nowIso) {
   }
   let root = fs.readFileSync(ROOT_SITEMAP, "utf8");
   const staticLoc = `${SITE_URL}/sitemaps/vehicles.xml`;
+  const dynamicLoc = `${SITE_URL}/api/sitemap/vehicles.xml`;
 
-  // Replace dynamic API vehicles index with cron-synced static index
+  // Prefer live API index so new SEO-active vehicles appear without static deploy lag
   root = root.replace(
-    /https:\/\/www\.reecomm\.com\/api\/sitemap\/vehicles\.xml/g,
-    staticLoc
+    /https:\/\/www\.reecomm\.com\/sitemaps\/vehicles\.xml/g,
+    dynamicLoc
   );
-  // Also refresh if already pointing at static path (idempotent lastmod bump for that block)
   root = root.replace(
     new RegExp(
-      `(<loc>${staticLoc.replace(/\./g, "\\.")}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`
+      `(<loc>${dynamicLoc.replace(/\./g, "\\.")}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`
     ),
     `$1${nowIso}$2`
   );
 
-  // Comment clarity
+  root = root.replace(
+    /<!-- Vehicle Listings \(cron-synced static INDEX — all SEO-active pages\) -->/,
+    "<!-- Vehicle Listings (dynamic API INDEX — all SEO-active pages) -->"
+  );
   root = root.replace(
     /<!-- Vehicle Listings \(dynamic, paginated INDEX — all pages\) -->/,
-    "<!-- Vehicle Listings (cron-synced static INDEX — all SEO-active pages) -->"
+    "<!-- Vehicle Listings (dynamic API INDEX — all SEO-active pages) -->"
   );
 
   // Refresh lastmod on related dynamic GEO / brand / model / search sitemaps
@@ -242,7 +245,7 @@ async function syncVehicleSitemap() {
   removeStaleVehiclePages(totalPages);
 
   const pageFiles = [];
-  const vehicleLocs = [];
+  const vehicleEntries = [];
 
   for (let page = 1; page <= totalPages; page++) {
     const slice = allVehicles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -251,12 +254,23 @@ async function syncVehicleSitemap() {
     fs.writeFileSync(filePath, buildUrlsetXml(slice, nowIso), "utf8");
     pageFiles.push(`${SITE_URL}/sitemaps/${fileName}`);
     for (const v of slice) {
-      if (v?.id) vehicleLocs.push(vehicleLoc(v));
+      if (v?.id) {
+        vehicleEntries.push({
+          loc: vehicleLoc(v),
+          sortAt: new Date(
+            v.updatedAt || v.createdAt || 0,
+          ).getTime(),
+        });
+      }
     }
     console.log(
       `[syncVehicleSitemap] Wrote ${fileName} (${slice.length} vehicles)`
     );
   }
+
+  // Newest first for Google Indexing notify (cron soft-caps at 2k)
+  vehicleEntries.sort((a, b) => b.sortAt - a.sortAt);
+  const vehicleLocs = vehicleEntries.map((e) => e.loc);
 
   const indexPath = path.join(SITEMAPS_DIR, "vehicles.xml");
   fs.writeFileSync(indexPath, buildIndexXml(totalPages, nowIso), "utf8");
@@ -264,16 +278,24 @@ async function syncVehicleSitemap() {
 
   updateRootSitemapPointer(nowIso);
   console.log(
-    `[syncVehicleSitemap] Updated public/sitemap.xml → ${SITE_URL}/sitemaps/vehicles.xml`
+    `[syncVehicleSitemap] Updated public/sitemap.xml → ${SITE_URL}/api/sitemap/vehicles.xml`
   );
+
+  if (vehicleLocs.length !== totalVehicles) {
+    console.warn(
+      `[syncVehicleSitemap] Coverage mismatch: seoTotalElements=${totalVehicles} vs locs=${vehicleLocs.length}`,
+    );
+  }
 
   const result = {
     totalVehicles: vehicleLocs.length,
     seoTotalElements: totalVehicles,
     pages: totalPages,
     vehicleLocs,
-    pageFiles,
-    indexUrl: `${SITE_URL}/sitemaps/vehicles.xml`,
+    pageFiles: pageFiles.map(
+      (_, i) => `${SITE_URL}/api/sitemap/vehicles/${i + 1}.xml`,
+    ),
+    indexUrl: `${SITE_URL}/api/sitemap/vehicles.xml`,
     rootSitemapUrl: `${SITE_URL}/sitemap.xml`,
   };
 
