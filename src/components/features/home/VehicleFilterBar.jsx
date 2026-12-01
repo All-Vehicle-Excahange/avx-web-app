@@ -37,9 +37,11 @@ import {
   SearchCityAndState,
   getPopularCityAndState,
 } from "@/services/filter";
+import { getPopularMakers } from "@/services/vehicleLookup.service";
 import { getAllConsultService } from "@/services/consult.filter.service";
 import { useUIStore } from "@/stores/useUIStore";
 import CustomSelect from "@/components/ui/custom-select";
+import Button from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   saveRecentSearch,
@@ -203,6 +205,34 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
     queryFn: () => getAndSearchMakers({ page: 1, limit: 100 }),
     staleTime: 5 * 60 * 1000,
   });
+
+  const { data: popularMakersApiData } = useQuery({
+    queryKey: ["popularMakersLookup"],
+    queryFn: getPopularMakers,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const popularMakersList = useMemo(() => {
+    if (
+      popularMakersApiData?.data &&
+      Array.isArray(popularMakersApiData.data) &&
+      popularMakersApiData.data.length > 0
+    ) {
+      return popularMakersApiData.data.map((m) => {
+        const rawName = String(m.makerName || m.makeName || "").trim();
+        const formattedName = rawName
+          ? rawName.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+          : "";
+        return {
+          makeId: m.makerId ?? m.makeId,
+          makeName: rawName,
+          makeDisplay: m.makeDisplay || formattedName,
+          logo: m.url || m.logo || "",
+        };
+      });
+    }
+    return [];
+  }, [popularMakersApiData]);
 
   const apiBrandsList = useMemo(() => {
     const list =
@@ -1459,6 +1489,8 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
         .lg-value {
           font-size: 12px;
           font-weight: 600;
+          line-height: 1.25;
+          margin-top: 2px;
           color: rgba(255, 255, 255, 0.85);
           white-space: nowrap;
           overflow: hidden;
@@ -1524,8 +1556,8 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           border: none;
           outline: none;
           padding: 0;
-          margin: 0;
-          line-height: 1.2;
+          margin: 2px 0 0 0;
+          line-height: 1.25;
           font-size: 12px;
           font-weight: 600;
           color: #ffffff;
@@ -1561,25 +1593,24 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             <button
               type="button"
               onClick={() => handleHeroTabSwitch("cars")}
-              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
-                heroMainTab === "cars"
-                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
-                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
-              }`}
-            >
-              <Car
-                className={`w-4 h-4 transition-all duration-300 ${
-                  heroMainTab === "cars"
-                    ? "text-fourth"
-                    : "text-white/75 group-hover:text-white"
+              className={`group relative flex items-center gap-2 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${heroMainTab === "cars"
+                ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
                 }`}
+            >
+              <img
+                src="/bodytype.svg"
+                alt="Cars"
+                className={`w-5 h-5 shrink-0 object-contain transition-opacity duration-300 ${heroMainTab === "cars"
+                  ? "opacity-100"
+                  : "opacity-75 group-hover:opacity-100"
+                  }`}
               />
               <span
-                className={`text-xs sm:text-sm tracking-tight transition-colors ${
-                  heroMainTab === "cars"
-                    ? "font-bold text-white"
-                    : "font-medium text-white/75 group-hover:text-white"
-                }`}
+                className={`text-xs sm:text-sm leading-none tracking-tight transition-colors ${heroMainTab === "cars"
+                  ? "font-bold text-white"
+                  : "font-medium text-white/75 group-hover:text-white"
+                  }`}
               >
                 Cars
               </span>
@@ -1589,25 +1620,24 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             <button
               type="button"
               onClick={() => handleHeroTabSwitch("bikes")}
-              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
-                heroMainTab === "bikes"
-                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
-                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
-              }`}
-            >
-              <Bike
-                className={`w-4 h-4 transition-all duration-300 ${
-                  heroMainTab === "bikes"
-                    ? "text-fourth"
-                    : "text-white/75 group-hover:text-white"
+              className={`group relative flex items-center gap-2 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${heroMainTab === "bikes"
+                ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
                 }`}
+            >
+              <img
+                src="/bike.svg"
+                alt="Bikes"
+                className={`w-5 h-5 shrink-0 object-contain transition-opacity duration-300 ${heroMainTab === "bikes"
+                  ? "opacity-100"
+                  : "opacity-75 group-hover:opacity-100"
+                  }`}
               />
               <span
-                className={`text-xs sm:text-sm tracking-tight transition-colors ${
-                  heroMainTab === "bikes"
-                    ? "font-bold text-white"
-                    : "font-medium text-white/75 group-hover:text-white"
-                }`}
+                className={`text-xs sm:text-sm leading-none tracking-tight transition-colors ${heroMainTab === "bikes"
+                  ? "font-bold text-white"
+                  : "font-medium text-white/75 group-hover:text-white"
+                  }`}
               >
                 Bikes
               </span>
@@ -1617,25 +1647,24 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             <button
               type="button"
               onClick={() => handleHeroTabSwitch("consult")}
-              className={`group relative flex items-center gap-2.5 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${
-                heroMainTab === "consult"
-                  ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
-                  : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
-              }`}
-            >
-              <User
-                className={`w-4 h-4 transition-all duration-300 ${
-                  heroMainTab === "consult"
-                    ? "text-fourth"
-                    : "text-white/75 group-hover:text-white"
+              className={`group relative flex items-center gap-2 px-5 h-[38px] rounded-t-[18px] rounded-b-lg transition-all duration-300 ease-out cursor-pointer ${heroMainTab === "consult"
+                ? "bg-white/20 backdrop-blur-xl border border-white/35 shadow-[0_2px_12px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.6)]"
+                : "bg-transparent hover:bg-white/[0.08] border border-transparent shadow-none"
                 }`}
+            >
+              <img
+                src="/consultant.svg"
+                alt="Consultants"
+                className={`w-5 h-5 shrink-0 object-contain transition-opacity duration-300 ${heroMainTab === "consult"
+                  ? "opacity-100"
+                  : "opacity-75 group-hover:opacity-100"
+                  }`}
               />
               <span
-                className={`text-xs sm:text-sm tracking-tight transition-colors ${
-                  heroMainTab === "consult"
-                    ? "font-bold text-white"
-                    : "font-medium text-white/75 group-hover:text-white"
-                }`}
+                className={`text-xs sm:text-sm leading-none tracking-tight transition-colors ${heroMainTab === "consult"
+                  ? "font-bold text-white"
+                  : "font-medium text-white/75 group-hover:text-white"
+                  }`}
               >
                 Consultants
               </span>
@@ -1658,10 +1687,12 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     }}
                   >
                     <div className="flex items-center gap-2.5 w-full">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <MapPin className="w-4 h-4 text-emerald-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/location.svg"
+                        alt="Location"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Location</div>
                         {activeTab === "location" ? (
                           <input
@@ -1686,7 +1717,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           </div>
                         )}
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-emerald-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "location" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[360px] lg-glass-dropdown rounded-xl p-2">
@@ -1748,25 +1779,20 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("vehicleType")}
                   >
                     <div className="flex items-center gap-2.5 w-full">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        {vehicleType === "2 Wheeler" ? (
-                          <Bike className="w-4 h-4 text-blue-400" />
-                        ) : vehicleType === "4 Wheeler" ? (
-                          <Car className="w-4 h-4 text-blue-400" />
-                        ) : (
-                          <Layers className="w-4 h-4 text-blue-400" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/bodytype.svg"
+                        alt="Vehicle Type"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Vehicle Type</div>
                         <div className={vehicleType ? "lg-value" : "lg-value placeholder"}>
                           {vehicleType || "Select type"}
                         </div>
                       </div>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${
-                          activeTab === "vehicleType" ? "rotate-180 text-blue-400" : ""
-                        }`}
+                        className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "vehicleType" ? "rotate-180 text-white" : ""
+                          }`}
                       />
                     </div>
                     {activeTab === "vehicleType" && (
@@ -1794,11 +1820,10 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                                 setVehicleType(type.label);
                                 openNextAvailableTab("vehicleType", type.label);
                               }}
-                              className={`w-full py-2 px-3 rounded-lg text-left text-sm font-semibold transition-colors cursor-pointer ${
-                                vehicleType === type.label
-                                  ? "bg-white/15 text-white"
-                                  : "text-white/80 hover:bg-white/10 hover:text-white"
-                              }`}
+                              className={`w-full py-2 px-3 rounded-lg text-left text-sm font-semibold transition-colors cursor-pointer ${vehicleType === type.label
+                                ? "bg-white/15 text-white"
+                                : "text-white/80 hover:bg-white/10 hover:text-white"
+                                }`}
                             >
                               {type.label}
                             </button>
@@ -1816,16 +1841,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("priceRange")}
                   >
                     <div className="flex items-center gap-2.5 w-full">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-xs text-yellow-400">₹</span>
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/budget.svg"
+                        alt="Price Range"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Price Range</div>
                         <div className={priceRange ? "lg-value" : "lg-value placeholder"}>
                           {priceRange || "Select price"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "priceRange" ? "rotate-180 text-yellow-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "priceRange" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "priceRange" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
@@ -1868,16 +1895,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("service")}
                   >
                     <div className="flex items-center gap-2.5 w-full">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <Sparkles className="w-4 h-4 text-purple-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/service.svg"
+                        alt="Service"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Service</div>
                         <div className={service ? "lg-value" : "lg-value placeholder"}>
                           {service || "Select service"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "service" ? "rotate-180 text-purple-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "service" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "service" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[280px] lg-glass-dropdown rounded-xl p-2">
@@ -1928,16 +1957,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("availability")}
                   >
                     <div className="flex items-center gap-2.5 w-full">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <Clock className="w-4 h-4 text-cyan-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/availability.svg"
+                        alt="Availability"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Availability</div>
                         <div className={availability ? "lg-value" : "lg-value placeholder"}>
                           {availability || "Select availability"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "availability" ? "rotate-180 text-cyan-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "availability" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "availability" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
@@ -1983,10 +2014,12 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     }}
                   >
                     <div className="flex items-center gap-2 w-full">
-                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/location.svg"
+                        alt="Location"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Location</div>
                         {activeTab === "location" ? (
                           <input
@@ -2011,7 +2044,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           </div>
                         )}
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-emerald-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "location" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "location" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[360px] lg-glass-dropdown rounded-xl p-2">
@@ -2078,16 +2111,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     }}
                   >
                     <div className="flex items-center gap-2 w-full">
-                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <CarFront className="w-3.5 h-3.5 text-indigo-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/bodytype.svg"
+                        alt="Body Type"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Body Type</div>
                         <div className={bodyType ? "lg-value" : "lg-value placeholder"}>
                           {bodyType || "Select body type"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "bodyType" ? "rotate-180 text-indigo-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "bodyType" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "bodyType" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
@@ -2135,16 +2170,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("fuel")}
                   >
                     <div className="flex items-center gap-2 w-full">
-                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <Fuel className="w-3.5 h-3.5 text-amber-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/fueltype.svg"
+                        alt="Fuel Type"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Fuel Type</div>
                         <div className={fuelType ? "lg-value" : "lg-value placeholder"}>
                           {fuelType || "Select fuel type"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "fuel" ? "rotate-180 text-amber-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "fuel" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "fuel" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
@@ -2190,10 +2227,12 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     }}
                   >
                     <div className="flex items-center gap-2 w-full">
-                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <Tag className="w-3.5 h-3.5 text-cyan-400" />
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/brand.svg"
+                        alt="Brand"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Brand</div>
                         {activeTab === "brand" ? (
                           <input
@@ -2218,7 +2257,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                           </div>
                         )}
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "brand" ? "rotate-180 text-cyan-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "brand" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "brand" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-[320px] lg-glass-dropdown rounded-xl p-2">
@@ -2295,16 +2334,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                     onClick={() => handleActiveTabChange("budget")}
                   >
                     <div className="flex items-center gap-2 w-full">
-                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <span className="font-bold text-xs text-yellow-400">₹</span>
-                      </div>
-                      <div className="flex-1 min-w-0">
+                      <img
+                        src="/budget.svg"
+                        alt="Budget"
+                        className="w-6.5 h-6.5 shrink-0 object-contain"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <div className="lg-label">Budget</div>
                         <div className={budget ? "lg-value" : "lg-value placeholder"}>
                           {budget || "Select budget"}
                         </div>
                       </div>
-                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "budget" ? "rotate-180 text-yellow-400" : ""}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 text-white/50 shrink-0 transition-transform duration-200 ${activeTab === "budget" ? "rotate-180 text-white" : ""}`} />
                     </div>
                     {activeTab === "budget" && (
                       <div className="absolute top-[110%] left-0 z-[100] dropdown-active shadow-2xl w-60 lg-glass-dropdown rounded-xl p-2">
@@ -2342,23 +2383,22 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               )}
 
               <div className="pl-2 pr-1 flex items-center shrink-0">
-                <button
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="md"
+                  showIcon={false}
                   onClick={handleSearch}
+                  loading={isSearching}
                   disabled={isSearching}
-                  className="h-[48px] px-5 sm:px-6 rounded-2xl bg-fourth hover:brightness-105 active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm shadow-black/20 hover:shadow-md transition-all cursor-pointer whitespace-nowrap"
+                  className="h-[48px] px-5 sm:px-6 rounded-full bg-fourth border-fourth text-white hover:bg-fourth/90 hover:border-fourth/90 font-bold text-xs sm:text-sm shadow-sm shadow-black/20 hover:shadow-md whitespace-nowrap"
                   aria-label={internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
                 >
-                  {isSearching ? (
-                    <Loader2
-                      className="animate-spin w-4 h-4"
-                    />
-                  ) : (
-                    <Search className="w-4 h-4" strokeWidth={2.5} />
-                  )}
+                  {!isSearching && <Search className="w-4 h-4 shrink-0" strokeWidth={2.5} />}
                   <span className="font-semibold tracking-tight">
                     {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
                   </span>
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -2383,9 +2423,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/e-challan-check"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-fourth/15 text-fourth group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <FileText className="w-5 h-5" />
-              </div>
+              <img
+                src="/echallan.svg"
+                alt="E-Challan Check"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   E-Challan
@@ -2400,9 +2442,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/rc-check"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-500/15 text-indigo-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <CreditCard className="w-5 h-5" />
-              </div>
+              <img
+                src="/rc.svg"
+                alt="RC Details"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   RC
@@ -2417,9 +2461,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/finance-check"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-500/15 text-cyan-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <Landmark className="w-5 h-5" />
-              </div>
+              <img
+                src="/finance.svg"
+                alt="Finance Check"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   Finance
@@ -2434,9 +2480,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/insurance-check"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-sky-500/15 text-sky-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
+              <img
+                src="/insurance.svg"
+                alt="Insurance Check"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   Insurance
@@ -2451,9 +2499,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/puc-fitness-check"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <Leaf className="w-5 h-5" />
-              </div>
+              <img
+                src="/puc.svg"
+                alt="PUC & Fitness"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   PUC &amp;
@@ -2468,9 +2518,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/coming-soon"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-500/15 text-amber-400 group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-xs">
-                <TrendingUp className="w-5 h-5" />
-              </div>
+              <img
+                src="/valuation.svg"
+                alt="Vehicle Valuation"
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs sm:text-sm font-bold text-white transition-colors">
                   Vehicle
@@ -2503,9 +2555,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/e-challan-check"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-fourth/15 text-fourth shrink-0">
-                <FileText className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/echallan.svg"
+                alt="E-Challan Check"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">E-Challan</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
@@ -2516,9 +2570,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/rc-check"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-indigo-500/15 text-indigo-400 shrink-0">
-                <CreditCard className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/rc.svg"
+                alt="RC Details"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">RC</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Details</span>
@@ -2529,9 +2585,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/finance-check"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-cyan-500/15 text-cyan-400 shrink-0">
-                <Landmark className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/finance.svg"
+                alt="Finance Check"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">Finance</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
@@ -2542,9 +2600,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/insurance-check"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-sky-500/15 text-sky-400 shrink-0">
-                <ShieldCheck className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/insurance.svg"
+                alt="Insurance Check"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">Insurance</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
@@ -2555,9 +2615,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/vehicle-tools/puc-fitness-check"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-emerald-500/15 text-emerald-400 shrink-0">
-                <Leaf className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/puc.svg"
+                alt="PUC & Fitness"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">PUC &amp;</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Fitness</span>
@@ -2568,9 +2630,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
               href="/coming-soon"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-amber-500/15 text-amber-400 shrink-0">
-                <TrendingUp className="w-3.5 h-3.5" />
-              </div>
+              <img
+                src="/valuation.svg"
+                alt="Vehicle Valuation"
+                className="w-6 h-6 shrink-0 object-contain"
+              />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-[10px] font-bold text-white truncate">Valuation</span>
                 <span className="text-[9px] font-medium text-white/70 truncate">Vehicle</span>
@@ -2583,11 +2647,10 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
       {/* MOBILE FIXED FLOATING/MORPHING SEARCH BAR (SMOOTHLY SWIPES TO RIGHT-SIDE ICON ON SCROLL) */}
       <div
         ref={mobileTriggerRef}
-        className={`lg:hidden fixed z-40 transition-all duration-500 ease-in-out ${
-          isScrolled
-            ? "bottom-4 right-4 w-14 h-14"
-            : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
-        }`}
+        className={`lg:hidden fixed z-40 transition-all duration-500 ease-in-out ${isScrolled
+          ? "bottom-4 right-4 w-14 h-14"
+          : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
+          }`}
       >
         <button
           type="button"
@@ -2595,31 +2658,28 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             setMobileOpen(true);
             setActiveTab("location");
           }}
-          className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${
-            isScrolled
-              ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
-              : "bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)] pl-5 pr-2"
-          }`}
+          className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${isScrolled
+            ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
+            : "bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)] pl-5 pr-2"
+            }`}
           aria-label="Search vehicles"
         >
           {/* Text: collapses width and fades out smoothly on scroll */}
           <span
-            className={`font-medium text-white text-sm sm:text-base tracking-wide transition-all duration-500 ease-in-out whitespace-nowrap overflow-hidden ${
-              isScrolled
-                ? "max-w-0 opacity-0 pointer-events-none"
-                : "max-w-[220px] opacity-100"
-            }`}
+            className={`font-medium text-white text-sm sm:text-base tracking-wide transition-all duration-500 ease-in-out whitespace-nowrap overflow-hidden ${isScrolled
+              ? "max-w-0 opacity-0 pointer-events-none"
+              : "max-w-[220px] opacity-100"
+              }`}
           >
             Start your search
           </span>
 
           {/* Search Icon Container: only icon is bg-fourth, fills w-14 when scrolled */}
           <div
-            className={`flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${
-              isScrolled
-                ? "w-full h-full bg-transparent text-white"
-                : "w-10 h-10 rounded-full bg-fourth text-white shadow-md shadow-fourth/30 group-hover:scale-105"
-            }`}
+            className={`flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${isScrolled
+              ? "w-full h-full bg-transparent text-white"
+              : "w-10 h-10 rounded-full bg-fourth text-white shadow-md shadow-fourth/30 group-hover:scale-105"
+              }`}
           >
             <Search size={isScrolled ? 22 : 18} className="text-white shrink-0" />
           </div>
@@ -2675,11 +2735,14 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 setVehicleType("4 Wheeler");
                 setActiveTab("location");
               }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
-                heroMainTab === "cars" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
-              }`}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                }`}
             >
-              <Car size={18} strokeWidth={1.5} />
+              <img
+                src="/bodytype.svg"
+                alt="Cars"
+                className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+              />
               Cars
               {heroMainTab === "cars" && internalActiveType === "vehicle" && (
                 <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
@@ -2694,11 +2757,14 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 setBodyType("");
                 setActiveTab("location");
               }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
-                heroMainTab === "bikes" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
-              }`}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                }`}
             >
-              <Bike size={18} strokeWidth={1.5} />
+              <img
+                src="/bike.svg"
+                alt="Bikes"
+                className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+              />
               Bikes
               {heroMainTab === "bikes" && internalActiveType === "vehicle" && (
                 <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
@@ -2712,11 +2778,14 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 setVehicleType("");
                 setActiveTab("location");
               }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${
-                internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"
-              }`}
+              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                }`}
             >
-              <User size={18} strokeWidth={1.5} />
+              <img
+                src="/consultant.svg"
+                alt="Consultant"
+                className={`w-5 h-5 object-contain transition-opacity ${internalActiveType === "consult" ? "opacity-100" : "opacity-50"}`}
+              />
               Consultant
               {internalActiveType === "consult" && (
                 <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
@@ -2734,13 +2803,18 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {(() => {
-                const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
-                const popularBrands = apiBrandsList.filter(b => {
-                  const makeName = b.makeName?.toLowerCase() || "";
-                  if (makeName === "mahindra renault") return false;
-                  return popularNames.some(name => makeName.includes(name));
-                });
-                const displayBrands = popularBrands.length > 0 ? popularBrands.slice(0, 6) : apiBrandsList.slice(0, 6);
+                const displayBrands = (() => {
+                  if (popularMakersList.length > 0) {
+                    return popularMakersList.slice(0, 6);
+                  }
+                  const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
+                  const popularBrands = apiBrandsList.filter(b => {
+                    const makeName = b.makeName?.toLowerCase() || "";
+                    if (makeName === "mahindra renault") return false;
+                    return popularNames.some(name => makeName.includes(name));
+                  });
+                  return popularBrands.length > 0 ? popularBrands.slice(0, 6) : apiBrandsList.slice(0, 6);
+                })();
 
                 return displayBrands.map((brand, idx) => (
                   <button
