@@ -17,12 +17,14 @@ export const getOtp = async ({
   countryCode,
   requestType,
   email,
+  avxLogin,
 }) => {
   const res = await axiosInstance.post(ENDPOINT.getOtp, {
     phoneNumber,
     countryCode,
     requestType,
     email,
+    ...(avxLogin ? { avxLogin: true } : {}),
   });
   return res.data;
 };

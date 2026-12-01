@@ -145,9 +145,14 @@ export default function InventoryComponent() {
 
   const maxLimit = listingLimitsData?.maxVehicleListingCount ?? 0;
   const currentCount = listingLimitsData?.currentVehicleListingCount ?? 0;
-  const percentage =
-    maxLimit > 0 ? Math.min((currentCount / maxLimit) * 100, 100) : 0;
-  const isNearLimit = maxLimit > 0 && maxLimit - currentCount <= 2;
+  const isUnlimited = Boolean(listingLimitsData?.unlimitedListing);
+  const percentage = isUnlimited
+    ? 100
+    : maxLimit > 0
+      ? Math.min((currentCount / maxLimit) * 100, 100)
+      : 0;
+  const isNearLimit =
+    !isUnlimited && maxLimit > 0 && maxLimit - currentCount <= 2;
 
   // 5. Suspended Vehicles Query (Paginated / Load More via Infinite Query)
   const {
@@ -307,6 +312,13 @@ export default function InventoryComponent() {
               </span>
               {listingLimitsLoading ? (
                 <span className="text-third text-xs">Loading limits...</span>
+              ) : isUnlimited ? (
+                <span className="font-bold text-base text-primary">
+                  {currentCount}{" "}
+                  <span className="text-third font-medium text-sm">
+                    / Unlimited Listing
+                  </span>
+                </span>
               ) : (
                 <span
                   className={`font-bold text-base ${isNearLimit ? "text-red-500 animate-pulse" : "text-primary"}`}
@@ -327,15 +339,17 @@ export default function InventoryComponent() {
             </div>
           </div>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            showIcon={false}
-            onClick={() => setIsUpgradeTierOpen(true)}
-            className="w-full sm:w-auto shrink-0 shadow-md hover:shadow-lg transition-all cursor-pointer text-xs md:text-sm whitespace-nowrap"
-          >
-            Get More Slots
-          </Button>
+          {!isUnlimited && (
+            <Button
+              variant="ghost"
+              size="sm"
+              showIcon={false}
+              onClick={() => setIsUpgradeTierOpen(true)}
+              className="w-full sm:w-auto shrink-0 shadow-md hover:shadow-lg transition-all cursor-pointer text-xs md:text-sm whitespace-nowrap"
+            >
+              Get More Slots
+            </Button>
+          )}
         </div>
 
         {/* 3️⃣ TOP PERFORMING VEHICLES */}

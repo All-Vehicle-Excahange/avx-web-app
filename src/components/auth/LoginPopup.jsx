@@ -94,6 +94,8 @@ function LoginPopup({
   const [accountType, setAccountType] = useState(() => initialAccountType || storeDefaultTab || "personal");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [isLoginFlow, setIsLoginFlow] = useState(false);
+  const [avxTapCount, setAvxTapCount] = useState(0);
+  const [isAvxLogin, setIsAvxLogin] = useState(false);
   const savedValuesRef = useRef({});
 
   const getFunnelProps = () => {
@@ -120,6 +122,8 @@ function LoginPopup({
       setAccountType(defaultTab);
       setAcceptedTerms(false);
       setIsLoginFlow(false);
+      setAvxTapCount(0);
+      setIsAvxLogin(false);
 
       const blockUntil = localStorage.getItem("otpBlockUntil");
       if (blockUntil) {
@@ -194,6 +198,8 @@ function LoginPopup({
       setAccountType("personal");
       useAuthStore.setState({ authPopupDefaultTab: "personal" });
       setAcceptedTerms(false);
+      setAvxTapCount(0);
+      setIsAvxLogin(false);
       localStorage.removeItem("otpBlockUntil");
       onClose();
     }, 150);
@@ -323,6 +329,7 @@ function LoginPopup({
           phoneNumber: phone,
           countryCode: "+91",
           requestType: isGoogleSignupFlow ? "SIGNUP" : "LOGIN",
+          ...(isAvxLogin ? { avxLogin: true } : {}),
         });
       } catch (err) {
         if (
@@ -334,6 +341,7 @@ function LoginPopup({
             phoneNumber: phone,
             countryCode: "+91",
             requestType: "SIGNUP",
+            ...(isAvxLogin ? { avxLogin: true } : {}),
           });
           isSignup = true;
         } else {
@@ -918,7 +926,25 @@ function LoginPopup({
             <div className="mt-4">
               <div className="flex items-center mb-4">
                 <div className="flex-1 border-t border-accent-gray/30"></div>
-                <span className="px-3 text-xs text-primary/50">or login with Google</span>
+                <span
+                  onClick={() => {
+                    if (isAvxLogin) return;
+                    const next = avxTapCount + 1;
+                    setAvxTapCount(next);
+                    if (next >= 3) {
+                      setIsAvxLogin(true);
+                    }
+                  }}
+                  className="px-3 text-xs text-primary/50 select-none cursor-default inline-flex items-center gap-1.5"
+                >
+                  <span>or login with Google</span>
+                  {isAvxLogin && (
+                    <span
+                      title="AVX Login Active"
+                      className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"
+                    />
+                  )}
+                </span>
                 <div className="flex-1 border-t border-accent-gray/30"></div>
               </div>
               <Button
