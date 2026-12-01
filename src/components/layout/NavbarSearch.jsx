@@ -33,6 +33,7 @@ import {
   getHomeFeedConsult,
 } from "@/services/user.service";
 import { getAndSearchMakers } from "@/services/filter";
+import { getPopularMakers } from "@/services/vehicleLookup.service";
 import { GlobalSearchService } from "@/services/globalSearch.service";
 import { getTopPicsQuery } from "@/queries/user.queries";
 import { useLocationStore } from "@/stores/useLocationStore";
@@ -149,6 +150,7 @@ const PLACEHOLDER_TEXTS = [
 // Global caches to prevent multiple API calls across component re-mounts
 let globalSuggestionsData = [];
 let globalApiBrandsList = [];
+let globalPopularMakersList = [];
 let isGlobalSuggestionsLoaded = false;
 let globalLoadPromise = null;
 
@@ -183,6 +185,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
 
   const [suggestionsData, setSuggestionsData] = useState([]);
   const [apiBrandsList, setApiBrandsList] = useState([]);
+  const [popularMakersList, setPopularMakersList] = useState([]);
   const [isSuggestionsLoaded, setIsSuggestionsLoaded] = useState(isGlobalSuggestionsLoaded);
 
   const searchContainerRef = useRef(null);
@@ -228,6 +231,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       if (apiBrandsList.length === 0 && globalApiBrandsList.length > 0) {
         setApiBrandsList(globalApiBrandsList);
       }
+      if (popularMakersList.length === 0 && globalPopularMakersList.length > 0) {
+        setPopularMakersList(globalPopularMakersList);
+      }
       setIsSuggestionsLoaded(true);
       return;
     }
@@ -237,6 +243,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       if (isGlobalSuggestionsLoaded) {
         setSuggestionsData(globalSuggestionsData);
         setApiBrandsList(globalApiBrandsList);
+        setPopularMakersList(globalPopularMakersList);
         setIsSuggestionsLoaded(true);
       }
       return;
@@ -291,14 +298,43 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
 
         globalSuggestionsData = loadedSuggestions;
 
-        // Fetch brands from API for logos
+        // Fetch brands from API for logos & popular makers
         try {
-          const makersRes = await getAndSearchMakers({ page: 1, limit: 100 });
-          if (makersRes?.data && Array.isArray(makersRes.data)) {
-            const sortedMakers = makersRes.data.sort((a, b) =>
+          const [makersRes, popularRes] = await Promise.allSettled([
+            getAndSearchMakers({ page: 1, limit: 100 }),
+            getPopularMakers(),
+          ]);
+
+          if (
+            makersRes.status === "fulfilled" &&
+            makersRes.value?.data &&
+            Array.isArray(makersRes.value.data)
+          ) {
+            const sortedMakers = makersRes.value.data.sort((a, b) =>
               (a.makeDisplay || a.makeName || "").localeCompare(a.makeDisplay || a.makeName || "")
             );
             globalApiBrandsList = sortedMakers;
+          }
+
+          if (
+            popularRes.status === "fulfilled" &&
+            popularRes.value?.data &&
+            Array.isArray(popularRes.value.data)
+          ) {
+            globalPopularMakersList = popularRes.value.data.map((m) => {
+              const rawName = String(m.makerName || m.makeName || "").trim();
+              const formattedName = rawName
+                ? rawName
+                    .toLowerCase()
+                    .replace(/\b\w/g, (c) => c.toUpperCase())
+                : "";
+              return {
+                makeId: m.makerId ?? m.makeId,
+                makeName: rawName,
+                makeDisplay: m.makeDisplay || formattedName,
+                logo: m.url || m.logo || "",
+              };
+            });
           }
         } catch (err) {
           console.error("Failed to load makers API", err);
@@ -314,9 +350,10 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
     if (isGlobalSuggestionsLoaded) {
       setSuggestionsData(globalSuggestionsData);
       setApiBrandsList(globalApiBrandsList);
+      setPopularMakersList(globalPopularMakersList);
       setIsSuggestionsLoaded(true);
     }
-  }, [isSuggestionsLoaded, suggestionsData.length, apiBrandsList.length]);
+  }, [isSuggestionsLoaded, suggestionsData.length, apiBrandsList.length, popularMakersList.length]);
 
   // Preload gracefully in the background after initial paint
   useEffect(() => {
@@ -1046,8 +1083,11 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
     }
   };
 
-  // Popular brands selection for 6-grid (matching old Navbar)
+  // Popular brands selection for 6-grid (from /popular-makers API, with fallback)
   const popularBrands = useMemo(() => {
+    if (popularMakersList.length > 0) {
+      return popularMakersList.slice(0, 6);
+    }
     const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
     const matched = apiBrandsList.filter((b) => {
       const makeName = b.makeName?.toLowerCase() || "";
@@ -1055,7 +1095,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       return popularNames.some((name) => makeName.includes(name));
     });
     return matched.length > 0 ? matched.slice(0, 6) : apiBrandsList.slice(0, 6);
-  }, [apiBrandsList]);
+  }, [popularMakersList, apiBrandsList]);
 
   // ── Render Suggestions Column Content ──
   const renderSuggestionsContent = () => (
@@ -1570,7 +1610,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
 
                     {/* Popular Brands Grid */}
                     <div className="grid grid-cols-6 gap-2">
-                      {apiBrandsList.length === 0 ? (
+                      {popularBrands.length === 0 ? (
                         [...Array(6)].map((_, idx) => (
                           <div
                             key={`popular-skeleton-${idx}`}
@@ -1883,13 +1923,6 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         {recentSearches.slice(0, 6).map((item, idx) => {
                           const consultantInfo = findConsultant(item.search);
                           const isConsultant = Boolean(consultantInfo);
-                          const badgeText =
-                            consultantInfo?.badge &&
-                              consultantInfo.badge !== "NOT_INSPECTED"
-                              ? consultantInfo.badge
-                              : consultantInfo?.tierTitle
-                                ? consultantInfo.tierTitle
-                                : "CONSULTANT";
 
                           return (
                             <div
@@ -1916,11 +1949,6 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <span className="flex-1 truncate">
                                 {item.search}
                               </span>
-                              {isConsultant && formatSearchBadge(badgeText, true) && (
-                                <span className="text-[9px] font-semibold text-fourth tracking-wider bg-fourth/10 px-1.5 py-0.5 rounded shrink-0">
-                                  {formatSearchBadge(badgeText, true)}
-                                </span>
-                              )}
                               {item.id && (
                                 <button
                                   type="button"
@@ -2035,14 +2063,6 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                                   <span className="text-[12px] font-semibold capitalize text-gray-900 truncate">
                                     {name}
                                   </span>
-                                  {consultant.tierTitle && (
-                                    <span className="text-[9px] font-medium text-fourth bg-fourth/10 px-1.5 py-0.2 rounded shrink-0">
-                                      {formatSearchBadge(
-                                        consultant.tierTitle,
-                                        true
-                                      )}
-                                    </span>
-                                  )}
                                 </div>
                                 <div className="flex items-center gap-2 text-[10px] text-gray-500 mt-0.5">
                                   {city && (
@@ -2300,7 +2320,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                       <span className="text-[12px]">Popular Brands</span>
                     </div>
                     <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                      {apiBrandsList.length === 0 || popularBrands.length === 0 ? (
+                      {popularBrands.length === 0 ? (
                         [...Array(6)].map((_, idx) => (
                           <div
                             key={`mob-popular-skel-${idx}`}
@@ -2659,11 +2679,6 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                                     <span className="text-[12px] font-semibold text-gray-900 truncate">
                                       {name}
                                     </span>
-                                    {formatSearchBadge(badge, true) && (
-                                      <span className="text-[9px] font-semibold text-fourth tracking-wider bg-fourth/10 px-1.5 py-0.2 rounded shrink-0">
-                                        {formatSearchBadge(badge, true)}
-                                      </span>
-                                    )}
                                   </div>
                                   <div className="flex items-center gap-1.5 text-[10.5px] text-gray-500 mt-0.5 truncate">
                                     {city && <span>{city}</span>}

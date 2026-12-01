@@ -3,6 +3,7 @@ import { axiosNodeInstance, handleNodeResponse } from "@/lib/axiosInstance";
 const ENDPOINT = {
   rcLookup: "/rc-lookup",
   echallanLookup: "/echallan-lookup",
+  popularMakers: "/popular-makers",
 };
 
 /**
@@ -31,6 +32,18 @@ export const getEChallanLookup = async (regNo) => {
     const res = await axiosNodeInstance.post(ENDPOINT.echallanLookup, {
       reg_no: cleanRegNo,
     });
+    return handleNodeResponse(res);
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Fetch popular vehicle makers from backend
+ */
+export const getPopularMakers = async () => {
+  try {
+    const res = await axiosNodeInstance.get(ENDPOINT.popularMakers);
     return handleNodeResponse(res);
   } catch (error) {
     throw error;
