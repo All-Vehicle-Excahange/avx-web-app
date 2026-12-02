@@ -4,6 +4,7 @@ import { axiosNodeInstance, handleNodeResponse } from "@/lib/axiosInstance";
 const ENDPOINT = {
   rcLookup: "/rc-lookup",
   echallanLookup: "/echallan-lookup",
+  valuation: `${(process.env.NEXT_PUBLIC_NODE_API_URL || "").replace(/\/lookup\/?$/, "")}/car-valuation/valuation/v2`,
 };
 
 const RESPONSE_ENCRYPT_KEY =
@@ -103,6 +104,27 @@ export const getEChallanLookup = async (regNo) => {
     const cleanRegNo = (regNo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const res = await axiosNodeInstance.post(ENDPOINT.echallanLookup, {
       reg_no: cleanRegNo,
+    });
+    return unwrapEncryptedNodeResponse(res);
+  } catch (error) {
+    handleLookupError(error);
+  }
+};
+
+/**
+ * Fetch vehicle resale valuation from backend (v2)
+ * @param {{ regNo: string, kmsDriven: number }} params
+ */
+export const getVehicleValuation = async ({ regNo, kmsDriven }) => {
+  try {
+    const cleanRegNo = (regNo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const cleanKms = Number(String(kmsDriven || 0).replace(/[^0-9]/g, "")) || 0;
+    const url = ENDPOINT.valuation.startsWith("http")
+      ? ENDPOINT.valuation
+      : "../car-valuation/valuation/v2";
+    const res = await axiosNodeInstance.post(url, {
+      regNo: cleanRegNo,
+      kmsDriven: cleanKms,
     });
     return unwrapEncryptedNodeResponse(res);
   } catch (error) {

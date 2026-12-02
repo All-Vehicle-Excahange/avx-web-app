@@ -137,7 +137,7 @@ const TOP_SERVICES = [
   {
     id: "valuation",
     title: "Vehicle Valuation",
-    href: "/coming-soon",
+    href: "/vehicle-tools/used-vehicle-valuation",
     icon: TrendingUp,
     iconColor: "text-purple-400 bg-purple-500/10 border-purple-500/20",
   },

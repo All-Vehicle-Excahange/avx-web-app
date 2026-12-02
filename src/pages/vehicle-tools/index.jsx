@@ -11,7 +11,7 @@ import { ChevronRight } from "lucide-react";
  * Reuses existing nav items; no change to individual tool UIs.
  */
 export default function VehicleToolsHubPage() {
-  const tools = VEHICLE_TOOLS_NAV.filter((t) => t.href !== "/coming-soon");
+  const tools = VEHICLE_TOOLS_NAV;
 
   return (
     <>
