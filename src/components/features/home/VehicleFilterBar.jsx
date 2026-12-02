@@ -2521,7 +2521,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             </Link>
 
             <Link
-              href="/coming-soon"
+              href="/vehicle-tools/used-vehicle-valuation"
               className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
             >
               <img
@@ -2633,7 +2633,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             </Link>
 
             <Link
-              href="/coming-soon"
+              href="/vehicle-tools/used-vehicle-valuation"
               className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
             >
               <img

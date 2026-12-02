@@ -192,7 +192,7 @@ export default function HamburgerDrawer({ open, onClose }) {
                     label="Used Vehicle Valuation"
                     hoveredTab={hoveredTab}
                     setHoveredTab={setHoveredTab}
-                    href="/coming-soon"
+                    href="/vehicle-tools/used-vehicle-valuation"
                     onClose={onClose}
                   />
                   <TabItem

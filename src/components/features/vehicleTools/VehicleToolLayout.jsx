@@ -78,7 +78,7 @@ export const VEHICLE_TOOLS_NAV = [
     id: "valuation",
     title: "Vehicle Valuation",
     shortTitle: "Valuation",
-    href: "/coming-soon",
+    href: "/vehicle-tools/used-vehicle-valuation",
     icon: TrendingUp,
     color: "from-white/10 to-transparent",
     badgeColor: "text-white/80 bg-white/10 border-white/15",
