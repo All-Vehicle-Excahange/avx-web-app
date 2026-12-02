@@ -32,8 +32,7 @@ import {
   deleteRecentSearchById,
   getHomeFeedConsult,
 } from "@/services/user.service";
-import { getAndSearchMakers } from "@/services/filter";
-import { getPopularMakers } from "@/services/vehicleLookup.service";
+import { getAndSearchMakers, getPopularMakers } from "@/services/filter";
 import { GlobalSearchService } from "@/services/globalSearch.service";
 import { getTopPicsQuery } from "@/queries/user.queries";
 import { useLocationStore } from "@/stores/useLocationStore";

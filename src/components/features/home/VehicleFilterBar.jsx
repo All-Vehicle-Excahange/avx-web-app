@@ -35,10 +35,10 @@ import { useRouter } from "next/router";
 import {
   getMakersByFuelOrBodyType,
   getAndSearchMakers,
+  getPopularMakers,
   SearchCityAndState,
   getPopularCityAndState,
 } from "@/services/filter";
-import { getPopularMakers } from "@/services/vehicleLookup.service";
 import { getAllConsultService } from "@/services/consult.filter.service";
 import { useUIStore } from "@/stores/useUIStore";
 import CustomSelect from "@/components/ui/custom-select";
