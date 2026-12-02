@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   Search,
@@ -149,6 +150,11 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
   /* ================= RECENT SEARCHES API (NAVBAR EQUIVALENT) ================= */
   const queryClient = useQueryClient();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    queueMicrotask(() => setIsClient(true));
+  }, []);
 
   const { data: recentSearchesData } = useQuery({
     queryKey: ["recentSearches"],
@@ -2644,14 +2650,17 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
         </div>
       </div>
 
-      {/* MOBILE FIXED FLOATING/MORPHING SEARCH BAR (SMOOTHLY SWIPES TO RIGHT-SIDE ICON ON SCROLL) */}
-      <div
-        ref={mobileTriggerRef}
-        className={`lg:hidden fixed z-40 transition-all duration-500 ease-in-out ${isScrolled
-          ? "bottom-4 right-4 w-14 h-14"
-          : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
-          }`}
-      >
+      {/* MOBILE FIXED FLOATING/MORPHING SEARCH BAR & MODAL (PORTALED TO BODY TO ESCAPE HERO STACKING CONTEXT) */}
+      {isClient &&
+        createPortal(
+          <>
+            <div
+              ref={mobileTriggerRef}
+              className={`lg:hidden fixed z-[1050] transition-all duration-500 ease-in-out ${isScrolled
+                ? "bottom-4 right-4 w-14 h-14"
+                : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
+                }`}
+            >
         <button
           type="button"
           onClick={() => {
@@ -2664,15 +2673,34 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
             }`}
           aria-label="Search vehicles"
         >
-          {/* Text: collapses width and fades out smoothly on scroll */}
-          <span
-            className={`font-medium text-white text-sm sm:text-base tracking-wide transition-all duration-500 ease-in-out whitespace-nowrap overflow-hidden ${isScrolled
+          {/* Animated Placeholder Text: collapses width and fades out smoothly on scroll */}
+          <div
+            className={`transition-all duration-500 ease-in-out overflow-hidden ${isScrolled
               ? "max-w-0 opacity-0 pointer-events-none"
-              : "max-w-[220px] opacity-100"
+              : "flex-1 min-w-0 max-w-[260px] opacity-100"
               }`}
           >
-            Start your search
-          </span>
+            <div className="h-[24px] overflow-hidden">
+              <div
+                className={`flex flex-col ${isTransitioning
+                  ? "transition-transform duration-500 ease-in-out"
+                  : ""
+                  }`}
+                style={{
+                  transform: `translateY(-${placeholderIdx * 24}px)`,
+                }}
+              >
+                {placeholderTexts.map((text, idx) => (
+                  <span
+                    key={idx}
+                    className="h-[24px] flex items-center font-medium text-white text-sm sm:text-base tracking-wide whitespace-nowrap truncate"
+                  >
+                    {text}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
 
           {/* Search Icon Container: only icon is bg-fourth, fills w-14 when scrolled */}
           <div
@@ -2701,7 +2729,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
         <div
           id="mobile-drawer"
-          className={`relative w-full sm:w-[90%] max-w-md bg-[#111111] rounded-t-3xl sm:rounded-3xl flex flex-col transition-transform duration-300 ${mobileOpen ? "translate-y-0" : "translate-y-full sm:scale-95"} max-h-[88dvh] h-[88dvh] sm:h-[90vh] overflow-y-auto custom-scrollbar pb-6`}
+          className={`relative w-full sm:w-[90%] max-w-md bg-[#111111] rounded-none sm:rounded-3xl flex flex-col transition-transform duration-300 ${mobileOpen ? "translate-y-0" : "translate-y-full sm:scale-95"} max-h-[100dvh] h-[100dvh] sm:max-h-[90vh] sm:h-[90vh] overflow-y-auto custom-scrollbar pb-6`}
         >
           {/* Header */}
           <div className="p-5 pb-1 flex justify-between items-start">
@@ -3237,6 +3265,9 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           </div>
         </div>
       </div>
+          </>,
+          document.body,
+        )}
     </>
   );
 }
