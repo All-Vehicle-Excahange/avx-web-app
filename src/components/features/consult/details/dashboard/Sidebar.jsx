@@ -15,6 +15,7 @@ import {
   HelpCircle,
   Car,
   Bell,
+  // ShieldCheck,
 } from "lucide-react";
 
 import { getSellerTierTitle } from "@/lib/helper";
@@ -31,6 +32,11 @@ const menu = [
     icon: InspectIcon,
     href: "/consult/dashboard/inspection",
   },
+  // {
+  //   label: "Vehicle Tools",
+  //   icon: ShieldCheck,
+  //   href: "/consult/dashboard/vehicle-tools",
+  // },
   {
     label: "Inquiries",
     icon: MessageSquare,

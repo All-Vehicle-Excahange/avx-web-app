@@ -17,7 +17,17 @@ const ENDPOINT = {
   SearchCityAndState: "/util/address/search-cities-states",
   getAllCities: "/util/address/cities",
   getFilterConsualt: "/consultation/filter/based-on-vehicles-filter",
-  getBrandsWithModels: "/search/brands-with-models"
+  getBrandsWithModels: "/search/brands-with-models",
+  getPopularMakers: "/popular-makers"
+};
+
+export const getPopularMakers = async () => {
+  try {
+    const res = await axiosNodeInstance.get(ENDPOINT.getPopularMakers);
+    return handleNodeResponse(res);
+  } catch (error) {
+    throw error;
+  }
 };
 
 export const getBrandsWithModels = async (data = {}, config = {}) => {

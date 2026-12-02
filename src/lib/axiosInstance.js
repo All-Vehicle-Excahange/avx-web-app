@@ -48,6 +48,11 @@ axiosNodeInstance.interceptors.request.use(
     config.headers = config.headers || {};
     config.headers["X-Client-Type"] = getClientType();
 
+    const token = useAuthStore.getState().token;
+    if (token) {
+      config.headers["Authorization"] = `Bearer ${token}`;
+    }
+
     try {
       const guestId = await setupGuestUser();
       if (guestId) {
@@ -60,6 +65,56 @@ axiosNodeInstance.interceptors.request.use(
     return config;
   },
   (error) => Promise.reject(error),
+);
+
+axiosNodeInstance.interceptors.response.use(
+  async (response) => {
+    const originalRequest = response.config;
+    if (
+      response.data?.code === "TOKEN_EXPIRED" &&
+      !originalRequest._retry &&
+      useAuthStore.getState().isLoggedIn
+    ) {
+      originalRequest._retry = true;
+      try {
+        await refreshUserToken();
+        const newToken = useAuthStore.getState().token;
+        if (newToken) {
+          originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
+        }
+        return axiosNodeInstance(originalRequest);
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    }
+    return response;
+  },
+  async (error) => {
+    const originalRequest = error.config;
+    const isTokenExpired =
+      error.response?.status === 401 ||
+      error.response?.data?.code === "TOKEN_EXPIRED";
+
+    if (
+      isTokenExpired &&
+      originalRequest &&
+      !originalRequest._retry &&
+      useAuthStore.getState().isLoggedIn
+    ) {
+      originalRequest._retry = true;
+      try {
+        await refreshUserToken();
+        const newToken = useAuthStore.getState().token;
+        if (newToken) {
+          originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
+        }
+        return axiosNodeInstance(originalRequest);
+      } catch (refreshError) {
+        return Promise.reject(refreshError);
+      }
+    }
+    return Promise.reject(error);
+  },
 );
 
 // Tracks an in-flight refresh so multiple simultaneous 401s share one refresh call
