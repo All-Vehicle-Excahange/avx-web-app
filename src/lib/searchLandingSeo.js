@@ -468,6 +468,62 @@ const CITY_BUYING_NOTES = {
       "For Rajkot bikes, prioritise paper clarity and a daylight test ride on mixed roads.",
     ],
   },
+  gujarat: {
+    title: "Buying used vehicles in Gujarat",
+    cars: [
+      "Gujarat used-car demand is strongest around Ahmedabad, Surat, Vadodara, Rajkot, and North Gujarat corridors such as Palanpur–Mehsana. Compare city hubs before travelling — petrol and CNG hatchbacks move fastest for dense city use, while diesel SUVs need clean highway service history.",
+      "Always verify RC match, insurance, challans, and hypothecation clearance before payment. Monsoon years deserve extra underbody and cabin moisture checks.",
+      "Reecomm consultants across Gujarat let you shortlist structured listings online, request optional inspections, and inquire without chasing WhatsApp-only ads.",
+    ],
+    bikes: [
+      "Gujarat two-wheeler buyers should prioritise clear RC ownership, tyre age, and a cold-start test. Heat and dust punish neglected chains and brakes — budget a first service after purchase.",
+      "Prefer verified consultant stock on Reecomm over informal cash deals, especially when comparing Ahmedabad and Palanpur bike inventory.",
+    ],
+  },
+  anand: {
+    title: "Buying used vehicles in Anand",
+    cars: [
+      "Anand buyers often bridge local yards with Ahmedabad and Vadodara stock for hatchbacks, compact sedans, and family MPVs. Cross-check similar year and kilometre cars so one yard cannot set the price.",
+      "Insist on RC match, insurance validity, and a proper daylight test drive before negotiating. Request an optional inspection when the listing supports it.",
+      "Use Reecomm to compare Anand-area photos and prices first, then inquire with the consultant managing the vehicle.",
+    ],
+    bikes: [
+      "Used bikes around Anand should include a cold-start test, tyre and brake checks, and clear ownership papers before you pay.",
+    ],
+  },
+  jalor: {
+    title: "Buying used vehicles in Jalor",
+    cars: [
+      "Jalor deals often involve practical hatchbacks and utility cars for town plus Rajasthan corridor travel. Compare prices with nearby Gujarat border stock when kilometres and year look similar.",
+      "Verify RC, insurance, and finance clearance in writing. Prefer structured Reecomm inquiries over cash-only roadside offers.",
+      "Inspect underbody rust, clutch feel, and flood signs carefully — older highway cars can hide expensive repairs behind a fresh wash.",
+    ],
+    bikes: [
+      "For Jalor two-wheelers, inspect frame welds, tyre date codes, and brakes, then confirm RC ownership before payment.",
+    ],
+  },
+  rajasthan: {
+    title: "Buying used vehicles in Rajasthan",
+    cars: [
+      "Rajasthan used-car buyers should compare city and border-town inventory carefully — heat, highway kilometres, and dust take a toll on suspension and AC systems. Shortlist by year, ownership, and service history before travelling.",
+      "Confirm RC match, insurance, and challans. Prefer verified consultant listings so conversations stay tied to a structured vehicle page.",
+      "Request an optional inspection on serious candidates, then negotiate after findings rather than against a single yard’s ask.",
+    ],
+    bikes: [
+      "Rajasthan two-wheeler deals should include a daylight test ride, tyre age check, and clear RC papers. Keep budget for insurance renewal and a basic service.",
+    ],
+  },
+  "banas-kantha": {
+    title: "Buying used vehicles in Banaskantha",
+    cars: [
+      "Banaskantha buyers frequently compare Palanpur, Tharad, Kanodar, and Chhapi stock for hatchbacks and compact SUVs on the Ahmedabad corridor. Cross-check similar year/km cars across nearby towns.",
+      "Verify RC match, insurance, and hypothecation clearance before payment. Use Reecomm storefronts to shortlist photos first, then visit only serious matches.",
+      "Request an optional 200-point inspection when offered — structure and engine checks matter more than cosmetic polish on older highway cars.",
+    ],
+    bikes: [
+      "Used bikes in Banaskantha should have clear ownership papers, a cold-start test, and tyre/brake life checks before you negotiate.",
+    ],
+  },
 };
 
 /**

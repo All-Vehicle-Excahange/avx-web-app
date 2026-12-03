@@ -77,11 +77,12 @@ function BuyWithConfidenceBanner() {
   );
 }
 
-function SpecialOffer({ isVehicleSold = false }) {
+function SpecialOffer({ isVehicleSold = false, adsEnabled = true }) {
   return (
     <div className={isVehicleSold ? "hidden lg:block w-full" : "w-full"}>
       <AdSenseAd
         slot={process.env.NEXT_PUBLIC_ADSENSE_VDP_SPECIAL_SLOT}
+        enabled={adsEnabled}
         mode="fallback"
         fallback={<BuyWithConfidenceBanner />}
         className="w-full rounded-xl overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[220px] xl:min-h-[300px]"

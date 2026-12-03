@@ -17,6 +17,7 @@ import VehicleSummaryRight from "./VehicleSummaryRight";
 import Testimonials from "./Testimonials";
 import SimulerVehicle from "./SimulerVehicle";
 import AdSenseAd from "@/components/common/AdSenseAd";
+import { isVehicleDetailAdEligible } from "@/lib/adsenseEligibility";
 import Navbar from "@/components/layout/Navbar";
 import VehicleOverviewMain from "./VehicleOverviewMain";
 
@@ -302,6 +303,7 @@ export default function VehicleDetails({
   }
 
   const isSold = vehicleOverview?.isVehicleSold || vehicleOverview?.status === "SOLD";
+  const adsEnabled = isVehicleDetailAdEligible(vehicleOverview);
 
   return (
     <>
@@ -427,12 +429,16 @@ export default function VehicleDetails({
                   isCheckingInspection={isCheckingInspection}
                 />
                 <Testimonials summary={vehicleSummary} />
-                <SpecialOffer isVehicleSold={vehicleOverview?.isVehicleSold} />
+                <SpecialOffer
+                  isVehicleSold={vehicleOverview?.isVehicleSold}
+                  adsEnabled={adsEnabled}
+                />
               </aside>
             </section>
           </section>
           <AdSenseAd
             slot={process.env.NEXT_PUBLIC_ADSENSE_VDP_SIMILAR_SLOT}
+            enabled={adsEnabled}
             className="w-full pt-6 md:pt-12"
           />
           <section className="pt-6 md:pt-12 flex flex-col gap-6 md:gap-12">

@@ -5,6 +5,7 @@ import {
   isAdSenseLoaderPath,
   isBlogAdEligible,
   isSearchLandingAdEligible,
+  isVehicleDetailAdEligible,
 } from "../src/lib/adsenseEligibility";
 
 describe("adsenseEligibility", () => {
@@ -58,6 +59,48 @@ describe("adsenseEligibility", () => {
     ).toBe(true);
     expect(
       isBlogAdEligible({ content: "x".repeat(500) }, { minChars: 400 }),
+    ).toBe(true);
+  });
+
+  test("VDP ads require active substantial listings", () => {
+    expect(isVehicleDetailAdEligible(null)).toBe(false);
+    expect(
+      isVehicleDetailAdEligible({
+        id: 1,
+        makerName: "Hyundai",
+        isVehicleSold: true,
+        images: [{}],
+      }),
+    ).toBe(false);
+    expect(
+      isVehicleDetailAdEligible({
+        id: 1,
+        makerName: "Hyundai",
+        status: "SOLD",
+        images: [{}],
+      }),
+    ).toBe(false);
+    expect(
+      isVehicleDetailAdEligible({
+        id: 1,
+        makerName: "Hyundai",
+        modelName: "Creta",
+      }),
+    ).toBe(false);
+    expect(
+      isVehicleDetailAdEligible({
+        id: 1,
+        makerName: "Hyundai",
+        modelName: "Creta",
+        images: [{ url: "/a.webp" }],
+      }),
+    ).toBe(true);
+    expect(
+      isVehicleDetailAdEligible({
+        id: 1,
+        makerName: "Hyundai",
+        description: "x".repeat(40),
+      }),
     ).toBe(true);
   });
 });

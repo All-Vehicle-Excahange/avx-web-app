@@ -1,5 +1,6 @@
 import { MOCK_POSTS } from "@/components/features/Blog/blogData";
 import { articles } from "@/components/features/help/Articles.data";
+import { isBlogAdEligible } from "@/lib/adsenseEligibility";
 
 const BASE_URL = "https://www.reecomm.com";
 
@@ -14,10 +15,13 @@ function buildUrlEntry(loc, priority = "0.6", changefreq = "weekly") {
 }
 
 export default function handler(req, res) {
+  // Safety net: omit thin/stub posts that fail the substantial-content bar
+  const substantialPosts = MOCK_POSTS.filter((post) => isBlogAdEligible(post));
+
   const urls = [
     buildUrlEntry(`${BASE_URL}/blog`, "0.7", "weekly"),
     buildUrlEntry(`${BASE_URL}/help`, "0.6", "monthly"),
-    ...MOCK_POSTS.map((post) =>
+    ...substantialPosts.map((post) =>
       buildUrlEntry(`${BASE_URL}${post.slug}`, "0.65", "monthly")
     ),
     ...articles.map((article) =>

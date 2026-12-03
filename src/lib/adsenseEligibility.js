@@ -69,3 +69,34 @@ export function isBlogAdEligible(
   const normalized = raw.replace(/\s+/g, " ").trim();
   return normalized.length >= minChars;
 }
+
+/**
+ * Vehicle detail page eligibility — avoid monetizing sold / sparse VDPs.
+ * Home stays always-on (substantial marketplace hub).
+ */
+export function isVehicleDetailAdEligible(vehicle) {
+  if (!vehicle || typeof vehicle !== "object") return false;
+  if (vehicle.isVehicleSold === true) return false;
+  if (String(vehicle.status || "").toUpperCase() === "SOLD") return false;
+
+  const images = vehicle.images || vehicle.vehicleImages || vehicle.photos;
+  const hasImages = Array.isArray(images)
+    ? images.length > 0
+    : Boolean(vehicle.primaryImage || vehicle.imageUrl || vehicle.thumbnail);
+
+  const desc = String(
+    vehicle.description ||
+      vehicle.vehicleDescription ||
+      vehicle.overview ||
+      "",
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+  const hasIdentity = Boolean(
+    vehicle.makerName || vehicle.modelName || vehicle.id,
+  );
+
+  // Need a real listing identity plus either images or meaningful description
+  if (!hasIdentity) return false;
+  return hasImages || desc.length >= 40;
+}

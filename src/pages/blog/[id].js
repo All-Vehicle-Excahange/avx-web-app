@@ -6,6 +6,7 @@ import Layout from "@/components/layout/Layout";
 import Navbar from "@/components/layout/Navbar";
 import Head from "next/head";
 import { MOCK_POSTS } from "@/components/features/Blog/blogData";
+import { isBlogAdEligible } from "@/lib/adsenseEligibility";
 
 function BlogDetailPage() {
   const router = useRouter();
@@ -18,6 +19,8 @@ function BlogDetailPage() {
   const pageTitle = post?.seoTitle || (post ? `${post.title} | Reecomm Blog` : "Blog Detail | Reecomm");
   const pageDesc = post?.seoDescription || (post ? post.description : "Read detailed articles and insights from Reecomm.");
   const canonicalUrl = post ? `https://www.reecomm.com${post.slug}` : "https://www.reecomm.com/blog";
+  // Prefer expansion; noindex only if a post still fails the substantial-content bar
+  const thinPost = Boolean(post) && !isBlogAdEligible(post);
 
   return (
     <>
@@ -25,6 +28,9 @@ function BlogDetailPage() {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <link key="canonical" rel="canonical" href={canonicalUrl} />
+        {thinPost && (
+          <meta name="robots" content="noindex, follow" />
+        )}
 
         {/* Dynamic Open Graph Tags */}
         <meta property="og:title" content={pageTitle} />

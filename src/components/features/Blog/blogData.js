@@ -1436,7 +1436,7 @@ export const MOCK_POSTS = [
           "A practical guide to buying a used Hyundai Creta in India — covering variants, pricing, and pre-purchase inspection.",
         url: "https://www.reecomm.com/blog/used-hyundai-creta-buying-guide-india",
         datePublished: "2026-09-01",
-        dateModified: "2026-09-01",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: {
           "@type": "Organization",
@@ -1472,25 +1472,47 @@ export const MOCK_POSTS = [
     ],
     content: `
       ### Quick answer
-      A used Hyundai Creta is one of India's most searched used SUVs. Before you buy, match the variant to your needs, verify service history, and get an independent inspection — especially on diesel models with higher km.
+      A used Hyundai Creta is one of India's most searched used SUVs. Before you buy, match the variant to your needs, verify service history, and get an independent inspection — especially on diesel models with higher kilometres. Shortlist live stock on [used Hyundai Creta cars](/search/buy-used-hyundai-creta-cars) and city hubs such as [used Creta cars in Ahmedabad](/search/buy-used-hyundai-creta-cars-ahmedabad) when available.
+
+      ### Who the used Creta is for
+      Families who want compact-SUV ground clearance, a high seating position, and strong resale usually shortlist the Creta first. City-only drivers often prefer petrol; mixed city–highway use with high annual kilometres can justify diesel if the service history is clean. Do not buy on brand loyalty alone — decide fuel, transmission, and budget band before you visit a yard.
 
       ### Variant guide
-      - **E / S**: Budget entry; fewer features but lower price
-      - **SX / SX+**: Most popular; sunroof, better safety pack on higher trims
-      - **Diesel vs Petrol**: Diesel for highway km; petrol for lower maintenance in city use
+      - **E / S**: Budget entry; fewer features but lower price — fine if you will add accessories carefully and still inspect structure.
+      - **SX / SX+**: Most popular; sunroof and better feature packs; higher resale demand in metro and Tier-2 cities.
+      - **Diesel vs Petrol**: Diesel for highway kilometres; petrol for lower day-to-day maintenance in dense city use.
+      - **Automatic vs Manual**: Automatics cost more used and need careful gearbox behaviour checks on a long test drive.
+
+      Also browse [used Hyundai cars](/search/buy-used-hyundai-cars) so one Creta listing cannot define the whole market for you.
+
+      ### How to think about price
+      There is no single “Creta market rate.” Compare three cars in a narrow year and kilometre band. Adjust for ownership count, pending insurance, accident repairs, and missing service stamps. A lower ask with unknown ownership is rarely cheaper than a slightly higher ask with clean papers and a stamped Hyundai service history.
 
       ### What to inspect on a used Creta
-      1. Clutch wear (diesel manual)
-      2. Turbo and EGR health (diesel)
-      3. Suspension bushings and tyre age
-      4. Flood/rust signs in underbody
-      5. RC, insurance, and pending challans
+      1. Clutch wear and biting point (diesel manual especially).
+      2. Turbo and EGR health — cold start smoke, lag, and unusual whistle under load.
+      3. Suspension bushings, ball joints, and tyre age codes (not only tread depth).
+      4. Flood or rust signs in underbody, boot wells, and cabin carpets.
+      5. Panel colour mismatch, overspray, and airbag light behaviour.
+      6. RC match, insurance validity, hypothecation clearance, and pending challans.
 
-      Browse verified used Creta listings on Reecomm with optional inspection reports.
+      Request an optional [200-point inspection](/inspection-process) before you pay on any Creta you are serious about.
+
+      ### Documents that stop bad deals
+      Match the seller or consultant identity to the RC. Confirm insurance through the transfer window. Get a written path to clear finance if hypothecation is open. Photograph the odometer and VIN during the visit, and keep your Reecomm inquiry tied to the exact listing.
+
+      ### Test drive with a purpose
+      Drive 20–30 minutes in real traffic and at highway speeds if you can. Listen for engine noise when hot, feel steering pull, check AC under load, and note vibration through the cabin. A short parking-lot loop hides the problems that show up after you own the car.
+
+      ### How Reecomm helps
+      Browse verified Creta and Hyundai stock, inquire through the platform, and prefer consultants who answer with specifics. Read [how Reecomm works](/reecomm-works) if this is your first verified-marketplace purchase. For Gujarat city shortlists, open [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) or [used cars in Palanpur](/search/buy-used-cars-palanpur) alongside Creta filters.
+
+      ### Negotiate only after evidence
+      Agree a ceiling that includes transfer and insurance. Negotiate after inspection findings, not before. Walk away from daylight refusals, “full cash today” pressure, or cars that do not match listing photos.
     `,
     image: "/blog/blog-1.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "1 September 2026",
+    date: "3 December 2026",
   },
   {
     id: 15,
@@ -1510,7 +1532,7 @@ export const MOCK_POSTS = [
         headline: "Used Toyota Cars in India — Best Models Under ₹10 Lakh",
         url: "https://www.reecomm.com/blog/used-toyota-cars-india-best-models",
         datePublished: "2026-09-01",
-        dateModified: "2026-09-01",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -1531,26 +1553,49 @@ export const MOCK_POSTS = [
     ],
     content: `
       ### Quick answer
-      Used Toyota cars command strong resale because of reliability and service network. Under ₹10 lakh, look at Corolla Altis, Etios, and select Innova entries — but verify km, accident history, and RC transfer status.
+      Used Toyota cars command strong resale because of reliability and a wide service network. Under ₹10 lakh, look at Corolla Altis, Etios, and select Innova entries — but verify kilometres, accident history, and RC transfer status before you pay. Start with [used Toyota cars](/search/buy-used-toyota-cars) and compare peers in your city.
+
+      ### Why buyers shortlist Toyota used
+      Toyota holds value better than many brands when papers and service stamps are clean. That premium only makes sense if you still inspect structure, flood history, and odometer consistency. A neglected Innova is not automatically “safer” than a well-kept Maruti — condition beats badge.
 
       ### Top used Toyota models
-      | Model | Why buyers choose it |
-      |-------|---------------------|
-      | Innova / Crysta | Space, diesel durability, family use |
-      | Fortuner | SUV demand, strong resale |
-      | Corolla Altis | Comfort, highway stability |
-      | Etios / Liva | Low running cost, easy maintenance |
-      | Urban Cruiser | Compact SUV, city-friendly |
+      | Model | Why buyers choose it | Watch-outs |
+      |-------|---------------------|------------|
+      | Innova / Crysta | Space, diesel durability, family use | High-km taxis and fleet cars need deep inspection |
+      | Fortuner | SUV demand, strong resale | Accident repairs and lift kits hide expensive damage |
+      | Corolla Altis | Comfort, highway stability | Check AC, suspension, and service gaps |
+      | Etios / Liva | Low running cost, easy maintenance | Confirm ownership count and rust |
+      | Urban Cruiser | Compact SUV, city-friendly | Compare against similar compact SUVs on price |
+
+      Also open [used cars under ₹10 lakh](/search/buy-used-cars-under-10-lakhs) so you see non-Toyota alternatives in the same budget.
+
+      ### How to set a fair budget
+      Fix a ceiling that includes registration transfer, insurance renewal, and a first service. Under ₹10 lakh, cleaner Corolla Altis or Etios cars often beat older high-km Fortuners on ownership cost. Compare three similar listings on Reecomm before travelling to a yard.
 
       ### Documents to verify
-      - RC match with seller
-      - Insurance validity
-      - Service history / Toyota service stamps
-      - No pending finance hypothecation
+      - RC match with the person or consultant selling
+      - Insurance validity through the transfer window
+      - Toyota service stamps / invoices that match the odometer story
+      - No pending finance hypothecation (or a clear NOC path)
+      - Open challans checked before payment
+
+      Photograph RC, VIN, and odometer during the visit. Keep the Reecomm inquiry linked to that listing.
+
+      ### Mechanical checks that matter on Toyotas
+      Cold start behaviour, clutch and gearbox feel in traffic, steering pull, brake bite, underbody rust after monsoon, and tyre date codes. On diesels, listen for unusual knock when hot. Request an optional [200-point inspection](/inspection-process) on any car you are ready to buy.
+
+      ### City context
+      For Gujarat buyers, pair national Toyota hubs with [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) or [used Toyota cars in Gujarat](/search/buy-used-toyota-cars-gujarat) when stocked. Do not let one Saturday yard set the price for the whole state.
+
+      ### How Reecomm helps
+      Browse verified Toyota inventory, inquire through the platform, and read [how Reecomm works](/reecomm-works) before your first visit. Prefer consultants who share clear engine and underbody photos over glossy exterior-only galleries.
+
+      ### Negotiate after evidence
+      Agree the ceiling, visit the strongest candidate first, and negotiate only after inspection findings. Walk away from cash-only pressure or cars that do not match listing photos.
     `,
     image: "/blog/blog-2.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "1 September 2026",
+    date: "3 December 2026",
   },
   {
     id: 16,
@@ -1606,26 +1651,42 @@ export const MOCK_POSTS = [
     ],
     content: `
       ### Quick answer
-      When buying a used bike in India, never skip RC verification, insurance transfer, and a physical inspection. Scams are common on open classifieds — use verified marketplaces with structured listings.
+      When buying a used bike in India, never skip RC verification, insurance transfer, and a physical inspection. Scams are common on open classifieds — prefer verified marketplaces with structured listings. Start with [used bikes and scooters](/search/buy-used-two-wheelers) and city hubs such as [used bikes in Ahmedabad](/search/buy-used-two-wheelers-ahmedabad).
 
-      ### RC & ownership
-      - Seller name must match RC
-      - Check challans on Parivahan / state portals
-      - Clear hypothecation if loan was paid off
-      - Complete Form 29 & 30 at RTO within 14 days of sale
+      ### Set the budget before the brand
+      Fix a ceiling that includes transfer, insurance, and immediate consumables (chain, pads, fluids, tyres). Under ₹50,000 the market is mostly commuter 100–125cc bikes and older scooters — see [used two-wheelers under ₹50k](/search/buy-used-two-wheelers-under-50k). Higher budgets open cleaner Royal Enfield and premium scooters, but condition still beats badge.
 
-      ### Physical checks
-      - Cold start smoke colour
-      - Chain/sprocket wear
-      - Brake pad thickness
-      - Tyre manufacturing date
-      - Accident repainting signs on frame
+      ### RC and ownership
+      - Seller name must match RC (or clear consultant authorisation)
+      - Check challans on Parivahan / state portals before you pay
+      - Clear hypothecation if a loan was paid off — get the NOC path in writing
+      - Complete Form 29 and 30 at the RTO promptly after sale
+      - Photograph frame number and odometer during the meeting
 
-      Browse used bikes and scooters on Reecomm with verified consultant listings.
+      Never accept “RC tomorrow” stories for full cash payment today.
+
+      ### Insurance and PUC
+      Valid third-party or comprehensive insurance and a current PUC are required for legal riding and transfer. Confirm the policy can cover you through the transfer window. Budget bikes with expired papers are not bargains — they are transfer delays waiting to happen.
+
+      ### Physical checks that catch expensive surprises
+      - Cold start smoke colour and idle stability
+      - Chain and sprocket wear, fork oil leaks, and brake bite
+      - Tyre manufacturing date codes (not only tread)
+      - Frame welds, crash damage, and bent mounts
+      - Accident repainting signs and mismatched panels
+      - Odometer consistency with service stickers when available
+
+      Test ride on a familiar road. A parking-lot loop hides gearbox and heat issues.
+
+      ### How Reecomm helps
+      Browse verified two-wheeler stock, inquire through the platform, and prefer consultants who answer with specifics. Read [how Reecomm works](/reecomm-works) if you are new to verified listings. For Gujarat city shortlists, open [used bikes in Ahmedabad](/search/buy-used-two-wheelers-ahmedabad) or [used bikes in Palanpur](/search/buy-used-two-wheelers-palanpur) when stocked.
+
+      ### After you buy
+      Change engine oil if history is unclear, set tyre pressures, and start registration transfer immediately. Keep copies of every signed form. A clean paperwork trail protects you if ownership timing is disputed later.
     `,
     image: "/blog/blog-3.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "1 September 2026",
+    date: "3 December 2026",
   },
   {
     id: 17,
@@ -1645,7 +1706,7 @@ export const MOCK_POSTS = [
         headline: "OLX vs Verified Used Car Marketplaces — What's Safer?",
         url: "https://www.reecomm.com/blog/olx-vs-verified-used-car-marketplaces-india",
         datePublished: "2026-09-01",
-        dateModified: "2026-09-01",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -1666,25 +1727,38 @@ export const MOCK_POSTS = [
     ],
     content: `
       ### Quick answer
-      OLX offers the largest volume of listings but minimal seller verification. Verified marketplaces like Reecomm add consultant verification, structured vehicle data, and optional inspections — which materially reduces buyer risk.
+      Open classifieds like OLX offer the largest volume of listings but minimal seller verification. Verified marketplaces like Reecomm add consultant verification, structured vehicle data, and optional inspections — which materially reduces buyer risk for most people. Browse [used cars for sale](/search/buy-used-cars) when you want structured stock instead of endless chat threads.
 
-      ### Comparison
+      ### What “verified” actually changes
+      Verification does not mean every car is perfect. It means you can usually identify who is selling, see standardized fields (year, kilometres, fuel, ownership), and inquire through a tracked workflow. That alone cuts the most common classifieds failures: fake photos, title confusion, and sellers who disappear after advance payment.
+
+      ### Side-by-side comparison
       | Factor | Open classifieds (OLX) | Verified marketplace (Reecomm) |
       |--------|------------------------|--------------------------------|
       | Seller verification | Limited | Consultant / dealer verification |
-      | Inspection | Buyer arranges independently | Optional Reecomm inspection |
-      | Listing structure | Variable quality | Standardized fields |
-      | Support | Minimal | Inquiry workflow with seller |
+      | Inspection | Buyer arranges independently | Optional Reecomm [inspection](/inspection-process) |
+      | Listing structure | Highly variable | Standardized fields and photos |
+      | Support | Minimal | Inquiry workflow with the seller |
+      | Document discipline | Buyer must chase everything | Easier to insist on RC match before visit |
 
-      ### When OLX still makes sense
-      OLX works if you are experienced, can inspect yourself, and verify all documents independently. For most buyers, verified listings save time and reduce fraud risk.
+      ### Risks that show up more on open classifieds
+      Misleading angles that hide panel damage, odometer stories that do not match service stickers, “owner out of station” excuses, and pressure to pay booking amounts before you have seen papers. Experienced buyers can navigate this; first-time buyers usually cannot.
 
-      ### Try Reecomm next
-      Browse [used cars for sale](/search/buy-used-cars), compare [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) when you buy locally, request an optional [inspection](/inspection-process), and learn the full buyer flow on [how Reecomm works](/reecomm-works).
+      ### When open classifieds still make sense
+      OLX can work if you already know the model, can inspect yourself or with a trusted mechanic, and will verify RC, challans, and insurance independently. Treat every listing as unverified until papers and a daylight viewing clear. Never pay full amount against photos alone.
+
+      ### How to use Reecomm without wasting visits
+      Shortlist three similar cars on [used cars for sale](/search/buy-used-cars), compare city hubs like [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad), inquire only on verified consultant stock, and schedule daylight viewings. Read [how Reecomm works](/reecomm-works) so family decision-makers know the flow before you travel.
+
+      ### Inspection still matters on every platform
+      Marketplace structure reduces seller risk; it does not replace mechanical diligence. Request an optional [200-point inspection](/inspection-process) on any car you are ready to pay for, and negotiate after findings — not before.
+
+      ### Bottom line
+      Volume without verification is fine for experts. Most buyers save money by paying a fair price on a clean, documented car rather than chasing the lowest ask on an unverified chat listing.
     `,
     image: "/blog/blog-1.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "1 September 2026",
+    date: "3 December 2026",
   },
   {
     id: 18,
@@ -1704,26 +1778,42 @@ export const MOCK_POSTS = [
         headline: "Best Used Cars in Ahmedabad Under ₹5 Lakh",
         url: "https://www.reecomm.com/blog/best-used-cars-ahmedabad-under-5-lakh",
         datePublished: "2026-09-01",
-        dateModified: "2026-09-01",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
     ],
     content: `
       ### Quick answer
-      Ahmedabad has strong demand for used cars under ₹5 lakh — especially Maruti Swift, Hyundai i10/i20, Honda Amaze, and Tata Altroz. Compare listings on Reecomm and verify RC transfer at Gujarat RTO.
+      Ahmedabad has strong demand for used cars under ₹5 lakh — especially Maruti Swift, Hyundai i10/i20, Honda Amaze, and older compact hatchbacks. Compare live stock on [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) and the national budget hub [used cars under ₹5 lakh](/search/buy-used-cars-under-5-lakhs), then verify RC transfer at the Gujarat RTO before you pay.
+
+      ### What under ₹5 lakh actually buys in Ahmedabad
+      Expect higher kilometres, older years, or fewer features — not a nearly-new SUV. Weekday SG Highway traffic and summer heat favour petrol or CNG hatchbacks with strong AC. Families who need more space should stretch the budget or accept higher-km Innova/Ertiga territory rather than forcing an under-₹5-lakh SUV with unknown repairs.
 
       ### Popular models under ₹5 lakh
-      - Maruti Swift / Wagon R — low running cost
-      - Hyundai Grand i10 / i20 — city-friendly
-      - Honda Amaze — sedan comfort
-      - Ford Figo / Ecosport (older years) — value picks
+      - **Maruti Swift / Wagon R** — low running cost, easy parts; check clutch and CNG kit paperwork.
+      - **Hyundai Grand i10 / i20** — city-friendly; inspect underbody rust after monsoon.
+      - **Honda Amaze** — sedan comfort; verify service gaps and AC performance.
+      - **Ford Figo / older Ecosport** — value picks; mechanical diligence matters more than badge.
+      - **Older diesel hatchbacks** — only if highway kilometres justify them and injection history is clean.
 
-      Browse [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) on Reecomm.
+      Also browse [used Maruti cars in Ahmedabad](/search/buy-used-maruti-suzuki-cars-ahmedabad) when you want brand-filtered stock in the same city.
+
+      ### Local buying tips for Ahmedabad
+      Peripheral yards can feel urgent on weekends. Do not skip papers because a car “won’t last till Monday.” Compare at least two similar listings on Reecomm before travelling. CNG cars are common — verify kit invoices and idle quality. After monsoon, check carpets, boot wells, and underbody for flood signs.
+
+      ### Documents and checks that protect the budget
+      Match RC to the seller or consultant, confirm insurance, clear hypothecation path, and photograph odometer plus VIN. Request an optional [200-point inspection](/inspection-process) if you are close to paying — budget cars hide expensive clutch, engine, and accident repairs that wipe out the “saving.”
+
+      ### How Reecomm helps
+      Open [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad), inquire on verified consultant stock, and read [how Reecomm works](/reecomm-works) before your first visit. Prefer listings with engine and interior photos over exterior-only washes.
+
+      ### Negotiate after you have seen the car
+      Agree a ceiling including transfer. Visit the stronger candidate first. Negotiate only after inspection findings. Walk away from daylight refusals or cars that do not match listing photos — under ₹5 lakh is where rushed deals hurt the most.
     `,
     image: "/blog/blog-2.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "1 September 2026",
+    date: "3 December 2026",
   },
 ];
 

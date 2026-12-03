@@ -795,7 +795,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Best Used Cars Under ₹5 Lakh in Gujarat",
         url: "https://www.reecomm.com/blog/best-used-cars-under-5-lakh-gujarat",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -850,7 +850,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Best Second Hand Cars in Ahmedabad — Buyer’s Guide",
         url: "https://www.reecomm.com/blog/second-hand-cars-ahmedabad-buyers-guide",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -877,10 +877,19 @@ export const GEO_CALENDAR_POSTS = [
 
       ### Start here
       Open [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad), inquire only on verified consultant stock, schedule daylight viewings, and negotiate after inspection — not before.
+
+      ### Neighbourhood and traffic reality
+      SG Highway, Satellite, Bopal, and Naroda corridors behave differently at rush hour. A car that feels fine in a quiet Sunday yard can feel underpowered or rough in weekday traffic. Prefer petrol or well-documented CNG for dense city loops; keep diesel only if your weekly highway kilometres justify it.
+
+      ### Comparing peers without getting stuck
+      Open [used cars under ₹5 lakh](/search/buy-used-cars-under-5-lakhs) and [used Maruti cars in Ahmedabad](/search/buy-used-maruti-suzuki-cars-ahmedabad) beside the city hub so one consultant’s ask cannot define the market. Note year, kilometres, ownership, and missing photos side by side before you travel.
+
+      ### After you shortlist
+      Schedule daylight meetings, refuse “advance to hold” without papers, and keep every promise in the Reecomm inquiry thread. If the car on site differs from the listing, stop — Ahmedabad supply is deep enough that you do not need a compromised deal.
 `,
     image: "/blog/blog-2.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
   {
     id: 29,
@@ -900,7 +909,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Used Swift Price in Gujarat — What Buyers Should Check",
         url: "https://www.reecomm.com/blog/used-swift-price-gujarat",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -925,10 +934,16 @@ export const GEO_CALENDAR_POSTS = [
 
       ### Negotiate only after you have seen the car
       Agree a ceiling including transfer and insurance. Inquire on two Reecomm listings, visit the stronger candidate first, and only then talk final price. If the seller refuses daylight viewing or independent checks, walk away.
+
+      ### Gujarat-specific paperwork notes
+      Confirm RC transfer steps for your district RTO early. Keep insurance active through the window. Photograph challan screens and hypothecation status before money moves. A clean Swift with average kilometres usually beats a cheaper car with incomplete papers.
+
+      ### When to walk past a “deal”
+      Fresh undercoat with no accident disclosure, mismatched door gaps, CNG kits without invoices, or sellers who refuse a cold start are soft exits. Gujarat has enough Swift stock on Reecomm that patience usually pays more than rushing Saturday pressure.
 `,
     image: "/blog/blog-1.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
   {
     id: 30,
@@ -948,7 +963,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Best Used Bikes Under ₹50,000 in Gujarat",
         url: "https://www.reecomm.com/blog/used-bikes-under-50000-gujarat",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -975,10 +990,16 @@ export const GEO_CALENDAR_POSTS = [
 
       ### After you buy
       Change engine oil if history is unclear, set tyre pressures, and confirm registration transfer steps promptly. Budget bikes punish neglect faster than expensive ones — treat the first service as part of the purchase.
+
+      ### Gujarat riding context
+      Heat, dust, and monsoon standing water punish neglected chains and brakes. Prefer bikes with recent consumables over glossy bodywork alone. For Ahmedabad commuting, a boring well-maintained 110–125cc often beats a neglected “premium” badge in this budget.
+
+      ### Red flags that end the meeting
+      Soft frame welds, rebuilt crash fairings sold as “scratches,” refused test rides, and RC names that do not match the person collecting cash. Use [used bikes in Palanpur](/search/buy-used-two-wheelers-palanpur) or other city hubs when stocked so you always have a second peer to compare.
 `,
     image: "/blog/blog-2.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
   {
     id: 31,
@@ -998,7 +1019,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Things to Check Before Buying a Second Hand Car",
         url: "https://www.reecomm.com/blog/things-to-check-before-buying-second-hand-car",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -1026,10 +1047,16 @@ export const GEO_CALENDAR_POSTS = [
 
       ### Payment discipline
       Agree the ceiling including transfer costs. Negotiate after inspection findings, not before. Avoid cash-only pressure and unsigned “full payment today” demands. If documents or the car diverge from the listing, stop the deal.
+
+      ### Build a written checklist before you leave home
+      Print or save: RC match, insurance, challans, hypothecation, cold start, clutch, steering, brakes, underbody, tyre dates, VIN photo, odometer photo. Tick items on site. Memory fails when a seller is talking fast.
+
+      ### Use inventory peers as your price anchor
+      Open [used cars for sale](/search/buy-used-cars) and a city hub such as [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad). Note three similar years and kilometre bands. Negotiate against that set — not against the seller’s “market rate” claim.
 `,
     image: "/blog/blog-1.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
   {
     id: 32,
@@ -1049,7 +1076,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "How to Sell Your Old Car in Gujarat",
         url: "https://www.reecomm.com/blog/how-to-sell-old-car-gujarat",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -1072,10 +1099,16 @@ export const GEO_CALENDAR_POSTS = [
 
       ### After the sale
       Complete RTO transfer steps promptly, cancel or transfer insurance correctly, and keep copies of every signed page. A clean exit protects you if the buyer later disputes ownership timing.
+
+      ### Make the listing easy to trust
+      Shoot daylight photos of all four sides, odometer, engine bay, and interiors. State kilometres and ownership honestly. Buyers in Gujarat abandon chats that look staged. A clear Reecomm listing with complete fields usually attracts better inquiries than a vague “best price” post.
+
+      ### Timing and local demand
+      Festival and wedding seasons can move family cars faster in cities like Ahmedabad and Palanpur — but only if papers are ready. Do not wait until the day of a visit to discover hypothecation is still open. Prepare NOCs early so serious buyers can close.
 `,
     image: "/blog/blog-2.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
   {
     id: 33,
@@ -1095,7 +1128,7 @@ export const GEO_CALENDAR_POSTS = [
         headline: "Used Royal Enfield Hunter 350 in Ahmedabad — Price & Checks",
         url: "https://www.reecomm.com/blog/used-royal-enfield-hunter-350-ahmedabad",
         datePublished: "2026-11-18",
-        dateModified: "2026-11-23",
+        dateModified: "2026-12-03",
         author: { "@type": "Organization", name: "Reecomm" },
         publisher: { "@type": "Organization", name: "Reecomm" },
       },
@@ -1124,10 +1157,16 @@ export const GEO_CALENDAR_POSTS = [
 
       ### Before you pay
       Match RC, photograph frame number and odometer, agree transfer steps in writing, and walk away from bikes that differ from listing photos. A slightly higher clean Hunter beats a cheap crash repair every time.
+
+      ### Ahmedabad riding notes
+      City traffic plus weekend highway stretches reward a well-serviced Hunter more than cosmetic accessories. Check heat soak after a real ride, not a short loop. Prefer bikes with documented service over louder aftermarket exhausts that may hide mechanical noise.
+
+      ### Compare before you commit
+      Keep [used Royal Enfield two-wheelers in Ahmedabad](/search/buy-used-royal-enfield-two-wheelers-ahmedabad) and [used bikes in Ahmedabad](/search/buy-used-two-wheelers-ahmedabad) open side by side. If only one Hunter is listed locally, widen to state or brand hubs rather than overpaying for scarcity theatre.
 `,
     image: "/blog/blog-1.webp",
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
-    date: "23 November 2026",
+    date: "3 December 2026",
   },
 ];
 

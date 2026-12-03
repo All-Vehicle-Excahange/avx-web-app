@@ -1352,12 +1352,16 @@ async function generateSearchIndex() {
       "gandhinagar",
       "patan",
       "unjha",
-      "chhota-udepur",
       "chhapi",
       "tharad",
       "himatnagar",
       "vadodara",
       "rajkot",
+      "gujarat",
+      "anand",
+      "jalor",
+      "rajasthan",
+      "banas-kantha",
     ]);
     const coveragePath = path.join(PUBLIC_DIR, "seo_inventory_coverage.json");
     const topCombos = [...comboHits.entries()]

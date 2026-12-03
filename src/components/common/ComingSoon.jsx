@@ -31,6 +31,7 @@ export default function ComingSoon({
           name="description"
           content={`${displayTitle} is coming soon on Reecomm. Stay tuned for new updates and features.`}
         />
+        <meta name="robots" content="noindex, follow" />
       </Head>
 
       <div className="fixed top-0 inset-x-0 z-50">
