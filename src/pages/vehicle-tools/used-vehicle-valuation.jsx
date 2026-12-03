@@ -3,7 +3,13 @@ import React, { useState } from "react";
 import VehicleToolLayout from "@/components/features/vehicleTools/VehicleToolLayout";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { getVehicleValuation } from "@/services/vehicleLookup.service";
+import {
+  getVehicleValuation,
+  getValuationMakers,
+  getValuationModels,
+  getValuationVariants,
+  getManualVehicleValuation,
+} from "@/services/vehicleLookup.service";
 import {
   TrendingUp,
   ChevronRight,
@@ -22,6 +28,9 @@ import {
   RotateCcw,
   Sparkles,
   Tag,
+  Search,
+  Car,
+  ArrowLeft,
 } from "lucide-react";
 
 // Top services navigation row
@@ -92,6 +101,22 @@ function formatINR(val) {
   return `₹${num.toLocaleString("en-IN")}`;
 }
 
+function formatValuationShort(label, numVal) {
+  if (label) return label;
+  const num = Number(numVal);
+  if (!num || isNaN(num)) return "N/A";
+  if (num >= 100000) {
+    return `₹${(num / 100000).toFixed(2)} Lakh`;
+  }
+  return formatINR(num);
+}
+
+const STEP_LABELS = {
+  MAKER_SELECTION: "Select Car Make",
+  MODEL_SELECTION: "Select Car Model",
+  VARIANT_SELECTION: "Select Variant",
+};
+
 export default function UsedVehicleValuationPage() {
   const [regNo, setRegNo] = useState("");
   const [kmsDriven, setKmsDriven] = useState("");
@@ -99,6 +124,59 @@ export default function UsedVehicleValuationPage() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  // Manual selection flow state (Outcome B: nextStep + context)
+  const [manualFlow, setManualFlow] = useState(null);
+  const [manualOptions, setManualOptions] = useState({
+    makers: [],
+    models: [],
+    variants: [],
+  });
+  const [manualLoading, setManualLoading] = useState(false);
+  const [manualError, setManualError] = useState("");
+  const [manualQuery, setManualQuery] = useState("");
+
+  const scrollToSection = (id) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  };
+
+  const fetchManualStepData = async (step, ctx) => {
+    setManualLoading(true);
+    setManualError("");
+    setManualQuery("");
+
+    try {
+      if (step === "MAKER_SELECTION") {
+        const res = await getValuationMakers();
+        const makers = res?.data?.makers || res?.makers || [];
+        setManualOptions((prev) => ({ ...prev, makers }));
+      } else if (step === "MODEL_SELECTION") {
+        const res = await getValuationModels({
+          centralMakeId: ctx.centralMakeId,
+          year: ctx.year,
+        });
+        const models = res?.data?.models || res?.models || [];
+        setManualOptions((prev) => ({ ...prev, models }));
+      } else if (step === "VARIANT_SELECTION") {
+        const res = await getValuationVariants({
+          centralModelId: ctx.centralModelId,
+          year: ctx.year,
+        });
+        const variants = res?.data?.variants || res?.variants || [];
+        setManualOptions((prev) => ({ ...prev, variants }));
+      }
+    } catch (err) {
+      console.error("Manual valuation step error:", err);
+      setManualError(
+        err?.message || "Failed to load vehicle options. Please try again.",
+      );
+    } finally {
+      setManualLoading(false);
+    }
+  };
 
   const handleValuation = async (e) => {
     e.preventDefault();
@@ -116,6 +194,9 @@ export default function UsedVehicleValuationPage() {
     }
 
     setError("");
+    setManualError("");
+    setManualFlow(null);
+    setResult(null);
     setLoading(true);
 
     try {
@@ -124,10 +205,41 @@ export default function UsedVehicleValuationPage() {
         kmsDriven: cleanKms,
       });
 
-      const priceComp =
-        resJson?.data?.priceComponent || resJson?.priceComponent;
+      if (!resJson || resJson.success === false) {
+        throw new Error(
+          resJson?.message || "Could not calculate valuation for this vehicle.",
+        );
+      }
 
-      if (!resJson || resJson.success === false || !priceComp) {
+      const dataPayload = resJson?.data || resJson;
+      const priceComp = dataPayload?.priceComponent;
+      const nextStep = dataPayload?.nextStep;
+      const context = dataPayload?.context;
+
+      // Outcome B: Manual selection required
+      if (nextStep && context) {
+        const hasOwnerCount = Number(context.ownerCount) >= 1;
+        const mergedContext = {
+          ...context,
+          ownerCount: hasOwnerCount ? Number(context.ownerCount) : 1,
+          kmsDriven: context.kmsDriven ?? cleanKms,
+        };
+        setManualFlow({
+          step: nextStep,
+          initialStep: nextStep,
+          regNo: cleanReg,
+          context: mergedContext,
+          hasContextOwnerCount: hasOwnerCount,
+          selectedMake: null,
+          selectedModel: null,
+        });
+        scrollToSection("manual-valuation-section");
+        await fetchManualStepData(nextStep, mergedContext);
+        return;
+      }
+
+      // Outcome A: Direct valuation returned
+      if (!priceComp) {
         throw new Error(
           resJson?.message || "Could not calculate valuation for this vehicle.",
         );
@@ -138,11 +250,7 @@ export default function UsedVehicleValuationPage() {
         kmsDriven: cleanKms,
         priceComponent: priceComp,
       });
-
-      setTimeout(() => {
-        const el = document.getElementById("valuation-report-section");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
+      scrollToSection("valuation-report-section");
     } catch (err) {
       console.error("Valuation lookup error:", err);
       setError(
@@ -151,6 +259,99 @@ export default function UsedVehicleValuationPage() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSelectMaker = async (maker) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      centralMakeId: maker.centralMakeId,
+    };
+    setManualFlow((prev) => ({
+      ...prev,
+      step: "MODEL_SELECTION",
+      context: nextCtx,
+      selectedMake: maker,
+      selectedModel: null,
+    }));
+    await fetchManualStepData("MODEL_SELECTION", nextCtx);
+  };
+
+  const handleSelectModel = async (model) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      centralModelId: model.centralModelId,
+    };
+    setManualFlow((prev) => ({
+      ...prev,
+      step: "VARIANT_SELECTION",
+      context: nextCtx,
+      selectedModel: model,
+    }));
+    await fetchManualStepData("VARIANT_SELECTION", nextCtx);
+  };
+
+  const handleSelectVariant = async (variant) => {
+    if (!manualFlow) return;
+    setManualLoading(true);
+    setManualError("");
+
+    try {
+      const ctx = manualFlow.context;
+      const resJson = await getManualVehicleValuation({
+        centralVariantId: variant.centralVariantId,
+        year: variant.year || ctx.year,
+        ownerCount: ctx.ownerCount || 1,
+        kmsDriven: ctx.kmsDriven,
+      });
+
+      const priceComp =
+        resJson?.data?.priceComponent || resJson?.priceComponent;
+
+      if (!resJson || resJson.success === false || !priceComp) {
+        throw new Error(
+          resJson?.message || "Could not calculate valuation for this variant.",
+        );
+      }
+
+      setResult({
+        regNo: manualFlow.regNo,
+        kmsDriven: ctx.kmsDriven,
+        priceComponent: priceComp,
+        vehicleName:
+          variant.displayName ||
+          [manualFlow.selectedMake?.name, manualFlow.selectedModel?.name, variant.name]
+            .filter(Boolean)
+            .join(" "),
+      });
+      setManualFlow(null);
+      scrollToSection("valuation-report-section");
+    } catch (err) {
+      console.error("Manual valuation submit error:", err);
+      setManualError(
+        err?.message || "Unable to fetch valuation for the selected variant.",
+      );
+    } finally {
+      setManualLoading(false);
+    }
+  };
+
+  const handleManualBack = () => {
+    if (!manualFlow) return;
+    setManualError("");
+    setManualQuery("");
+    if (manualFlow.step === "VARIANT_SELECTION") {
+      setManualFlow((prev) => ({ ...prev, step: "MODEL_SELECTION" }));
+      if (!manualOptions.models.length && manualFlow.context.centralMakeId) {
+        fetchManualStepData("MODEL_SELECTION", manualFlow.context);
+      }
+    } else if (manualFlow.step === "MODEL_SELECTION") {
+      setManualFlow((prev) => ({ ...prev, step: "MAKER_SELECTION" }));
+      if (!manualOptions.makers.length) {
+        fetchManualStepData("MAKER_SELECTION", manualFlow.context);
+      }
     }
   };
 
@@ -266,6 +467,7 @@ export default function UsedVehicleValuationPage() {
                           onClick={() => {
                             setRegNo("");
                             setResult(null);
+                            setManualFlow(null);
                           }}
                           className="text-white/50 hover:text-white p-1 transition-colors cursor-pointer"
                         >
@@ -356,6 +558,253 @@ export default function UsedVehicleValuationPage() {
           </div>
         </section>
 
+        {/* ================= MANUAL SELECTION FLOW SECTION (OUTCOME B) ================= */}
+        {manualFlow && !result && (
+          <section
+            id="manual-valuation-section"
+            className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-xl shadow-xl space-y-6 animate-fade-up"
+          >
+            {/* Header & Step Progress */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+                  <Car className="w-3.5 h-3.5" />
+                  <span>Manual Selection Required • {manualFlow.regNo}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white font-primary pt-1">
+                  {STEP_LABELS[manualFlow.step] || "Select Vehicle Details"}
+                </h2>
+                <p className="text-xs text-white/60">
+                  {manualFlow.context?.year ? `Year: ${manualFlow.context.year} • ` : ""}
+                  {manualFlow.context?.ownerCount ? `Owner: ${manualFlow.context.ownerCount} • ` : ""}
+                  Odometer: {Number(manualFlow.context?.kmsDriven || 0).toLocaleString("en-IN")} km
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {manualFlow.step !== "MAKER_SELECTION" && (
+                  <button
+                    type="button"
+                    onClick={handleManualBack}
+                    disabled={manualLoading}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/85 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setManualFlow(null);
+                    setManualError("");
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/85 hover:text-white transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Step Pills */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              {[
+                { key: "MAKER_SELECTION", label: "1. Make" },
+                { key: "MODEL_SELECTION", label: "2. Model" },
+                { key: "VARIANT_SELECTION", label: "3. Variant" },
+              ].map((item, idx, arr) => {
+                const active = manualFlow.step === item.key;
+                const order = { MAKER_SELECTION: 0, MODEL_SELECTION: 1, VARIANT_SELECTION: 2 };
+                const completed = order[manualFlow.step] > idx;
+                return (
+                  <React.Fragment key={item.key}>
+                    <span
+                      className={`px-3 py-1 rounded-full border ${active
+                        ? "bg-fourth/20 border-fourth text-white"
+                        : completed
+                          ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
+                          : "bg-white/5 border-white/10 text-white/45"
+                        }`}
+                    >
+                      {item.label}
+                    </span>
+                    {idx < arr.length - 1 && (
+                      <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            {/* Ownership Selector (shown on last step when ownerCount was not returned by API) */}
+            {manualFlow.step === "VARIANT_SELECTION" && !manualFlow.hasContextOwnerCount && (
+              <div className="space-y-2 p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                <label className="text-xs font-semibold text-white/75 block">
+                  Select Vehicle Ownership
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { value: 1, label: "1st Owner" },
+                    { value: 2, label: "2nd Owner" },
+                    { value: 3, label: "3rd Owner" },
+                    { value: 4, label: "4th+ Owner" },
+                  ].map((opt) => {
+                    const active = Number(manualFlow.context?.ownerCount) === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() =>
+                          setManualFlow((prev) => ({
+                            ...prev,
+                            context: { ...prev.context, ownerCount: opt.value },
+                          }))
+                        }
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
+                          ? "bg-fourth/25 border-fourth text-white shadow-xs"
+                          : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                          }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Search Filter */}
+            <div className="relative flex items-center bg-white/10 border border-white/20 focus-within:border-fourth rounded-xl px-3.5 py-2.5">
+              <Search className="w-4 h-4 text-white/50 shrink-0" />
+              <input
+                type="text"
+                value={manualQuery}
+                onChange={(e) => setManualQuery(e.target.value)}
+                placeholder={`Search ${manualFlow.step === "MAKER_SELECTION" ? "make" : manualFlow.step === "MODEL_SELECTION" ? "model" : "variant"}...`}
+                className="w-full pl-2.5 text-sm text-white placeholder-white/40 bg-transparent focus:outline-none"
+              />
+            </div>
+
+            {manualError && (
+              <p className="text-xs font-semibold text-rose-400 flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{manualError}</span>
+              </p>
+            )}
+
+            {/* Options Grid / List */}
+            {manualLoading ? (
+              <div className="py-12 flex flex-col items-center justify-center gap-3 text-white/70">
+                <Loader2 className="w-7 h-7 animate-spin text-fourth" />
+                <span className="text-sm font-medium">Loading options...</span>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
+                {manualFlow.step === "MAKER_SELECTION" &&
+                  manualOptions.makers
+                    .filter((m) =>
+                      (m.name || "").toLowerCase().includes(manualQuery.trim().toLowerCase()),
+                    )
+                    .map((maker) => (
+                      <button
+                        key={maker.centralMakeId}
+                        type="button"
+                        onClick={() => handleSelectMaker(maker)}
+                        className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-fourth/50 text-left transition-all cursor-pointer group"
+                      >
+                        {maker.imgUrl ? (
+                          <img
+                            src={maker.imgUrl}
+                            alt={maker.name}
+                            className="w-9 h-9 object-contain rounded-lg bg-white/90 p-1 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                            <Car className="w-4 h-4 text-white/60" />
+                          </div>
+                        )}
+                        <span className="text-sm font-semibold text-white group-hover:text-fourth transition-colors flex-1 truncate">
+                          {maker.name}
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0" />
+                      </button>
+                    ))}
+
+                {manualFlow.step === "MODEL_SELECTION" &&
+                  manualOptions.models
+                    .filter((m) =>
+                      (m.name || "").toLowerCase().includes(manualQuery.trim().toLowerCase()),
+                    )
+                    .map((model) => (
+                      <button
+                        key={model.centralModelId}
+                        type="button"
+                        onClick={() => handleSelectModel(model)}
+                        className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-fourth/50 text-left transition-all cursor-pointer group"
+                      >
+                        {model.carImage ? (
+                          <img
+                            src={model.carImage}
+                            alt={model.name}
+                            className="w-12 h-9 object-cover rounded-lg bg-white/10 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-12 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                            <Car className="w-4 h-4 text-white/60" />
+                          </div>
+                        )}
+                        <span className="text-sm font-semibold text-white group-hover:text-fourth transition-colors flex-1 truncate">
+                          {model.name}
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0" />
+                      </button>
+                    ))}
+
+                {manualFlow.step === "VARIANT_SELECTION" &&
+                  manualOptions.variants
+                    .filter((v) =>
+                      `${v.displayName || ""} ${v.name || ""} ${v.fuelType || ""}`
+                        .toLowerCase()
+                        .includes(manualQuery.trim().toLowerCase()),
+                    )
+                    .map((variant) => (
+                      <button
+                        key={variant.centralVariantId}
+                        type="button"
+                        onClick={() => handleSelectVariant(variant)}
+                        className="flex flex-col justify-between gap-1.5 p-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-fourth/50 text-left transition-all cursor-pointer group"
+                      >
+                        <div className="flex items-start justify-between gap-2 w-full">
+                          <span className="text-sm font-semibold text-white group-hover:text-fourth transition-colors">
+                            {variant.displayName || variant.name}
+                          </span>
+                          <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0 mt-0.5" />
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-white/60">
+                          {variant.fuelType && (
+                            <span className="px-2 py-0.5 rounded bg-white/10">
+                              {variant.fuelType}
+                            </span>
+                          )}
+                          {variant.transmissionType && (
+                            <span className="px-2 py-0.5 rounded bg-white/10">
+                              {variant.transmissionType}
+                            </span>
+                          )}
+                          {variant.engineDisplacement && (
+                            <span className="px-2 py-0.5 rounded bg-white/10">
+                              {variant.engineDisplacement} cc
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    ))}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* ================= VALUATION RESULTS SECTION (SINGLE CLEAN BOX) ================= */}
         {result && pc && (
           <section
@@ -366,11 +815,14 @@ export default function UsedVehicleValuationPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span> • Vehicle Valuation</span>
+                <span>Vehicle Valuation Report</span>
               </div>
               <button
                 type="button"
-                onClick={() => setResult(null)}
+                onClick={() => {
+                  setResult(null);
+                  setManualFlow(null);
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/85 hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -378,13 +830,18 @@ export default function UsedVehicleValuationPage() {
               </button>
             </div>
 
-            {/* Hero Price Row */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-white/10">
-              <div className="space-y-3">
+            {/* Hero Price Row: Market Price Range + Original On-Road Price */}
+            <div className="flex flex-col lg:flex-row lg:items-stretch justify-between gap-5 pb-6 border-b border-white/10">
+              <div className="space-y-3.5 flex-1">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center px-3 py-1 rounded-lg bg-[#fefefe] text-slate-950 font-mono font-bold text-xs sm:text-sm tracking-wider">
                     {result.regNo}
                   </span>
+                  {result.vehicleName && (
+                    <span className="text-xs sm:text-sm font-semibold text-white/90">
+                      {result.vehicleName}
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/75">
                     <Gauge className="w-3.5 h-3.5 text-fourth" />
                     <span>{result.kmsDriven.toLocaleString("en-IN")} km</span>
@@ -399,33 +856,41 @@ export default function UsedVehicleValuationPage() {
 
                 <div>
                   <span className="text-[11px] uppercase font-semibold text-white/50 tracking-wider block">
-                    {pc.cardHeading || "Recommended Price Range"}
+                    {pc.cardHeading || "Recommended Market Price Range"}
                   </span>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-primary tracking-tight mt-0.5">
-                    {pc.minVal} <span className="text-white/40 font-normal">–</span> {pc.maxVal}
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-primary tracking-tight mt-1">
+                    {formatValuationShort(pc.minVal, pc.minP)}{" "}
+                    <span className="text-white/40 font-normal">–</span>{" "}
+                    {formatValuationShort(pc.maxVal, pc.maxP)}
                   </h2>
                 </div>
               </div>
 
-              <div className="lg:text-right">
-                <span className="text-[11px] uppercase tracking-wider text-white/50 block">
-                  Original On-Road Price
-                </span>
-                <span className="text-xl sm:text-2xl font-bold text-white mt-0.5 block">
-                  {pc.orp || "N/A"}
-                </span>
-                <span className="text-xs text-white/45 font-mono block">
-                  {formatINR(pc.onRoadPrice)}
-                </span>
-              </div>
+              {(pc.orp || pc.onRoadPrice) && (
+                <div className="flex flex-col justify-center px-5 py-4 rounded-xl bg-white/[0.06] border border-white/15 lg:min-w-[240px] lg:text-right">
+                  <span className="text-[11px] uppercase font-semibold tracking-wider text-white/55 block">
+                    Original On-Road Price
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-extrabold text-white mt-1 block font-primary">
+                    {pc.orp || formatValuationShort(null, pc.onRoadPrice)}
+                  </span>
+                  {pc.onRoadPrice && (
+                    <span className="text-xs text-white/55 font-mono mt-0.5 block">
+                      Exact: {formatINR(pc.onRoadPrice)}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Visual Range Bar */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[11px] font-semibold text-white/60">
-                <span>Min: {pc.minVal}</span>
-                <span className="text-fourth">Sweet Spot: {pc.avgVal}</span>
-                <span>Max: {pc.maxVal}</span>
+                <span>Min: {formatValuationShort(pc.minVal, pc.minP)}</span>
+                <span className="text-fourth">
+                  Sweet Spot: {formatValuationShort(pc.avgVal, pc.avgP)}
+                </span>
+                <span>Max: {formatValuationShort(pc.maxVal, pc.maxP)}</span>
               </div>
               <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
                 <div className="h-full w-full rounded-full bg-gradient-to-r from-amber-400 via-fourth to-emerald-400" />
@@ -438,15 +903,19 @@ export default function UsedVehicleValuationPage() {
                 <span className="text-[11px] uppercase tracking-wider text-white/50 font-semibold block">
                   Minimum Fair ({pc.minValText || "Good"})
                 </span>
-                <p className="text-xl font-bold text-white">{pc.minVal}</p>
+                <p className="text-xl font-bold text-white">
+                  {formatValuationShort(pc.minVal, pc.minP)}
+                </p>
                 <p className="text-xs text-white/45 font-mono">{formatINR(pc.minP)}</p>
               </div>
 
               <div className="py-3 md:py-0 md:px-6 space-y-1">
                 <span className="text-[11px] uppercase tracking-wider text-fourth font-bold block">
-                  Recommended Average
+                  Recommended Market Price
                 </span>
-                <p className="text-2xl font-extrabold text-fourth">{pc.avgVal}</p>
+                <p className="text-2xl font-extrabold text-fourth">
+                  {formatValuationShort(pc.avgVal, pc.avgP)}
+                </p>
                 <p className="text-xs text-white/55 font-mono">{formatINR(pc.avgP)}</p>
               </div>
 
@@ -454,7 +923,9 @@ export default function UsedVehicleValuationPage() {
                 <span className="text-[11px] uppercase tracking-wider text-emerald-400/90 font-semibold block">
                   Maximum Market Value
                 </span>
-                <p className="text-xl font-bold text-white">{pc.maxVal}</p>
+                <p className="text-xl font-bold text-white">
+                  {formatValuationShort(pc.maxVal, pc.maxP)}
+                </p>
                 <p className="text-xs text-white/45 font-mono">{formatINR(pc.maxP)}</p>
               </div>
             </div>
@@ -473,8 +944,8 @@ export default function UsedVehicleValuationPage() {
           </section>
         )}
 
-        {/* ================= STATIC EDUCATIONAL & FAQ SECTIONS (HIDDEN WHEN RESULT IS ACTIVE) ================= */}
-        {!result && (
+        {/* ================= STATIC EDUCATIONAL & FAQ SECTIONS (HIDDEN WHEN RESULT OR MANUAL FLOW IS ACTIVE) ================= */}
+        {!result && !manualFlow && (
           <>
             <section className="bg-white/[0.05] border border-white/15 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
               <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-fourth/15 via-fourth/5 to-white/[0.03] border border-fourth/30">
