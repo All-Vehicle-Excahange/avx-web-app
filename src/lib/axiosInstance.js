@@ -72,16 +72,16 @@ axiosNodeInstance.interceptors.response.use(
     const originalRequest = response.config;
     if (
       response.data?.code === "TOKEN_EXPIRED" &&
-      !originalRequest._retry &&
-      useAuthStore.getState().isLoggedIn
+      !originalRequest._retry
     ) {
       originalRequest._retry = true;
       try {
-        await refreshUserToken();
+        await refreshUserToken(true);
         const newToken = useAuthStore.getState().token;
-        if (newToken) {
-          originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
+        if (!newToken) {
+          return response;
         }
+        originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
         return axiosNodeInstance(originalRequest);
       } catch (err) {
         return Promise.reject(err);
@@ -98,18 +98,20 @@ axiosNodeInstance.interceptors.response.use(
     if (
       isTokenExpired &&
       originalRequest &&
-      !originalRequest._retry &&
-      useAuthStore.getState().isLoggedIn
+      !originalRequest._retry
     ) {
       originalRequest._retry = true;
       try {
-        await refreshUserToken();
+        await refreshUserToken(true);
         const newToken = useAuthStore.getState().token;
-        if (newToken) {
-          originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
+        if (!newToken) {
+          forceLogout();
+          return Promise.reject(error);
         }
+        originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
         return axiosNodeInstance(originalRequest);
       } catch (refreshError) {
+        forceLogout();
         return Promise.reject(refreshError);
       }
     }
@@ -294,35 +296,46 @@ export const showBackendError = (error) => {
   toast.error(api?.message || "Request failed");
 };
 
-export const refreshUserToken = async () => {
+export const refreshUserToken = async (force = false) => {
   const { isLoggedIn } = useAuthStore.getState();
-  if (!isLoggedIn) return;
+  if (!isLoggedIn && !force) return;
 
-  try {
-    const res = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_URL}/auth/refresh`,
-              {},
-              {
-                withCredentials: true,
-                headers: {
-                  "X-Client-Type": getClientType(),
-                },
-              },
-    );
-    if (res.data?.data?.accessToken) {
-      const currentUser = useAuthStore.getState().user || {};
-      const newUserData = {
-        userMaster: {
-          ...currentUser,
-          ...(res.data.data.userMaster || {}),
-        },
-      };
-      useAuthStore.getState().login(newUserData, res.data.data.accessToken);
-    }
-    return res.data;
-  } catch (error) {
-    console.error("Manual refresh failed", error);
+  if (refreshPromise) {
+    return refreshPromise;
   }
+
+  refreshPromise = axios
+    .post(
+      `${process.env.NEXT_PUBLIC_API_URL}/auth/refresh`,
+      {},
+      {
+        withCredentials: true,
+        headers: {
+          "X-Client-Type": getClientType(),
+        },
+      },
+    )
+    .then((res) => {
+      refreshPromise = null;
+      if (res.data?.data?.accessToken) {
+        const currentUser = useAuthStore.getState().user || {};
+        const newUserData = {
+          userMaster: {
+            ...currentUser,
+            ...(res.data.data.userMaster || {}),
+          },
+        };
+        useAuthStore.getState().login(newUserData, res.data.data.accessToken);
+      }
+      return res.data;
+    })
+    .catch((error) => {
+      refreshPromise = null;
+      console.error("Manual refresh failed", error);
+      throw error;
+    });
+
+  return refreshPromise;
 };
 
 export default axiosInstance;
