@@ -32,7 +32,7 @@ import {
   initAmplitude,
   markPageEntered,
   trackHomepageViewed,
-  trackLandingPageViewed,
+  trackPageViewed,
   trackPageLeft,
   trackSessionStarted,
 } from "@/lib/amplitude";
@@ -122,7 +122,7 @@ export default function App({ Component, pageProps }) {
       path: router.asPath,
       pathname: router.pathname,
     });
-    trackLandingPageViewed({
+    trackPageViewed({
       path: router.asPath,
       pathname: router.pathname,
     });
@@ -147,7 +147,7 @@ export default function App({ Component, pageProps }) {
       setLoading(false);
       NProgress.done();
       gtag.pageview(url);
-      trackLandingPageViewed({ path: url });
+      trackPageViewed({ path: url });
       const pathOnly = typeof url === "string" ? url.split("?")[0] : "";
       markPageEntered({
         path: url,

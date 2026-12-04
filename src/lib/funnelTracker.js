@@ -11,7 +11,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 /** Must match backend FunnelEventName allowlist. */
 const FUNNEL_EVENT_ALLOWLIST = new Set([
   "session_started",
-  "landing_page_viewed",
+  "page_viewed",
   "homepage_viewed",
   "search_submitted",
   "search_results_viewed",

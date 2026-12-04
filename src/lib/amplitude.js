@@ -206,8 +206,14 @@ export function trackSessionStarted(properties = {}) {
   track("session_started", properties);
 }
 
+/** Any route/page view (not only first landing). */
+export function trackPageViewed(properties = {}) {
+  track("page_viewed", properties);
+}
+
+/** @deprecated use trackPageViewed */
 export function trackLandingPageViewed(properties = {}) {
-  track("landing_page_viewed", properties);
+  trackPageViewed(properties);
 }
 
 /**
