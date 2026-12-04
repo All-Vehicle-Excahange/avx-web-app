@@ -1,4 +1,5 @@
 import * as amplitude from "@amplitude/unified";
+import { enqueueFunnelEvent } from "@/lib/funnelTracker";
 
 const UTM_STORAGE_KEY = "amp_first_touch_utms";
 const SESSION_STARTED_KEY = "amp_session_started";
@@ -75,6 +76,13 @@ export function initAmplitude() {
 
 /** Generic track — no-ops if SDK not ready. Never send PII. Never throws into UI. */
 export function track(eventName, properties = {}) {
+  try {
+    // DB funnel dual-write is independent of Amplitude init / API key.
+    enqueueFunnelEvent(eventName, properties);
+  } catch {
+    // fail-soft
+  }
+
   try {
     if (!ensureInit()) return;
     amplitude.track(eventName, properties);
