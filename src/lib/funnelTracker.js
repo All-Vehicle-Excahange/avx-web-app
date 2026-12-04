@@ -10,16 +10,58 @@ import { useAuthStore } from "@/stores/useAuthStore";
 
 /** Must match backend FunnelEventName allowlist. */
 const FUNNEL_EVENT_ALLOWLIST = new Set([
+  // Session / navigation
   "session_started",
-  "page_viewed",
   "homepage_viewed",
+  "page_left",
+  // Marketplace browse
   "search_submitted",
   "search_results_viewed",
+  "filter_applied",
   "vehicle_detail_viewed",
+  "storefront_viewed",
+  // Inquire
+  "inquiry_login_required",
+  "inquiry_initiated",
   "inquiry_form_opened",
+  "inquiry_type_selected",
   "inquiry_form_abandoned",
   "inquiry_submitted",
-  "page_left",
+  // Call / offer
+  "call_initiated",
+  "call_submitted",
+  "make_offer_initiated",
+  "make_offer_option_selected",
+  "make_offer_submitted",
+  // Inspection
+  "inspection_started",
+  "inspection_schedule_opened",
+  "inspection_slot_selected",
+  "inspection_payment_started",
+  "inspection_payment_success",
+  "inspection_payment_failed",
+  "inspection_report_available",
+  // Auth
+  "wishlist_login_required",
+  "login_started",
+  "login_completed",
+  "signup_completed",
+  "otp_requested",
+  "otp_submitted",
+  "otp_verified",
+  "otp_failed",
+  "mobile_verification_started",
+  "mobile_verification_completed",
+  "mobile_verification_failed",
+  "profile_setup_started",
+  "profile_setup_completed",
+  "preferences_started",
+  "preferences_completed",
+  // Consultant
+  "become_consultant_page_viewed",
+  "plan_selected",
+  "subscription_payment_success",
+  "seller_panel_accessed",
 ]);
 
 const BLOCKED_PROPERTY_KEYS = new Set([

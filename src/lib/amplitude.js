@@ -207,11 +207,12 @@ export function trackSessionStarted(properties = {}) {
 }
 
 /** Any route/page view (not only first landing). */
-export function trackPageViewed(properties = {}) {
-  track("page_viewed", properties);
+/** Intentionally no-op — page_viewed was noisy and page is covered by named funnel events. */
+export function trackPageViewed(_properties = {}) {
+  // no-op
 }
 
-/** @deprecated use trackPageViewed */
+/** @deprecated use named page events (e.g. homepage_viewed) */
 export function trackLandingPageViewed(properties = {}) {
   trackPageViewed(properties);
 }
