@@ -284,26 +284,42 @@ export const getValuationVariants = async ({ centralModelId, year }) => {
 };
 
 /**
- * Fetch final vehicle valuation using manually selected IDs
- * @param {{ centralVariantId: number, year: number, ownerCount: number, kmsDriven: number }} params
+ * Fetch final vehicle valuation using manually selected IDs & metadata
+ * @param {object} params
  */
 export const getManualVehicleValuation = async ({
   centralVariantId,
   year,
   ownerCount,
   kmsDriven,
+  centralMakeId,
+  centralModelId,
+  make,
+  modelName,
+  variantName,
+  fuelType,
+  regNo,
 }) => {
   try {
     const url = resolveValuationUrl(
       ENDPOINT.valuationManual,
       "../car-valuation/valuation/v2/manual",
     );
-    const res = await axiosNodeInstance.post(url, {
+    const cleanRegNo = (regNo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const payload = {
       centralVariantId: Number(centralVariantId),
       year: Number(year),
       ownerCount: Math.max(1, Number(ownerCount) || 1),
       kmsDriven: Number(String(kmsDriven || 0).replace(/[^0-9]/g, "")) || 0,
-    });
+      ...(centralMakeId ? { centralMakeId: Number(centralMakeId) } : {}),
+      ...(centralModelId ? { centralModelId: Number(centralModelId) } : {}),
+      ...(make ? { make } : {}),
+      ...(modelName ? { modelName } : {}),
+      ...(variantName ? { variantName } : {}),
+      ...(fuelType ? { fuelType } : {}),
+      ...(cleanRegNo ? { regNo: cleanRegNo } : {}),
+    };
+    const res = await axiosNodeInstance.post(url, payload);
     return unwrapEncryptedNodeResponse(res);
   } catch (error) {
     handleLookupError(error);

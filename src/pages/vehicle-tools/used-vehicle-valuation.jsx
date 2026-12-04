@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import VehicleToolLayout from "@/components/features/vehicleTools/VehicleToolLayout";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuthStore } from "@/stores/useAuthStore";
 import {
   getVehicleValuation,
   getValuationMakers,
@@ -111,13 +112,29 @@ function formatValuationShort(label, numVal) {
   return formatINR(num);
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+const YEAR_OPTIONS = Array.from(
+  { length: CURRENT_YEAR - 1990 + 1 },
+  (_, idx) => CURRENT_YEAR - idx,
+);
+
+const OWNERSHIP_OPTIONS = [
+  { value: 1, label: "1st Owner" },
+  { value: 2, label: "2nd Owner" },
+  { value: 3, label: "3rd Owner" },
+  { value: 4, label: "4th Owner or more" },
+];
+
 const STEP_LABELS = {
   MAKER_SELECTION: "Select Car Make",
+  YEAR_SELECTION: "Select Registration Year",
   MODEL_SELECTION: "Select Car Model",
   VARIANT_SELECTION: "Select Variant",
+  OWNERSHIP_SELECTION: "Select Ownership",
 };
 
 export default function UsedVehicleValuationPage() {
+  const { isLoggedIn, openLoginPopup } = useAuthStore();
   const [regNo, setRegNo] = useState("");
   const [kmsDriven, setKmsDriven] = useState("");
   const [loading, setLoading] = useState(false);
@@ -180,6 +197,13 @@ export default function UsedVehicleValuationPage() {
 
   const handleValuation = async (e) => {
     e.preventDefault();
+    if (!isLoggedIn) {
+      openLoginPopup({
+        entry_context: "vehicle_valuation",
+        trigger_action: "view_report",
+      });
+      return;
+    }
     const cleanReg = (regNo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const cleanKms = Number(String(kmsDriven || "").replace(/[^0-9]/g, ""));
 
@@ -218,23 +242,42 @@ export default function UsedVehicleValuationPage() {
 
       // Outcome B: Manual selection required
       if (nextStep && context) {
-        const hasOwnerCount = Number(context.ownerCount) >= 1;
+        const hasContextMake = Boolean(context.centralMakeId);
+        const hasContextYear = Boolean(Number(context.year) >= 1990);
+        const hasContextModel = Boolean(context.centralModelId);
+        const hasContextOwnerCount = Boolean(Number(context.ownerCount) >= 1);
+
         const mergedContext = {
           ...context,
-          ownerCount: hasOwnerCount ? Number(context.ownerCount) : 1,
+          year: hasContextYear ? Number(context.year) : undefined,
+          ownerCount: hasContextOwnerCount ? Number(context.ownerCount) : undefined,
           kmsDriven: context.kmsDriven ?? cleanKms,
         };
+
+        const startStep =
+          nextStep === "MAKER_SELECTION"
+            ? "MAKER_SELECTION"
+            : !hasContextYear
+              ? "YEAR_SELECTION"
+              : nextStep;
+
         setManualFlow({
-          step: nextStep,
-          initialStep: nextStep,
+          step: startStep,
+          initialStep: startStep,
           regNo: cleanReg,
           context: mergedContext,
-          hasContextOwnerCount: hasOwnerCount,
+          hasContextMake,
+          hasContextYear,
+          hasContextModel,
+          hasContextOwnerCount,
           selectedMake: null,
           selectedModel: null,
+          selectedVariant: null,
         });
         scrollToSection("manual-valuation-section");
-        await fetchManualStepData(nextStep, mergedContext);
+        if (startStep !== "YEAR_SELECTION") {
+          await fetchManualStepData(startStep, mergedContext);
+        }
         return;
       }
 
@@ -262,49 +305,24 @@ export default function UsedVehicleValuationPage() {
     }
   };
 
-  const handleSelectMaker = async (maker) => {
-    if (!manualFlow) return;
-    const nextCtx = {
-      ...manualFlow.context,
-      centralMakeId: maker.centralMakeId,
-    };
-    setManualFlow((prev) => ({
-      ...prev,
-      step: "MODEL_SELECTION",
-      context: nextCtx,
-      selectedMake: maker,
-      selectedModel: null,
-    }));
-    await fetchManualStepData("MODEL_SELECTION", nextCtx);
-  };
-
-  const handleSelectModel = async (model) => {
-    if (!manualFlow) return;
-    const nextCtx = {
-      ...manualFlow.context,
-      centralModelId: model.centralModelId,
-    };
-    setManualFlow((prev) => ({
-      ...prev,
-      step: "VARIANT_SELECTION",
-      context: nextCtx,
-      selectedModel: model,
-    }));
-    await fetchManualStepData("VARIANT_SELECTION", nextCtx);
-  };
-
-  const handleSelectVariant = async (variant) => {
-    if (!manualFlow) return;
+  const submitManualValuation = async (ctx, variant, flowOverride = {}) => {
     setManualLoading(true);
     setManualError("");
 
     try {
-      const ctx = manualFlow.context;
+      const flow = { ...manualFlow, ...flowOverride };
       const resJson = await getManualVehicleValuation({
         centralVariantId: variant.centralVariantId,
         year: variant.year || ctx.year,
         ownerCount: ctx.ownerCount || 1,
         kmsDriven: ctx.kmsDriven,
+        centralMakeId: ctx.centralMakeId,
+        centralModelId: ctx.centralModelId,
+        make: flow.selectedMake?.name || ctx.make || ctx.makeName,
+        modelName: flow.selectedModel?.name || ctx.modelName || ctx.model,
+        variantName: variant.name || variant.displayName,
+        fuelType: variant.fuelType || ctx.fuelType,
+        regNo: flow.regNo,
       });
 
       const priceComp =
@@ -317,12 +335,16 @@ export default function UsedVehicleValuationPage() {
       }
 
       setResult({
-        regNo: manualFlow.regNo,
+        regNo: flow.regNo,
         kmsDriven: ctx.kmsDriven,
         priceComponent: priceComp,
         vehicleName:
           variant.displayName ||
-          [manualFlow.selectedMake?.name, manualFlow.selectedModel?.name, variant.name]
+          [
+            flow.selectedMake?.name || ctx.make || ctx.makeName,
+            flow.selectedModel?.name || ctx.modelName || ctx.model,
+            variant.name,
+          ]
             .filter(Boolean)
             .join(" "),
       });
@@ -338,16 +360,138 @@ export default function UsedVehicleValuationPage() {
     }
   };
 
+  const handleSelectMaker = async (maker) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      centralMakeId: maker.centralMakeId,
+      make: maker.name,
+    };
+
+    if (!manualFlow.hasContextYear && !nextCtx.year) {
+      setManualQuery("");
+      setManualError("");
+      setManualFlow((prev) => ({
+        ...prev,
+        step: "YEAR_SELECTION",
+        context: nextCtx,
+        selectedMake: maker,
+        selectedModel: null,
+        selectedVariant: null,
+      }));
+      return;
+    }
+
+    setManualFlow((prev) => ({
+      ...prev,
+      step: "MODEL_SELECTION",
+      context: nextCtx,
+      selectedMake: maker,
+      selectedModel: null,
+      selectedVariant: null,
+    }));
+    await fetchManualStepData("MODEL_SELECTION", nextCtx);
+  };
+
+  const handleSelectYear = async (selectedYear) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      year: Number(selectedYear),
+    };
+    const targetStep =
+      manualFlow.hasContextModel && nextCtx.centralModelId
+        ? "VARIANT_SELECTION"
+        : "MODEL_SELECTION";
+
+    setManualFlow((prev) => ({
+      ...prev,
+      step: targetStep,
+      context: nextCtx,
+      selectedModel: targetStep === "MODEL_SELECTION" ? null : prev.selectedModel,
+      selectedVariant: null,
+    }));
+    await fetchManualStepData(targetStep, nextCtx);
+  };
+
+  const handleSelectModel = async (model) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      centralModelId: model.centralModelId,
+      modelName: model.name,
+    };
+    setManualFlow((prev) => ({
+      ...prev,
+      step: "VARIANT_SELECTION",
+      context: nextCtx,
+      selectedModel: model,
+      selectedVariant: null,
+    }));
+    await fetchManualStepData("VARIANT_SELECTION", nextCtx);
+  };
+
+  const handleSelectVariant = async (variant) => {
+    if (!manualFlow) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      centralVariantId: variant.centralVariantId,
+      variantName: variant.name || variant.displayName,
+      fuelType: variant.fuelType || manualFlow.context.fuelType,
+      year: variant.year || manualFlow.context.year,
+    };
+
+    if (manualFlow.hasContextOwnerCount && Number(nextCtx.ownerCount) >= 1) {
+      await submitManualValuation(nextCtx, variant);
+      return;
+    }
+
+    setManualQuery("");
+    setManualError("");
+    setManualFlow((prev) => ({
+      ...prev,
+      step: "OWNERSHIP_SELECTION",
+      context: nextCtx,
+      selectedVariant: variant,
+    }));
+  };
+
+  const handleSelectOwnership = async (ownerCountValue) => {
+    if (!manualFlow || !manualFlow.selectedVariant) return;
+    const nextCtx = {
+      ...manualFlow.context,
+      ownerCount: Number(ownerCountValue),
+    };
+    setManualFlow((prev) => ({
+      ...prev,
+      context: nextCtx,
+    }));
+    await submitManualValuation(nextCtx, manualFlow.selectedVariant);
+  };
+
   const handleManualBack = () => {
     if (!manualFlow) return;
     setManualError("");
     setManualQuery("");
-    if (manualFlow.step === "VARIANT_SELECTION") {
-      setManualFlow((prev) => ({ ...prev, step: "MODEL_SELECTION" }));
-      if (!manualOptions.models.length && manualFlow.context.centralMakeId) {
+    if (manualFlow.step === "OWNERSHIP_SELECTION") {
+      setManualFlow((prev) => ({ ...prev, step: "VARIANT_SELECTION" }));
+    } else if (manualFlow.step === "VARIANT_SELECTION") {
+      const prevStep = !manualFlow.hasContextModel
+        ? "MODEL_SELECTION"
+        : !manualFlow.hasContextYear
+          ? "YEAR_SELECTION"
+          : "MAKER_SELECTION";
+      setManualFlow((prev) => ({ ...prev, step: prevStep }));
+      if (prevStep === "MODEL_SELECTION" && !manualOptions.models.length && manualFlow.context.centralMakeId) {
         fetchManualStepData("MODEL_SELECTION", manualFlow.context);
       }
     } else if (manualFlow.step === "MODEL_SELECTION") {
+      const prevStep = !manualFlow.hasContextYear ? "YEAR_SELECTION" : "MAKER_SELECTION";
+      setManualFlow((prev) => ({ ...prev, step: prevStep }));
+      if (prevStep === "MAKER_SELECTION" && !manualOptions.makers.length) {
+        fetchManualStepData("MAKER_SELECTION", manualFlow.context);
+      }
+    } else if (manualFlow.step === "YEAR_SELECTION") {
       setManualFlow((prev) => ({ ...prev, step: "MAKER_SELECTION" }));
       if (!manualOptions.makers.length) {
         fetchManualStepData("MAKER_SELECTION", manualFlow.context);
@@ -582,7 +726,7 @@ export default function UsedVehicleValuationPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                {manualFlow.step !== "MAKER_SELECTION" && (
+                {manualFlow.step !== manualFlow.initialStep && (
                   <button
                     type="button"
                     onClick={handleManualBack}
@@ -611,11 +755,19 @@ export default function UsedVehicleValuationPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
               {[
                 { key: "MAKER_SELECTION", label: "1. Make" },
-                { key: "MODEL_SELECTION", label: "2. Model" },
-                { key: "VARIANT_SELECTION", label: "3. Variant" },
+                { key: "YEAR_SELECTION", label: "2. Year" },
+                { key: "MODEL_SELECTION", label: "3. Model" },
+                { key: "VARIANT_SELECTION", label: "4. Variant" },
+                { key: "OWNERSHIP_SELECTION", label: "5. Ownership" },
               ].map((item, idx, arr) => {
                 const active = manualFlow.step === item.key;
-                const order = { MAKER_SELECTION: 0, MODEL_SELECTION: 1, VARIANT_SELECTION: 2 };
+                const order = {
+                  MAKER_SELECTION: 0,
+                  YEAR_SELECTION: 1,
+                  MODEL_SELECTION: 2,
+                  VARIANT_SELECTION: 3,
+                  OWNERSHIP_SELECTION: 4,
+                };
                 const completed = order[manualFlow.step] > idx;
                 return (
                   <React.Fragment key={item.key}>
@@ -637,54 +789,27 @@ export default function UsedVehicleValuationPage() {
               })}
             </div>
 
-            {/* Ownership Selector (shown on last step when ownerCount was not returned by API) */}
-            {manualFlow.step === "VARIANT_SELECTION" && !manualFlow.hasContextOwnerCount && (
-              <div className="space-y-2 p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                <label className="text-xs font-semibold text-white/75 block">
-                  Select Vehicle Ownership
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[
-                    { value: 1, label: "1st Owner" },
-                    { value: 2, label: "2nd Owner" },
-                    { value: 3, label: "3rd Owner" },
-                    { value: 4, label: "4th+ Owner" },
-                  ].map((opt) => {
-                    const active = Number(manualFlow.context?.ownerCount) === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() =>
-                          setManualFlow((prev) => ({
-                            ...prev,
-                            context: { ...prev.context, ownerCount: opt.value },
-                          }))
-                        }
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
-                          ? "bg-fourth/25 border-fourth text-white shadow-xs"
-                          : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
-                          }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
+            {/* Search Filter */}
+            {manualFlow.step !== "OWNERSHIP_SELECTION" && (
+              <div className="relative flex items-center bg-white/10 border border-white/20 focus-within:border-fourth rounded-xl px-3.5 py-2.5">
+                <Search className="w-4 h-4 text-white/50 shrink-0" />
+                <input
+                  type="text"
+                  value={manualQuery}
+                  onChange={(e) => setManualQuery(e.target.value)}
+                  placeholder={`Search ${
+                    manualFlow.step === "MAKER_SELECTION"
+                      ? "make"
+                      : manualFlow.step === "YEAR_SELECTION"
+                        ? "year (e.g. 2015)"
+                        : manualFlow.step === "MODEL_SELECTION"
+                          ? "model"
+                          : "variant"
+                  }...`}
+                  className="w-full pl-2.5 text-sm text-white placeholder-white/40 bg-transparent focus:outline-none"
+                />
               </div>
             )}
-
-            {/* Search Filter */}
-            <div className="relative flex items-center bg-white/10 border border-white/20 focus-within:border-fourth rounded-xl px-3.5 py-2.5">
-              <Search className="w-4 h-4 text-white/50 shrink-0" />
-              <input
-                type="text"
-                value={manualQuery}
-                onChange={(e) => setManualQuery(e.target.value)}
-                placeholder={`Search ${manualFlow.step === "MAKER_SELECTION" ? "make" : manualFlow.step === "MODEL_SELECTION" ? "model" : "variant"}...`}
-                className="w-full pl-2.5 text-sm text-white placeholder-white/40 bg-transparent focus:outline-none"
-              />
-            </div>
 
             {manualError && (
               <p className="text-xs font-semibold text-rose-400 flex items-center gap-1.5">
@@ -700,7 +825,7 @@ export default function UsedVehicleValuationPage() {
                 <span className="text-sm font-medium">Loading options...</span>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto custom-scrollbar pr-2">
                 {manualFlow.step === "MAKER_SELECTION" &&
                   manualOptions.makers
                     .filter((m) =>
@@ -730,6 +855,23 @@ export default function UsedVehicleValuationPage() {
                         <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0" />
                       </button>
                     ))}
+
+                {manualFlow.step === "YEAR_SELECTION" &&
+                  YEAR_OPTIONS.filter((yr) =>
+                    String(yr).includes(manualQuery.trim()),
+                  ).map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => handleSelectYear(yr)}
+                      className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-fourth/50 text-left transition-all cursor-pointer group"
+                    >
+                      <span className="text-sm font-semibold text-white group-hover:text-fourth transition-colors font-mono">
+                        {yr}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0" />
+                    </button>
+                  ))}
 
                 {manualFlow.step === "MODEL_SELECTION" &&
                   manualOptions.models
@@ -800,6 +942,20 @@ export default function UsedVehicleValuationPage() {
                         </div>
                       </button>
                     ))}
+                {manualFlow.step === "OWNERSHIP_SELECTION" &&
+                  OWNERSHIP_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => handleSelectOwnership(opt.value)}
+                      className="flex items-center justify-between p-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-fourth/50 text-left transition-all cursor-pointer group"
+                    >
+                      <span className="text-sm font-semibold text-white group-hover:text-fourth transition-colors">
+                        {opt.label}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-white shrink-0" />
+                    </button>
+                  ))}
               </div>
             )}
           </section>
