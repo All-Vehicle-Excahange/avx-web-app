@@ -1362,6 +1362,7 @@ async function generateSearchIndex() {
       "jalor",
       "rajasthan",
       "banas-kantha",
+      "delhi",
     ]);
     const coveragePath = path.join(PUBLIC_DIR, "seo_inventory_coverage.json");
     const topCombos = [...comboHits.entries()]

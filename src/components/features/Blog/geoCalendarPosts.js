@@ -1168,6 +1168,188 @@ export const GEO_CALENDAR_POSTS = [
     author: { name: "Reecomm Team", avatar: "/dp.jpg" },
     date: "3 December 2026",
   },
+  {
+    id: 34,
+    slug: "/blog/used-toyota-fortuner-ahmedabad-buying-guide",
+    title: "Used Toyota Fortuner in Ahmedabad — Buying Guide",
+    category: "Buying Guide",
+    description:
+      "How to shortlist a used Fortuner in Ahmedabad: live inventory links, ownership checks, and inspection tips on Reecomm.",
+    seoTitle: "Used Toyota Fortuner in Ahmedabad — Buying Guide | Reecomm",
+    seoDescription:
+      "Buying a used Toyota Fortuner in Ahmedabad? Compare live Reecomm listings, fair-price thinking, RC checks, and optional inspection before you pay.",
+    moneyUrl: "/search/buy-used-toyota-fortuner-cars-ahmedabad",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Used Toyota Fortuner in Ahmedabad — Buying Guide",
+        url: "https://www.reecomm.com/blog/used-toyota-fortuner-ahmedabad-buying-guide",
+        datePublished: "2026-12-04",
+        dateModified: "2026-12-04",
+        author: { "@type": "Organization", name: "Reecomm" },
+        publisher: { "@type": "Organization", name: "Reecomm" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Where can I buy a used Toyota Fortuner in Ahmedabad?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Browse live used Toyota Fortuner listings in Ahmedabad on Reecomm, compare photos and prices, then inquire with the verified consultant managing the vehicle.",
+            },
+          },
+        ],
+      },
+    ],
+    content: `
+      ### Quick answer
+      Shortlist a used Toyota Fortuner in Ahmedabad on [used Fortuner cars in Ahmedabad](/search/buy-used-toyota-fortuner-cars-ahmedabad). Compare at least two peers on [used Toyota cars in Ahmedabad](/search/buy-used-toyota-cars-ahmedabad) and the city hub [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad) before you travel.
+
+      ### Who the Fortuner is for in Ahmedabad
+      Families who want highway capability, high seating, and strong resale often shortlist the Fortuner. City-only drivers should weigh parking and fuel cost carefully — many buyers still prefer it for weekend trips toward Gandhinagar or North Gujarat.
+
+      ### What to check before you pay
+      - Year, variant, ownership count, and kilometres vs peers on Reecomm
+      - Accident repairs, lift kits, and mismatched panels
+      - Diesel service history, cold start, and underbody rust after monsoon
+      - RC match, insurance, challans, and hypothecation clearance
+      - Optional [200-point inspection](/inspection-process) on serious candidates
+
+      ### Price thinking
+      There is no single Fortuner rate. Adjust for missing service stamps, pending insurance, and crash history. A slightly higher clean example usually beats a cheap unknown ownership story.
+
+      ### How Reecomm helps
+      Inquire on verified listings, keep the conversation on the platform, and read [how Reecomm works](/reecomm-works). Prefer consultants who share clear engine and underbody photos.
+
+      ### Negotiate after evidence
+      Agree a ceiling including transfer. Visit the stronger Fortuner first. Negotiate only after inspection findings — not against a Saturday yard’s “market rate.”
+`,
+    image: "/blog/blog-2.webp",
+    author: { name: "Reecomm Team", avatar: "/dp.jpg" },
+    date: "4 December 2026",
+  },
+  {
+    id: 35,
+    slug: "/blog/used-hyundai-creta-ahmedabad-buying-guide",
+    title: "Used Hyundai Creta in Ahmedabad — Buyer’s Guide",
+    category: "Buying Guide",
+    description:
+      "Creta buyers in Ahmedabad: how to use live Hyundai stock, compare peers, and check documents before paying.",
+    seoTitle: "Used Hyundai Creta in Ahmedabad — Buyer’s Guide | Reecomm",
+    seoDescription:
+      "Looking for a used Hyundai Creta in Ahmedabad? Start from live Hyundai stock on Reecomm, compare Creta peers nationally, and verify RC before you buy.",
+    // Creta×Ahmedabad not allowlisted yet — primary money URL is stocked brand×city
+    moneyUrl: "/search/buy-used-hyundai-cars-ahmedabad",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Used Hyundai Creta in Ahmedabad — Buyer’s Guide",
+        url: "https://www.reecomm.com/blog/used-hyundai-creta-ahmedabad-buying-guide",
+        datePublished: "2026-12-04",
+        dateModified: "2026-12-04",
+        author: { "@type": "Organization", name: "Reecomm" },
+        publisher: { "@type": "Organization", name: "Reecomm" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How do I find a used Creta in Ahmedabad on Reecomm?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Open used Hyundai cars in Ahmedabad on Reecomm, then compare Creta peers on the national Creta hub. Inquire only on verified consultant listings and verify RC before payment.",
+            },
+          },
+        ],
+      },
+    ],
+    content: `
+      ### Quick answer
+      Start with live [used Hyundai cars in Ahmedabad](/search/buy-used-hyundai-cars-ahmedabad), then compare Creta peers on [used Hyundai Creta cars](/search/buy-used-hyundai-creta-cars) and the city hub [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad). Do not invent demand — only shortlist cars that are actually listed.
+
+      ### Variant and use-case
+      SX/SX+ petrol suits dense Ahmedabad traffic; diesel only if your highway kilometres justify it. Match trim to budget after you have seen three similar years on Reecomm.
+
+      ### Checks that protect Creta buyers
+      Clutch feel (manual), turbo behaviour on diesels, suspension bushings, tyre date codes, flood signs, and RC/insurance/challan match. Request an optional [inspection](/inspection-process) before you pay.
+
+      ### Local buying tips
+      SG Highway yards can feel urgent. Compare two Hyundai listings before travelling. CNG cars need kit paperwork. After monsoon, check carpets and underbody carefully.
+
+      ### How Reecomm helps
+      Inquire through the platform and read [how Reecomm works](/reecomm-works). Prefer consultants who answer with specifics over cash-only pressure.
+
+      ### When Creta×Ahmedabad stock grows
+      As more Creta units list in Ahmedabad, use the dedicated Creta city hub when it appears in search — until then, brand×city + national Creta is the honest path.
+`,
+    image: "/blog/blog-1.webp",
+    author: { name: "Reecomm Team", avatar: "/dp.jpg" },
+    date: "4 December 2026",
+  },
+  {
+    id: 36,
+    slug: "/blog/used-maruti-ertiga-ahmedabad-buying-guide",
+    title: "Used Maruti Ertiga in Ahmedabad — What to Check",
+    category: "Buying Guide",
+    description:
+      "Ertiga buyers in Ahmedabad: shortlist from live Maruti stock, compare peers, and verify family-car wear before paying.",
+    seoTitle: "Used Maruti Ertiga in Ahmedabad — What to Check | Reecomm",
+    seoDescription:
+      "Buying a used Maruti Ertiga in Ahmedabad? Use live Maruti stock on Reecomm, compare similar MPVs, and verify RC, clutch, and third-row wear before you buy.",
+    moneyUrl: "/search/buy-used-maruti-suzuki-cars-ahmedabad",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Used Maruti Ertiga in Ahmedabad — What to Check",
+        url: "https://www.reecomm.com/blog/used-maruti-ertiga-ahmedabad-buying-guide",
+        datePublished: "2026-12-04",
+        dateModified: "2026-12-04",
+        author: { "@type": "Organization", name: "Reecomm" },
+        publisher: { "@type": "Organization", name: "Reecomm" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How do I shortlist a used Ertiga in Ahmedabad?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Browse used Maruti cars in Ahmedabad on Reecomm, compare Ertiga-like MPVs by year and kilometres, then inquire on verified consultant listings and verify documents before payment.",
+            },
+          },
+        ],
+      },
+    ],
+    content: `
+      ### Quick answer
+      Open [used Maruti cars in Ahmedabad](/search/buy-used-maruti-suzuki-cars-ahmedabad) and the city hub [used cars in Ahmedabad](/search/buy-used-cars-ahmedabad). Shortlist Ertiga candidates that are actually listed — do not publish or chase empty model×city pages.
+
+      ### Why Ahmedabad families look at the Ertiga
+      School runs and weekend highway trips favour seven-seat MPVs. Check third-row wear, clutch in traffic, AC under load, and service stamps before you fall for a polished wash.
+
+      ### Documents and mechanical checks
+      RC match, insurance, challans, hypothecation path, cold start, steering pull, tyre dates, and underbody rust. Use an optional [inspection](/inspection-process) when the listing supports it.
+
+      ### Compare peers, not one yard
+      Keep two Maruti listings open side by side. If Ertiga stock is thin locally, widen to similar year MPVs on the same Maruti Ahmedabad hub rather than overpaying for scarcity.
+
+      ### How Reecomm helps
+      Inquire on verified stock and follow [how Reecomm works](/reecomm-works). Negotiate after evidence, not before the test drive.
+`,
+    image: "/blog/blog-2.webp",
+    author: { name: "Reecomm Team", avatar: "/dp.jpg" },
+    date: "4 December 2026",
+  },
 ];
 
 

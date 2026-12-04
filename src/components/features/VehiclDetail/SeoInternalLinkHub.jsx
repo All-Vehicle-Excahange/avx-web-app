@@ -62,7 +62,15 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
 
   const links = [];
 
-  // 1. Brand × City hub (priority for broad GEO SERPs, e.g. Used Toyota Cars in Ahmedabad)
+  // 1. City hub first (GEO / near-you signal) — same chips, stronger crawl path
+  if (citySlug) {
+    links.push({
+      label: `Used ${kindLabel} in ${city}`,
+      href: `/search/buy-used-${kindSlug}-${citySlug}`,
+    });
+  }
+
+  // 2. Brand × City hub (e.g. Used Toyota Cars in Ahmedabad / Delhi)
   if (brandSlug && citySlug) {
     links.push({
       label: `Used ${brand} ${kindLabel} in ${city}`,
@@ -70,7 +78,7 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 2. Brand + Model + City
+  // 3. Brand + Model + City
   if (brandSlug && modelSlug && citySlug) {
     links.push({
       label: `Used ${brand} ${model} ${kindLabel} in ${city}`,
@@ -78,7 +86,7 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 3. Brand + Model + State
+  // 4. Brand + Model + State
   if (brandSlug && modelSlug && stateSlug && stateSlug !== citySlug) {
     links.push({
       label: `Used ${brand} ${model} ${kindLabel} in ${state}`,
@@ -86,7 +94,7 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 4. Brand + Model
+  // 5. Brand + Model
   if (brandSlug && modelSlug) {
     links.push({
       label: `Used ${brand} ${model} ${kindLabel}`,
@@ -94,7 +102,7 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 5. Brand only
+  // 6. Brand only
   if (brandSlug) {
     links.push({
       label: `Buy Used ${brand} ${kindLabel}`,
@@ -102,19 +110,11 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 6. Brand + State
+  // 7. Brand + State
   if (brandSlug && stateSlug && stateSlug !== citySlug) {
     links.push({
       label: `Used ${brand} ${kindLabel} in ${state}`,
       href: `/search/buy-used-${brandSlug}-${kindSlug}-${stateSlug}`,
-    });
-  }
-
-  // City only
-  if (citySlug) {
-    links.push({
-      label: `Used ${kindLabel} in ${city}`,
-      href: `/search/buy-used-${kindSlug}-${citySlug}`,
     });
   }
 

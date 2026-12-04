@@ -524,6 +524,17 @@ const CITY_BUYING_NOTES = {
       "Used bikes in Banaskantha should have clear ownership papers, a cold-start test, and tyre/brake life checks before you negotiate.",
     ],
   },
+  delhi: {
+    title: "Buying used vehicles in Delhi",
+    cars: [
+      "Delhi and NCR used-car buyers should shortlist only when live stock is listed on Reecomm — compare year, kilometres, ownership, and fuel type before travelling across the city.",
+      "Verify RC match, insurance, challans, and hypothecation clearance. Prefer verified consultant storefronts over informal classifieds, especially for SUVs and high-demand hatchbacks.",
+      "Request an optional 200-point inspection when available. After monsoon seasons, check underbody rust, carpets, and flood indicators carefully.",
+    ],
+    bikes: [
+      "Delhi two-wheeler buyers should confirm RC ownership, tyre age, and a daylight test ride. Inquire through Reecomm when consultant stock is live in Delhi/NCR.",
+    ],
+  },
 };
 
 /**
@@ -1258,8 +1269,8 @@ export function buildSearchLandingFaq({
     items.push({
       question: buyQuestion,
       answer: cityT
-        ? `On Reecomm you can browse used ${whereLabel} from verified consultants and sellers. Open a listing to review photos and price, request inspection if available, and send an inquiry — a structured alternative to unverified classified ads.`
-        : `Search used ${subject} on Reecomm, review photos and price details, request an inspection if available, and send an inquiry to the verified seller.`,
+        ? `Buy used ${whereLabel} on Reecomm: browse live consultant listings, compare photos and prices, then inquire before you travel. Prefer verified storefront stock over informal classifieds, and request an optional inspection when available.`
+        : `Buy used ${subject} on Reecomm by browsing verified consultant listings, comparing photos and prices, requesting inspection when available, and sending a secure inquiry to the seller.`,
     });
   }
 

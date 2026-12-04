@@ -12,6 +12,7 @@
     "generate:search-index": "node src/scripts/generateSearchIndex.js",
     "generate:consultant-targets": "node src/scripts/generateConsultantSeoTargets.js",
     "generate:sitemaps": "node src/scripts/generateSitemaps.js",
+    "check:money-urls": "node src/scripts/checkMoneyUrlInventory.js",
     "sync:vehicle-sitemap": "node src/scripts/syncVehicleSitemap.js",
     "sync:storefront-sitemap": "node src/scripts/syncStorefrontSitemap.js",
     "sync:inventory-sitemaps": "npm run sync:vehicle-sitemap && npm run sync:storefront-sitemap",

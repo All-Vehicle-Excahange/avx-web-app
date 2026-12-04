@@ -296,9 +296,19 @@ export async function getStaticProps(context) {
   const telephone =
     store?.phone || store?.mobile || store?.contactNumber || "";
   const availableVehicles = Number(store.availableVehicles) || 0;
-  const averageRating = store.averageRating ?? null;
+  const averageRating =
+    store.averageRating ??
+    store.avgRating ??
+    store.rating ??
+    store.ratingsAverage ??
+    null;
   const reviewCount =
-    store.totalReviews ?? store.reviewCount ?? store.reviewsCount ?? null;
+    store.totalReviews ??
+    store.reviewCount ??
+    store.reviewsCount ??
+    store.ratingCount ??
+    store.totalRatingCount ??
+    null;
 
   const vehicles = await fetchStorefrontInventoryServer(currentUsername);
 

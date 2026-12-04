@@ -165,6 +165,11 @@ const POPULAR_STATES = [
 /* ================= SEO RICH ACCORDION FAQS ================= */
 const SEO_FAQS = [
   {
+    question: "How do I check a vehicle RC online in India?",
+    answer:
+      "Enter the registration number on Reecomm’s RC Check tool and run the search. You get RTO-linked make, model, registration date, fuel type, and hypothecation signals within seconds — useful before buying a used car or bike in Gujarat, Delhi, or elsewhere in India.",
+  },
+  {
     question: "What is a Vehicle Registration Certificate (RC) in India?",
     answer:
       "A Vehicle Registration Certificate (RC) is an official legal identity document issued by the Regional Transport Office (RTO) confirming that a motor vehicle is registered with the Indian Government under the Motor Vehicles Act, 1988. It links the vehicle's engine and chassis numbers to its registered legal owner.",
