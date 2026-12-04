@@ -21,8 +21,21 @@ export default function GlobalCompareButton() {
   const isDetailPage = router.pathname.includes("/vehicle/details/");
   const isStartPage = router.pathname.startsWith("/start");
   const isProfileRoute = router.pathname.startsWith("/user/") || router.pathname.startsWith("/consult/");
+  const isHomePage = router.pathname === "/";
 
   const [isMobile, setIsMobile] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleScroll = () => {
+      const threshold = Math.min(450, window.innerHeight * 0.55);
+      setScrolledPastHero(window.scrollY > threshold);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [router.pathname]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -138,10 +151,15 @@ export default function GlobalCompareButton() {
     setCorner(nearest.id);
   };
 
+  const canShowOnCurrentPage = !isHomePage || scrolledPastHero;
+
   return (
     <>
-      {!isSearchDropdownOpen && !isAccountPopupOpen && !isModalOpen && !isStartPage && !isProfileRoute && (
+      {canShowOnCurrentPage && !isSearchDropdownOpen && !isAccountPopupOpen && !isModalOpen && !isStartPage && !isProfileRoute && (
         <motion.button
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.2 }}
           drag
           dragMomentum={false}
           dragElastic={0.08}

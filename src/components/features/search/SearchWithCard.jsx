@@ -2769,10 +2769,20 @@ export default function SearchWithCard({
       router.replace(defaultUrl, undefined, { shallow: true });
     }
 
+    const isAlreadyCleared =
+      currentPage === 1 &&
+      !sortBy &&
+      !direction &&
+      JSON.stringify(debouncedPayload || {}) === "{}";
+
     setSortByState("");
     setDirectionState("");
     prevSortRef.current = { sortBy: "", direction: "" };
-    setAccumulatedVehicles([]);
+    if (!isAlreadyCleared) {
+      setAccumulatedVehicles([]);
+    } else if (accumulatedVehicles.length === 0 && newVehicles.length > 0) {
+      setAccumulatedVehicles(newVehicles);
+    }
     lastProcessedPageRef.current = 1;
     setSearchSessionId(null);
     searchSessionIdRef.current = null;
@@ -2851,7 +2861,21 @@ export default function SearchWithCard({
 
     // Reload brands
     loadBrands(1, "");
-  }, [apiBodyType, fallbackMax, initialFilters, loadBrands, onFilterChange, router, serverMaxPrice]);
+  }, [
+    accumulatedVehicles.length,
+    apiBodyType,
+    currentPage,
+    debouncedPayload,
+    direction,
+    fallbackMax,
+    initialFilters,
+    loadBrands,
+    newVehicles,
+    onFilterChange,
+    router,
+    serverMaxPrice,
+    sortBy,
+  ]);
 
   useEffect(() => {
     if (onRemoveFilterHandlerChange) {
