@@ -3,7 +3,7 @@
   <!-- Vehicle Listings (dynamic API INDEX — all SEO-active pages) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/vehicles.xml</loc>
-    <lastmod>2026-12-01T08:00:00.000Z</lastmod>
+    <lastmod>2026-12-04T10:13:25.444Z</lastmod>
   </sitemap>
   <!-- Storefront Listings (dynamic API INDEX — all consultants) -->
   <sitemap>
@@ -13,22 +13,22 @@
   <!-- Geo-Brands & City Combinations (dynamic) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/geo-brands.xml</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-04T10:13:25.444Z</lastmod>
   </sitemap>
   <!-- Dedicated brand hubs: Used Hyundai Cars (+ inventory brand×city) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/brands.xml</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-04T10:13:25.444Z</lastmod>
   </sitemap>
   <!-- Dedicated model hubs: Used Hyundai Creta (+ inventory model×city) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/models.xml</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-04T10:13:25.444Z</lastmod>
   </sitemap>
   <!-- Search slug landings from search_index (dynamic) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/search-pages.xml</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-04T10:13:25.444Z</lastmod>
   </sitemap>
   <!-- Blog + Help center content pages -->
   <sitemap>
