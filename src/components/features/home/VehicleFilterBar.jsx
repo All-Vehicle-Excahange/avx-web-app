@@ -125,7 +125,7 @@ const AVAILABILITY_OPTIONS = [
   { label: "50+", value: "50+" },
 ];
 
-export default function VehicleFilterBar({ activeType = "vehicle" }) {
+export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner = false }) {
   const { push } = useRouter();
 
   /* ================= SHARED STATE ================= */
@@ -1385,17 +1385,16 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           border-bottom-left-radius: 28px;
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.20) 0%,
-            rgba(255, 255, 255, 0.08) 40%,
-            rgba(255, 255, 255, 0.05) 70%,
-            rgba(255, 255, 255, 0.14) 100%
+            rgba(14, 17, 25, 0.90) 0%,
+            rgba(20, 24, 36, 0.86) 50%,
+            rgba(12, 15, 22, 0.92) 100%
           );
-          backdrop-filter: blur(36px) saturate(190%);
-          -webkit-backdrop-filter: blur(36px) saturate(190%);
-          border: 1.5px solid rgba(255, 255, 255, 0.28);
+          backdrop-filter: blur(28px) saturate(160%);
+          -webkit-backdrop-filter: blur(28px) saturate(160%);
+          border: 1.5px solid rgba(255, 255, 255, 0.22);
           box-shadow:
-            0 28px 70px rgba(0, 0, 0, 0.55),
-            0 8px 24px rgba(0, 0, 0, 0.25);
+            0 24px 60px rgba(0, 0, 0, 0.45),
+            0 8px 24px rgba(0, 0, 0, 0.30);
           overflow: visible;
           transition: box-shadow 0.3s ease;
         }
@@ -1418,9 +1417,9 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           border-bottom-left-radius: 28px;
           background: linear-gradient(
             180deg,
-            rgba(255, 255, 255, 0.28) 0%,
-            rgba(255, 255, 255, 0.06) 35%,
-            transparent 60%
+            rgba(255, 255, 255, 0.10) 0%,
+            rgba(255, 255, 255, 0.02) 35%,
+            transparent 65%
           );
           pointer-events: none;
           z-index: 1;
@@ -1594,7 +1593,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
         {/* HERO NAVIGATION TABS (CARS, BIKES, CONSULTANTS) WITH SYMMETRICAL MATCHING RADIUS ON BOTH LEFT & RIGHT */}
         <div className="flex items-end justify-start w-full -mb-[1px] z-30 select-none relative pl-0">
           {/* CONTINUOUS TAB ROOF WRAPPER - SAME 24PX RADIUS ON BOTH LEFT AND RIGHT, NO EXTRA SLOPES */}
-          <div className="flex items-center h-[46px] rounded-tl-[24px] rounded-tr-[24px] bg-linear-to-b from-white/16 via-white/10 to-white/[0.04] backdrop-blur-2xl border-t border-l border-r border-white/30 border-b-transparent shadow-[0_-4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] p-1 gap-1">
+          <div className="flex items-center h-[46px] rounded-tl-[24px] rounded-tr-[24px] bg-linear-to-b from-[#161a24]/92 via-[#12151e]/90 to-[#0e1118]/95 backdrop-blur-2xl border-t border-l border-r border-white/20 border-b-transparent shadow-[0_-6px_24px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(255,255,255,0.18)] p-1 gap-1">
             {/* TAB 1: CARS */}
             <button
               type="button"
@@ -2413,11 +2412,17 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
         {/* VEHICLE TOOLS & SERVICES (DESKTOP VERSION: SEPARATE SECTION BELOW FILTER CARD WITH MT-7) */}
         <div id="vehicle-tools-section" className="w-full mt-7 select-none relative z-10">
           <div className="flex items-center justify-between w-full mb-3.5 px-1">
-            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-              <h3 className="text-lg sm:text-xl font-black text-white font-primary tracking-tight">
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 transition-colors duration-300">
+              <h3
+                className={`text-lg sm:text-xl font-black font-primary tracking-tight ${isDarkBanner ? "text-white" : "text-slate-900"
+                  }`}
+              >
                 Vehicle Tools &amp; Services
               </h3>
-              <span className="text-xs sm:text-sm text-white/60 font-medium hidden sm:inline">
+              <span
+                className={`text-xs sm:text-sm font-semibold hidden sm:inline ${isDarkBanner ? "text-white/80" : "text-slate-700"
+                  }`}
+              >
                 Quick and reliable checks for your vehicle, all in one place.
               </span>
             </div>
@@ -2427,7 +2432,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 w-full">
             <Link
               href="/vehicle-tools/e-challan-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/echallan.svg"
@@ -2446,7 +2451,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/rc-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/rc.svg"
@@ -2465,7 +2470,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/finance-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/finance.svg"
@@ -2484,7 +2489,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/insurance-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/insurance.svg"
@@ -2503,7 +2508,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/puc-fitness-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/puc.svg"
@@ -2522,7 +2527,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/used-vehicle-valuation"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/20 hover:border-white/35 backdrop-blur-2xl shadow-xs hover:shadow-md hover:shadow-black/25 transition-all duration-200 cursor-pointer"
+              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/valuation.svg"
@@ -2546,8 +2551,8 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
       <div className="lg:hidden w-full max-w-md mx-auto px-1 z-20">
         {/* VEHICLE TOOLS & SERVICES (COMPACT ONE-FOLD UI) */}
         <div id="mobile-vehicle-tools-section" className="w-full select-none relative z-10 mb-[72px]">
-          <div className="flex items-center justify-between w-full mb-1.5 px-1">
-            <h3 className="text-xs font-bold text-white font-primary tracking-tight">
+          <div className="flex items-center justify-between w-full mb-2 px-0.5">
+            <h3 className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#10131b]/85 border border-white/15 text-xs font-bold text-white font-primary tracking-tight shadow-sm backdrop-blur-md">
               Vehicle Tools &amp; Services
             </h3>
             <span className="text-[11px] text-white/50 font-medium hidden sm:inline">
@@ -2559,7 +2564,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
           <div className="grid grid-cols-3 gap-1.5 w-full">
             <Link
               href="/vehicle-tools/e-challan-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/echallan.svg"
@@ -2574,7 +2579,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/rc-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/rc.svg"
@@ -2589,7 +2594,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/finance-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/finance.svg"
@@ -2604,7 +2609,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/insurance-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/insurance.svg"
@@ -2619,7 +2624,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/puc-fitness-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/puc.svg"
@@ -2634,7 +2639,7 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
 
             <Link
               href="/vehicle-tools/used-vehicle-valuation"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 backdrop-blur-xl shadow-xs transition-all cursor-pointer text-center"
+              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
             >
               <img
                 src="/valuation.svg"
@@ -2661,610 +2666,610 @@ export default function VehicleFilterBar({ activeType = "vehicle" }) {
                 : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
                 }`}
             >
-        <button
-          type="button"
-          onClick={() => {
-            setMobileOpen(true);
-            setActiveTab("location");
-          }}
-          className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${isScrolled
-            ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
-            : "bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)] pl-5 pr-2"
-            }`}
-          aria-label="Search vehicles"
-        >
-          {/* Animated Placeholder Text: collapses width and fades out smoothly on scroll */}
-          <div
-            className={`transition-all duration-500 ease-in-out overflow-hidden ${isScrolled
-              ? "max-w-0 opacity-0 pointer-events-none"
-              : "flex-1 min-w-0 max-w-[260px] opacity-100"
-              }`}
-          >
-            <div className="h-[24px] overflow-hidden">
-              <div
-                className={`flex flex-col ${isTransitioning
-                  ? "transition-transform duration-500 ease-in-out"
-                  : ""
-                  }`}
-                style={{
-                  transform: `translateY(-${placeholderIdx * 24}px)`,
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(true);
+                  setActiveTab("location");
                 }}
+                className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${isScrolled
+                  ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
+                  : "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_2px_rgba(255,255,255,0.18)] pl-5 pr-2"
+                  }`}
+                aria-label="Search vehicles"
               >
-                {placeholderTexts.map((text, idx) => (
-                  <span
-                    key={idx}
-                    className="h-[24px] flex items-center font-medium text-white text-sm sm:text-base tracking-wide whitespace-nowrap truncate"
-                  >
-                    {text}
-                  </span>
-                ))}
-              </div>
+                {/* Animated Placeholder Text: collapses width and fades out smoothly on scroll */}
+                <div
+                  className={`transition-all duration-500 ease-in-out overflow-hidden ${isScrolled
+                    ? "max-w-0 opacity-0 pointer-events-none"
+                    : "flex-1 min-w-0 max-w-[260px] opacity-100"
+                    }`}
+                >
+                  <div className="h-[24px] overflow-hidden">
+                    <div
+                      className={`flex flex-col ${isTransitioning
+                        ? "transition-transform duration-500 ease-in-out"
+                        : ""
+                        }`}
+                      style={{
+                        transform: `translateY(-${placeholderIdx * 24}px)`,
+                      }}
+                    >
+                      {placeholderTexts.map((text, idx) => (
+                        <span
+                          key={idx}
+                          className="h-[24px] flex items-center font-medium text-white text-sm sm:text-base tracking-wide whitespace-nowrap truncate"
+                        >
+                          {text}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Search Icon Container: only icon is bg-fourth, fills w-14 when scrolled */}
+                <div
+                  className={`flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${isScrolled
+                    ? "w-full h-full bg-transparent text-white"
+                    : "w-10 h-10 rounded-full bg-fourth text-white shadow-md shadow-fourth/30 group-hover:scale-105"
+                    }`}
+                >
+                  <Search size={isScrolled ? 22 : 18} className="text-white shrink-0" />
+                </div>
+              </button>
             </div>
-          </div>
 
-          {/* Search Icon Container: only icon is bg-fourth, fills w-14 when scrolled */}
-          <div
-            className={`flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${isScrolled
-              ? "w-full h-full bg-transparent text-white"
-              : "w-10 h-10 rounded-full bg-fourth text-white shadow-md shadow-fourth/30 group-hover:scale-105"
-              }`}
-          >
-            <Search size={isScrolled ? 22 : 18} className="text-white shrink-0" />
-          </div>
-        </button>
-      </div>
-
-      {/* MOBILE FULLSCREEN DRAWER -> NOW A PROPER MODAL BOX */}
-      <div
-        className={`lg:hidden fixed inset-0 z-[9999] flex items-end sm:items-center justify-center transition-opacity duration-300 ${mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
-      >
-        {/* Backdrop for click-outside to close */}
-        <div
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-          onClick={() => {
-            setMobileOpen(false);
-            setActiveTab(null);
-          }}
-        />
-
-        <div
-          id="mobile-drawer"
-          className={`relative w-full sm:w-[90%] max-w-md bg-[#111111] rounded-none sm:rounded-3xl flex flex-col transition-transform duration-300 ${mobileOpen ? "translate-y-0" : "translate-y-full sm:scale-95"} max-h-[100dvh] h-[100dvh] sm:max-h-[90vh] sm:h-[90vh] overflow-y-auto custom-scrollbar pb-6`}
-        >
-          {/* Header */}
-          <div className="p-5 pb-1 flex justify-between items-start">
-            <div>
-              <h2 className="text-xl font-bold text-white tracking-tight">
-                {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
-              </h2>
-              <p className="text-gray-400 text-sm mt-1">
-                {internalActiveType === "consult"
-                  ? "Find trusted auto consultants near you"
-                  : "Filter inventory and find vehicles instantly"}
-              </p>
-            </div>
-            <button
-              onClick={() => {
-                setMobileOpen(false);
-                setActiveTab(null);
-              }}
-              className="p-2 bg-[#222] text-gray-400 hover:text-white cursor-pointer rounded-full transition-colors"
+            {/* MOBILE FULLSCREEN DRAWER -> NOW A PROPER MODAL BOX */}
+            <div
+              className={`lg:hidden fixed inset-0 z-[9999] flex items-end sm:items-center justify-center transition-opacity duration-300 ${mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
             >
-              <X size={20} />
-            </button>
-          </div>
-
-          {/* Tab Switcher (Cars / Bikes / Consultant) */}
-          <div className="flex px-5 mt-3 border-b border-[#222]">
-            <button
-              onClick={() => {
-                setHeroMainTab("cars");
-                setInternalActiveType("vehicle");
-                setVehicleType("4 Wheeler");
-                setActiveTab("location");
-              }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
-                }`}
-            >
-              <img
-                src="/bodytype.svg"
-                alt="Cars"
-                className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+              {/* Backdrop for click-outside to close */}
+              <div
+                className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setActiveTab(null);
+                }}
               />
-              Cars
-              {heroMainTab === "cars" && internalActiveType === "vehicle" && (
-                <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
-              )}
-            </button>
 
-            <button
-              onClick={() => {
-                setHeroMainTab("bikes");
-                setInternalActiveType("vehicle");
-                setVehicleType("2 Wheeler");
-                setBodyType("");
-                setActiveTab("location");
-              }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
-                }`}
-            >
-              <img
-                src="/bike.svg"
-                alt="Bikes"
-                className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
-              />
-              Bikes
-              {heroMainTab === "bikes" && internalActiveType === "vehicle" && (
-                <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
-              )}
-            </button>
-
-            <button
-              onClick={() => {
-                setHeroMainTab("consult");
-                setInternalActiveType("consult");
-                setVehicleType("");
-                setActiveTab("location");
-              }}
-              className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"
-                }`}
-            >
-              <img
-                src="/consultant.svg"
-                alt="Consultant"
-                className={`w-5 h-5 object-contain transition-opacity ${internalActiveType === "consult" ? "opacity-100" : "opacity-50"}`}
-              />
-              Consultant
-              {internalActiveType === "consult" && (
-                <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
-              )}
-            </button>
-          </div>
-
-          {/* Popular Brands */}
-          <div className="px-5 mt-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Flame className="w-4 h-4 text-fourth" />
-              <span className="text-sm font-semibold text-white/90">
-                Popular Brands
-              </span>
-            </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              {(() => {
-                const displayBrands = (() => {
-                  if (popularMakersList.length > 0) {
-                    return popularMakersList.slice(0, 6);
-                  }
-                  const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
-                  const popularBrands = apiBrandsList.filter(b => {
-                    const makeName = b.makeName?.toLowerCase() || "";
-                    if (makeName === "mahindra renault") return false;
-                    return popularNames.some(name => makeName.includes(name));
-                  });
-                  return popularBrands.length > 0 ? popularBrands.slice(0, 6) : apiBrandsList.slice(0, 6);
-                })();
-
-                return displayBrands.map((brand, idx) => (
+              <div
+                id="mobile-drawer"
+                className={`relative w-full sm:w-[90%] max-w-md bg-[#111111] rounded-none sm:rounded-3xl flex flex-col transition-transform duration-300 ${mobileOpen ? "translate-y-0" : "translate-y-full sm:scale-95"} max-h-[100dvh] h-[100dvh] sm:max-h-[90vh] sm:h-[90vh] overflow-y-auto custom-scrollbar pb-6`}
+              >
+                {/* Header */}
+                <div className="p-5 pb-1 flex justify-between items-start">
+                  <div>
+                    <h2 className="text-xl font-bold text-white tracking-tight">
+                      {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
+                    </h2>
+                    <p className="text-gray-400 text-sm mt-1">
+                      {internalActiveType === "consult"
+                        ? "Find trusted auto consultants near you"
+                        : "Filter inventory and find vehicles instantly"}
+                    </p>
+                  </div>
                   <button
-                    key={`popular-${idx}`}
                     onClick={() => {
-                      saveSearchMutation.mutate(brand.makeName);
-                      setLocalRecentSearches((prev) => {
-                        const filtered = prev.filter(
-                          (term) =>
-                            term.toLowerCase() !== brand.makeName.toLowerCase(),
-                        );
-                        return [brand.makeName, ...filtered].slice(0, 5);
-                      });
                       setMobileOpen(false);
                       setActiveTab(null);
-                      setVehicleSearchQuery("");
-                      push(
-                        `/search?brand=${encodeURIComponent(brand.makeName)}`,
+                    }}
+                    className="p-2 bg-[#222] text-gray-400 hover:text-white cursor-pointer rounded-full transition-colors"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                {/* Tab Switcher (Cars / Bikes / Consultant) */}
+                <div className="flex px-5 mt-3 border-b border-[#222]">
+                  <button
+                    onClick={() => {
+                      setHeroMainTab("cars");
+                      setInternalActiveType("vehicle");
+                      setVehicleType("4 Wheeler");
+                      setActiveTab("location");
+                    }}
+                    className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                      }`}
+                  >
+                    <img
+                      src="/bodytype.svg"
+                      alt="Cars"
+                      className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+                    />
+                    Cars
+                    {heroMainTab === "cars" && internalActiveType === "vehicle" && (
+                      <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setHeroMainTab("bikes");
+                      setInternalActiveType("vehicle");
+                      setVehicleType("2 Wheeler");
+                      setBodyType("");
+                      setActiveTab("location");
+                    }}
+                    className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                      }`}
+                  >
+                    <img
+                      src="/bike.svg"
+                      alt="Bikes"
+                      className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+                    />
+                    Bikes
+                    {heroMainTab === "bikes" && internalActiveType === "vehicle" && (
+                      <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setHeroMainTab("consult");
+                      setInternalActiveType("consult");
+                      setVehicleType("");
+                      setActiveTab("location");
+                    }}
+                    className={`flex-1 pb-2.5 text-[14px] font-semibold flex flex-col items-center gap-1.5 transition-colors relative cursor-pointer ${internalActiveType === "consult" ? "text-white" : "text-gray-500 hover:text-gray-300"
+                      }`}
+                  >
+                    <img
+                      src="/consultant.svg"
+                      alt="Consultant"
+                      className={`w-5 h-5 object-contain transition-opacity ${internalActiveType === "consult" ? "opacity-100" : "opacity-50"}`}
+                    />
+                    Consultant
+                    {internalActiveType === "consult" && (
+                      <div className="absolute bottom-0 left-1/4 right-1/4 h-[3px] bg-fourth rounded-t-full" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Popular Brands */}
+                <div className="px-5 mt-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Flame className="w-4 h-4 text-fourth" />
+                    <span className="text-sm font-semibold text-white/90">
+                      Popular Brands
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {(() => {
+                      const displayBrands = (() => {
+                        if (popularMakersList.length > 0) {
+                          return popularMakersList.slice(0, 6);
+                        }
+                        const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
+                        const popularBrands = apiBrandsList.filter(b => {
+                          const makeName = b.makeName?.toLowerCase() || "";
+                          if (makeName === "mahindra renault") return false;
+                          return popularNames.some(name => makeName.includes(name));
+                        });
+                        return popularBrands.length > 0 ? popularBrands.slice(0, 6) : apiBrandsList.slice(0, 6);
+                      })();
+
+                      return displayBrands.map((brand, idx) => (
+                        <button
+                          key={`popular-${idx}`}
+                          onClick={() => {
+                            saveSearchMutation.mutate(brand.makeName);
+                            setLocalRecentSearches((prev) => {
+                              const filtered = prev.filter(
+                                (term) =>
+                                  term.toLowerCase() !== brand.makeName.toLowerCase(),
+                              );
+                              return [brand.makeName, ...filtered].slice(0, 5);
+                            });
+                            setMobileOpen(false);
+                            setActiveTab(null);
+                            setVehicleSearchQuery("");
+                            push(
+                              `/search?brand=${encodeURIComponent(brand.makeName)}`,
+                            );
+                          }}
+                          className="flex flex-col items-center justify-center gap-1.5 p-2 bg-[#161616] hover:bg-[#202020] border border-neutral-800/80 rounded-xl cursor-pointer transition-all group text-center"
+                        >
+                          {brand.logo ? (
+                            <div className="h-8 w-11 flex items-center justify-center p-0.5 bg-white rounded-lg">
+                              <img
+                                src={brand.logo}
+                                alt={brand.makeDisplay}
+                                className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform"
+                              />
+                            </div>
+                          ) : (
+                            <div className="h-8 w-11 flex items-center justify-center bg-neutral-900 rounded-lg text-gray-400">
+                              <Car className="w-4 h-4" />
+                            </div>
+                          )}
+                          <span className="text-[10px] font-bold text-gray-300 text-center leading-tight transition-colors truncate w-full">
+                            {brand.makeDisplay || brand.makeName}
+                          </span>
+                        </button>
+                      ));
+                    })()}
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="px-5 mt-5">
+                  <label className="block text-sm font-semibold text-white/90 mb-2">
+                    Location
+                  </label>
+                  <CustomSelect
+                    value={currentLocationValue}
+                    options={locationOptions}
+                    placeholder="Search Location"
+                    variant="transparent"
+                    onSearch={(val) => {
+                      if (searchTimerRef.current)
+                        clearTimeout(searchTimerRef.current);
+                      setIsSearchingCities(true);
+                      searchTimerRef.current = setTimeout(
+                        () => searchCities(val),
+                        350,
                       );
                     }}
-                    className="flex flex-col items-center justify-center gap-1.5 p-2 bg-[#161616] hover:bg-[#202020] border border-neutral-800/80 rounded-xl cursor-pointer transition-all group text-center"
-                  >
-                    {brand.logo ? (
-                      <div className="h-8 w-11 flex items-center justify-center p-0.5 bg-white rounded-lg">
-                        <img
-                          src={brand.logo}
-                          alt={brand.makeDisplay}
-                          className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform"
-                        />
-                      </div>
-                    ) : (
-                      <div className="h-8 w-11 flex items-center justify-center bg-neutral-900 rounded-lg text-gray-400">
-                        <Car className="w-4 h-4" />
-                      </div>
-                    )}
-                    <span className="text-[10px] font-bold text-gray-300 text-center leading-tight transition-colors truncate w-full">
-                      {brand.makeDisplay || brand.makeName}
-                    </span>
-                  </button>
-                ));
-              })()}
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="px-5 mt-5">
-            <label className="block text-sm font-semibold text-white/90 mb-2">
-              Location
-            </label>
-            <CustomSelect
-              value={currentLocationValue}
-              options={locationOptions}
-              placeholder="Search Location"
-              variant="transparent"
-              onSearch={(val) => {
-                if (searchTimerRef.current)
-                  clearTimeout(searchTimerRef.current);
-                setIsSearchingCities(true);
-                searchTimerRef.current = setTimeout(
-                  () => searchCities(val),
-                  350,
-                );
-              }}
-              onChange={handleLocationSelect}
-              isLoading={isSearchingCities}
-            />
-          </div>
-
-          {/* CONDITIONAL SECTIONS */}
-          {internalActiveType === "consult" ? (
-            <>
-              {/* Vehicle Type (Only for Consultant tab) */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-3">
-                  Vehicle Type
-                </label>
-                <div className="grid grid-cols-2 gap-3.5">
-                  {/* 2 Wheeler Card */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setVehicleType((prev) => (prev === "2 Wheeler" ? "" : "2 Wheeler"));
-                      setVehicleTypeError(false);
-                      setFuelType("");
-                      setBodyType("");
-                    }}
-                    className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "2 Wheeler"
-                      ? "border-blue-500 bg-blue-500/10 text-white"
-                      : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
-                      }`}
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      <div
-                        className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "2 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
-                      >
-                        <Bike className="w-5 h-5" />
-                      </div>
-                      <span
-                        className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "2 Wheeler"
-                          ? "border-blue-500 bg-blue-500"
-                          : "border-neutral-700"
-                          }`}
-                      >
-                        {vehicleType === "2 Wheeler" && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                        )}
-                      </span>
-                    </div>
-                    <span className="text-[15px] font-bold mt-4 leading-tight">
-                      2 Wheeler
-                    </span>
-                    <span className="text-[11px] text-gray-500 mt-1">
-                      Bike • Scooter
-                    </span>
-                  </button>
-
-                  {/* 4 Wheeler Card */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setVehicleType((prev) => (prev === "4 Wheeler" ? "" : "4 Wheeler"));
-                      setVehicleTypeError(false);
-                      setFuelType("");
-                      setBodyType("");
-                    }}
-                    className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "4 Wheeler"
-                      ? "border-blue-500 bg-blue-500/10 text-white"
-                      : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
-                      }`}
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      <div
-                        className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "4 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
-                      >
-                        <Car className="w-5 h-5" />
-                      </div>
-                      <span
-                        className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "4 Wheeler"
-                          ? "border-blue-500 bg-blue-500"
-                          : "border-neutral-700"
-                          }`}
-                      >
-                        {vehicleType === "4 Wheeler" && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                        )}
-                      </span>
-                    </div>
-                    <span className="text-[15px] font-bold mt-4 leading-tight">
-                      4 Wheeler
-                    </span>
-                    <span className="text-[11px] text-gray-500 mt-1">
-                      Cars • SUVs • EV
-                    </span>
-                  </button>
-                </div>
-                {vehicleTypeError && (
-                  <span className="text-xs text-red-500 font-medium mt-1.5 block">
-                    * Please select a vehicle type
-                  </span>
-                )}
-              </div>
-
-              {/* Consultant Price Range */}
-              <div className="px-5 mt-5">
-                <div className="flex justify-between items-center mb-3">
-                  <label className="text-sm font-semibold text-white/90">
-                    Price Range
-                  </label>
-                  <div className="flex gap-1.5 text-xs font-bold text-white bg-[#1A1A1A] border border-neutral-800 px-2.5 py-1 rounded-lg">
-                    <span>₹{(consultMinPrice / 100000).toFixed(1)} L</span>
-                    <span className="text-gray-500">-</span>
-                    <span>₹{(consultMaxPrice / 100000).toFixed(1)} L</span>
-                  </div>
+                    onChange={handleLocationSelect}
+                    isLoading={isSearchingCities}
+                  />
                 </div>
 
-                <div className="p-4 bg-[#161616] border border-neutral-800/80 rounded-2xl">
-                  <div className="relative h-6 flex items-center mt-1 cursor-pointer" onPointerDown={handleConsultTrackClick}>
-                    <div
-                      className="absolute w-full h-1.5 rounded-full"
-                      style={{ background: getConsultTrackBackground() }}
-                    />
-                    <input
-                      type="range"
-                      min={MIN}
-                      max={MAX}
-                      step={50000}
-                      value={consultMinPrice}
-                      onChange={(e) =>
-                        setConsultMinPrice(
-                          Math.min(+e.target.value, consultMaxPrice - 50000),
-                        )
-                      }
-                      className="dual-range z-30"
-                    />
-                    <input
-                      type="range"
-                      min={MIN}
-                      max={MAX}
-                      step={50000}
-                      value={consultMaxPrice}
-                      onChange={(e) =>
-                        setConsultMaxPrice(
-                          Math.max(+e.target.value, consultMinPrice + 50000),
-                        )
-                      }
-                      className="dual-range z-40"
-                    />
-                  </div>
-                  <div className="flex justify-between text-[10px] text-gray-500 font-semibold mt-1">
-                    <span>₹{(MIN / 100000).toFixed(1)}L</span>
-                    <span>₹{(MAX / 100000).toFixed(1)}L</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Service */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Service
-                </label>
-                <CustomSelect
-                  value={service}
-                  options={serviceOptions}
-                  placeholder="Select Service"
-                  variant="transparent"
-                  onChange={(val) => setService(val)}
-                />
-              </div>
-
-              {/* Availability */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Availability
-                </label>
-                <CustomSelect
-                  value={availability}
-                  options={AVAILABILITY_OPTIONS}
-                  placeholder="Select Availability"
-                  variant="transparent"
-                  onChange={(val) => setAvailability(val)}
-                />
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Body Type */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Body Type
-                </label>
-                <CustomSelect
-                  value={bodyType}
-                  options={bodyTypeOptions}
-                  placeholder={
-                    vehicleType
-                      ? "Select Body Type"
-                      : "Select vehicle type first"
-                  }
-                  variant="transparent"
-                  disabled={!vehicleType}
-                  onChange={(val) => setBodyType(val)}
-                />
-              </div>
-
-              {/* Fuel Type */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-3">
-                  Fuel Type
-                </label>
-                <div className="grid grid-cols-4 gap-2.5">
-                  {availableFuelTypes.map((fuel) => {
-                    const isSelected = fuelType === fuel;
-                    let Icon = Fuel;
-                    if (fuel.toLowerCase() === "electric") {
-                      Icon = Zap;
-                    } else if (
-                      fuel.toLowerCase() === "cng" ||
-                      fuel.toLowerCase() === "lpg"
-                    ) {
-                      Icon = Flame;
-                    } else if (fuel.toLowerCase() === "hybrid") {
-                      Icon = Sparkles;
-                    }
-
-                    return (
-                      <button
-                        key={fuel}
-                        type="button"
-                        onClick={() => {
-                          setFuelType(isSelected ? "" : fuel);
-                        }}
-                        className={`relative flex flex-col items-center justify-center p-3 rounded-2xl border text-center aspect-square cursor-pointer transition-all duration-200 ${isSelected
-                          ? "border-blue-500 bg-blue-500/10 text-white"
-                          : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
-                          }`}
-                      >
-                        <div
-                          className={`p-2 rounded-xl flex items-center justify-center mb-1.5 ${isSelected ? "bg-blue-500/20 text-blue-500" : "bg-neutral-900 border border-neutral-800 text-gray-400"}`}
+                {/* CONDITIONAL SECTIONS */}
+                {internalActiveType === "consult" ? (
+                  <>
+                    {/* Vehicle Type (Only for Consultant tab) */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-3">
+                        Vehicle Type
+                      </label>
+                      <div className="grid grid-cols-2 gap-3.5">
+                        {/* 2 Wheeler Card */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVehicleType((prev) => (prev === "2 Wheeler" ? "" : "2 Wheeler"));
+                            setVehicleTypeError(false);
+                            setFuelType("");
+                            setBodyType("");
+                          }}
+                          className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "2 Wheeler"
+                            ? "border-blue-500 bg-blue-500/10 text-white"
+                            : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
+                            }`}
                         >
-                          <Icon className="w-4.5 h-4.5" />
-                        </div>
-                        <span className="text-[10px] font-bold mt-1 leading-tight text-gray-300">
-                          {fuel}
+                          <div className="flex items-center justify-between w-full">
+                            <div
+                              className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "2 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
+                            >
+                              <Bike className="w-5 h-5" />
+                            </div>
+                            <span
+                              className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "2 Wheeler"
+                                ? "border-blue-500 bg-blue-500"
+                                : "border-neutral-700"
+                                }`}
+                            >
+                              {vehicleType === "2 Wheeler" && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              )}
+                            </span>
+                          </div>
+                          <span className="text-[15px] font-bold mt-4 leading-tight">
+                            2 Wheeler
+                          </span>
+                          <span className="text-[11px] text-gray-500 mt-1">
+                            Bike • Scooter
+                          </span>
+                        </button>
+
+                        {/* 4 Wheeler Card */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVehicleType((prev) => (prev === "4 Wheeler" ? "" : "4 Wheeler"));
+                            setVehicleTypeError(false);
+                            setFuelType("");
+                            setBodyType("");
+                          }}
+                          className={`relative flex flex-col items-start p-4 rounded-2xl border text-left cursor-pointer transition-all duration-200 ${vehicleType === "4 Wheeler"
+                            ? "border-blue-500 bg-blue-500/10 text-white"
+                            : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
+                            }`}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <div
+                              className={`p-2 rounded-xl flex items-center justify-center ${vehicleType === "4 Wheeler" ? "bg-blue-500/20 text-blue-500" : "bg-neutral-800 text-gray-400"}`}
+                            >
+                              <Car className="w-5 h-5" />
+                            </div>
+                            <span
+                              className={`w-4.5 h-4.5 rounded-full border flex items-center justify-center transition-colors ${vehicleType === "4 Wheeler"
+                                ? "border-blue-500 bg-blue-500"
+                                : "border-neutral-700"
+                                }`}
+                            >
+                              {vehicleType === "4 Wheeler" && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              )}
+                            </span>
+                          </div>
+                          <span className="text-[15px] font-bold mt-4 leading-tight">
+                            4 Wheeler
+                          </span>
+                          <span className="text-[11px] text-gray-500 mt-1">
+                            Cars • SUVs • EV
+                          </span>
+                        </button>
+                      </div>
+                      {vehicleTypeError && (
+                        <span className="text-xs text-red-500 font-medium mt-1.5 block">
+                          * Please select a vehicle type
                         </span>
-                      </button>
-                    );
-                  })}
+                      )}
+                    </div>
+
+                    {/* Consultant Price Range */}
+                    <div className="px-5 mt-5">
+                      <div className="flex justify-between items-center mb-3">
+                        <label className="text-sm font-semibold text-white/90">
+                          Price Range
+                        </label>
+                        <div className="flex gap-1.5 text-xs font-bold text-white bg-[#1A1A1A] border border-neutral-800 px-2.5 py-1 rounded-lg">
+                          <span>₹{(consultMinPrice / 100000).toFixed(1)} L</span>
+                          <span className="text-gray-500">-</span>
+                          <span>₹{(consultMaxPrice / 100000).toFixed(1)} L</span>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-[#161616] border border-neutral-800/80 rounded-2xl">
+                        <div className="relative h-6 flex items-center mt-1 cursor-pointer" onPointerDown={handleConsultTrackClick}>
+                          <div
+                            className="absolute w-full h-1.5 rounded-full"
+                            style={{ background: getConsultTrackBackground() }}
+                          />
+                          <input
+                            type="range"
+                            min={MIN}
+                            max={MAX}
+                            step={50000}
+                            value={consultMinPrice}
+                            onChange={(e) =>
+                              setConsultMinPrice(
+                                Math.min(+e.target.value, consultMaxPrice - 50000),
+                              )
+                            }
+                            className="dual-range z-30"
+                          />
+                          <input
+                            type="range"
+                            min={MIN}
+                            max={MAX}
+                            step={50000}
+                            value={consultMaxPrice}
+                            onChange={(e) =>
+                              setConsultMaxPrice(
+                                Math.max(+e.target.value, consultMinPrice + 50000),
+                              )
+                            }
+                            className="dual-range z-40"
+                          />
+                        </div>
+                        <div className="flex justify-between text-[10px] text-gray-500 font-semibold mt-1">
+                          <span>₹{(MIN / 100000).toFixed(1)}L</span>
+                          <span>₹{(MAX / 100000).toFixed(1)}L</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Service */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-2">
+                        Service
+                      </label>
+                      <CustomSelect
+                        value={service}
+                        options={serviceOptions}
+                        placeholder="Select Service"
+                        variant="transparent"
+                        onChange={(val) => setService(val)}
+                      />
+                    </div>
+
+                    {/* Availability */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-2">
+                        Availability
+                      </label>
+                      <CustomSelect
+                        value={availability}
+                        options={AVAILABILITY_OPTIONS}
+                        placeholder="Select Availability"
+                        variant="transparent"
+                        onChange={(val) => setAvailability(val)}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* Body Type */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-2">
+                        Body Type
+                      </label>
+                      <CustomSelect
+                        value={bodyType}
+                        options={bodyTypeOptions}
+                        placeholder={
+                          vehicleType
+                            ? "Select Body Type"
+                            : "Select vehicle type first"
+                        }
+                        variant="transparent"
+                        disabled={!vehicleType}
+                        onChange={(val) => setBodyType(val)}
+                      />
+                    </div>
+
+                    {/* Fuel Type */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-3">
+                        Fuel Type
+                      </label>
+                      <div className="grid grid-cols-4 gap-2.5">
+                        {availableFuelTypes.map((fuel) => {
+                          const isSelected = fuelType === fuel;
+                          let Icon = Fuel;
+                          if (fuel.toLowerCase() === "electric") {
+                            Icon = Zap;
+                          } else if (
+                            fuel.toLowerCase() === "cng" ||
+                            fuel.toLowerCase() === "lpg"
+                          ) {
+                            Icon = Flame;
+                          } else if (fuel.toLowerCase() === "hybrid") {
+                            Icon = Sparkles;
+                          }
+
+                          return (
+                            <button
+                              key={fuel}
+                              type="button"
+                              onClick={() => {
+                                setFuelType(isSelected ? "" : fuel);
+                              }}
+                              className={`relative flex flex-col items-center justify-center p-3 rounded-2xl border text-center aspect-square cursor-pointer transition-all duration-200 ${isSelected
+                                ? "border-blue-500 bg-blue-500/10 text-white"
+                                : "border-neutral-800 bg-[#161616] text-gray-400 hover:text-white"
+                                }`}
+                            >
+                              <div
+                                className={`p-2 rounded-xl flex items-center justify-center mb-1.5 ${isSelected ? "bg-blue-500/20 text-blue-500" : "bg-neutral-900 border border-neutral-800 text-gray-400"}`}
+                              >
+                                <Icon className="w-4.5 h-4.5" />
+                              </div>
+                              <span className="text-[10px] font-bold mt-1 leading-tight text-gray-300">
+                                {fuel}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Brand */}
+                    <div className="px-5 mt-5">
+                      <label className="block text-sm font-semibold text-white/90 mb-2">
+                        Brand
+                      </label>
+                      <CustomSelect
+                        value={brand}
+                        options={brandOptionsList}
+                        placeholder="Select Brand"
+                        variant="transparent"
+                        onChange={(val) => {
+                          const b = brandOptions.find((opt) => opt.makeName === val);
+                          setBrand(val);
+                          setMakerId(b ? b.makeId : null);
+                        }}
+                      />
+                    </div>
+
+                    {/* Budget */}
+                    <div className="px-5 mt-5">
+                      <div className="flex justify-between items-center mb-3">
+                        <label className="text-sm font-semibold text-white/90">
+                          Budget
+                        </label>
+                        <div className="flex gap-1.5 text-xs font-bold text-white bg-[#1A1A1A] border border-neutral-800 px-2.5 py-1 rounded-lg">
+                          <span>₹{(minPrice / 100000).toFixed(1)} L</span>
+                          <span className="text-gray-500">-</span>
+                          <span>₹{(maxPrice / 100000).toFixed(1)} L</span>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-[#161616] border border-neutral-800/80 rounded-2xl">
+                        <div className="relative h-6 flex items-center mt-1 cursor-pointer" onPointerDown={handleTrackClick}>
+                          <div
+                            className="absolute w-full h-1.5 rounded-full"
+                            style={{ background: getTrackBackground() }}
+                          />
+                          <input
+                            type="range"
+                            min={MIN}
+                            max={MAX}
+                            step={50000}
+                            value={minPrice}
+                            onChange={(e) =>
+                              setMinPrice(Math.min(+e.target.value, maxPrice - 50000))
+                            }
+                            className="dual-range z-30"
+                          />
+                          <input
+                            type="range"
+                            min={MIN}
+                            max={MAX}
+                            step={50000}
+                            value={maxPrice}
+                            onChange={(e) =>
+                              setMaxPrice(Math.max(+e.target.value, minPrice + 50000))
+                            }
+                            className="dual-range z-40"
+                          />
+                        </div>
+                        <div className="flex justify-between text-[10px] text-gray-500 font-semibold mt-1">
+                          <span>₹{(MIN / 100000).toFixed(1)}L</span>
+                          <span>₹{(MAX / 100000).toFixed(1)}L</span>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {/* Bottom Actions */}
+                <div className="px-5 py-6 mt-6 border-t border-neutral-900 flex gap-3.5">
+                  <button
+                    onClick={() => {
+                      setVehicleType("");
+                      setFuelType("");
+                      setBodyType("");
+                      setBrand("");
+                      setLocation("");
+                      resetToPopularCities();
+                      setBudget("");
+                      setPriceRange("");
+                      setMinPrice(50000);
+                      setMaxPrice(2000000);
+                      setConsultMinPrice(50000);
+                      setConsultMaxPrice(2000000);
+                      setService("");
+                      setAvailability("");
+                    }}
+                    className="flex-1 py-3.5 border border-neutral-800 hover:bg-[#1A1A1A] rounded-full text-sm font-bold text-white transition-colors cursor-pointer flex items-center justify-center"
+                  >
+                    Reset All
+                  </button>
+                  <button
+                    onClick={handleSearch}
+                    disabled={isSearching}
+                    className="flex-[2] bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800 text-white font-bold text-sm py-3.5 rounded-full flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
+                  >
+                    {isSearching ? (
+                      <>
+                        <Loader2 className="animate-spin" size={18} />
+                        Searching...
+                      </>
+                    ) : (
+                      <>
+                        <Search size={18} />
+                        {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
-
-              {/* Brand */}
-              <div className="px-5 mt-5">
-                <label className="block text-sm font-semibold text-white/90 mb-2">
-                  Brand
-                </label>
-                <CustomSelect
-                  value={brand}
-                  options={brandOptionsList}
-                  placeholder="Select Brand"
-                  variant="transparent"
-                  onChange={(val) => {
-                    const b = brandOptions.find((opt) => opt.makeName === val);
-                    setBrand(val);
-                    setMakerId(b ? b.makeId : null);
-                  }}
-                />
-              </div>
-
-              {/* Budget */}
-              <div className="px-5 mt-5">
-                <div className="flex justify-between items-center mb-3">
-                  <label className="text-sm font-semibold text-white/90">
-                    Budget
-                  </label>
-                  <div className="flex gap-1.5 text-xs font-bold text-white bg-[#1A1A1A] border border-neutral-800 px-2.5 py-1 rounded-lg">
-                    <span>₹{(minPrice / 100000).toFixed(1)} L</span>
-                    <span className="text-gray-500">-</span>
-                    <span>₹{(maxPrice / 100000).toFixed(1)} L</span>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-[#161616] border border-neutral-800/80 rounded-2xl">
-                  <div className="relative h-6 flex items-center mt-1 cursor-pointer" onPointerDown={handleTrackClick}>
-                    <div
-                      className="absolute w-full h-1.5 rounded-full"
-                      style={{ background: getTrackBackground() }}
-                    />
-                    <input
-                      type="range"
-                      min={MIN}
-                      max={MAX}
-                      step={50000}
-                      value={minPrice}
-                      onChange={(e) =>
-                        setMinPrice(Math.min(+e.target.value, maxPrice - 50000))
-                      }
-                      className="dual-range z-30"
-                    />
-                    <input
-                      type="range"
-                      min={MIN}
-                      max={MAX}
-                      step={50000}
-                      value={maxPrice}
-                      onChange={(e) =>
-                        setMaxPrice(Math.max(+e.target.value, minPrice + 50000))
-                      }
-                      className="dual-range z-40"
-                    />
-                  </div>
-                  <div className="flex justify-between text-[10px] text-gray-500 font-semibold mt-1">
-                    <span>₹{(MIN / 100000).toFixed(1)}L</span>
-                    <span>₹{(MAX / 100000).toFixed(1)}L</span>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-
-          {/* Bottom Actions */}
-          <div className="px-5 py-6 mt-6 border-t border-neutral-900 flex gap-3.5">
-            <button
-              onClick={() => {
-                setVehicleType("");
-                setFuelType("");
-                setBodyType("");
-                setBrand("");
-                setLocation("");
-                resetToPopularCities();
-                setBudget("");
-                setPriceRange("");
-                setMinPrice(50000);
-                setMaxPrice(2000000);
-                setConsultMinPrice(50000);
-                setConsultMaxPrice(2000000);
-                setService("");
-                setAvailability("");
-              }}
-              className="flex-1 py-3.5 border border-neutral-800 hover:bg-[#1A1A1A] rounded-full text-sm font-bold text-white transition-colors cursor-pointer flex items-center justify-center"
-            >
-              Reset All
-            </button>
-            <button
-              onClick={handleSearch}
-              disabled={isSearching}
-              className="flex-[2] bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800 text-white font-bold text-sm py-3.5 rounded-full flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
-            >
-              {isSearching ? (
-                <>
-                  <Loader2 className="animate-spin" size={18} />
-                  Searching...
-                </>
-              ) : (
-                <>
-                  <Search size={18} />
-                  {internalActiveType === "consult" ? "Search Consultants" : "Search Vehicles"}
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
+            </div>
           </>,
           document.body,
         )}

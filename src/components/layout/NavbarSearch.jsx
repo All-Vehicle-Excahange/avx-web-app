@@ -1486,7 +1486,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       <div
         ref={searchContainerRef}
         className={`hidden lg:flex relative items-center h-[44px] md:h-[46px] w-[340px] lg:w-[440px] xl:w-[530px] 2xl:w-[580px] rounded-full transition-all duration-300 group pointer-events-auto ${heroMode && !scrolled
-          ? "bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.3)] text-white"
+          ? "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_2px_rgba(255,255,255,0.18)] text-white"
           : "bg-gray-100 border border-gray-200/80 focus-within:border-gray-300 focus-within:shadow-sm"
           }`}
       >
