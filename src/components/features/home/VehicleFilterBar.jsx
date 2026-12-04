@@ -1425,6 +1425,43 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           z-index: 1;
         }
 
+        .unified-glass-tool-card {
+          position: relative;
+          background: linear-gradient(
+            135deg,
+            rgba(14, 17, 25, 0.90) 0%,
+            rgba(20, 24, 36, 0.86) 50%,
+            rgba(12, 15, 22, 0.92) 100%
+          );
+          backdrop-filter: blur(28px) saturate(160%);
+          -webkit-backdrop-filter: blur(28px) saturate(160%);
+          border: 1.5px solid rgba(255, 255, 255, 0.22);
+          box-shadow:
+            0 16px 40px rgba(0, 0, 0, 0.40),
+            0 6px 18px rgba(0, 0, 0, 0.25);
+          overflow: hidden;
+        }
+        .unified-glass-tool-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.10) 0%,
+            rgba(255, 255, 255, 0.02) 35%,
+            transparent 65%
+          );
+          pointer-events: none;
+          z-index: 0;
+        }
+        .unified-glass-tool-card:hover {
+          border-color: rgba(255, 255, 255, 0.36);
+          box-shadow:
+            0 20px 48px rgba(0, 0, 0, 0.50),
+            0 8px 22px rgba(0, 0, 0, 0.30);
+        }
+
         .lg-glass-dropdown {
           background: rgba(18, 18, 22, 0.95);
           backdrop-filter: blur(32px) saturate(180%);
@@ -2410,8 +2447,8 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
         </div>
 
         {/* VEHICLE TOOLS & SERVICES (DESKTOP VERSION: SEPARATE SECTION BELOW FILTER CARD WITH MT-7) */}
-        <div id="vehicle-tools-section" className="w-full mt-7 select-none relative z-10">
-          <div className="flex items-center justify-between w-full mb-3.5 px-1">
+        <div id="vehicle-tools-section" className="w-full mt-7 [@media(max-height:780px)]:mt-3.5 select-none relative z-10">
+          <div className="flex items-center justify-between w-full mb-3.5 [@media(max-height:780px)]:mb-2 px-1">
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 transition-colors duration-300">
               <h3
                 className={`text-lg sm:text-xl font-black font-primary tracking-tight ${isDarkBanner ? "text-white" : "text-slate-900"
@@ -2432,7 +2469,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 w-full">
             <Link
               href="/vehicle-tools/e-challan-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/echallan.svg"
@@ -2451,7 +2488,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/rc-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/rc.svg"
@@ -2470,7 +2507,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/finance-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/finance.svg"
@@ -2489,7 +2526,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/insurance-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/insurance.svg"
@@ -2508,7 +2545,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/puc-fitness-check"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/puc.svg"
@@ -2527,7 +2564,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/used-vehicle-valuation"
-              className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 hover:border-fourth/50 backdrop-blur-2xl shadow-md hover:shadow-lg hover:shadow-black/35 transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/valuation.svg"
@@ -2564,7 +2601,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           <div className="grid grid-cols-3 gap-1.5 w-full">
             <Link
               href="/vehicle-tools/e-challan-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/echallan.svg"
@@ -2579,7 +2616,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/rc-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/rc.svg"
@@ -2594,7 +2631,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/finance-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/finance.svg"
@@ -2609,7 +2646,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/insurance-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/insurance.svg"
@@ -2624,7 +2661,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/puc-fitness-check"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/puc.svg"
@@ -2639,7 +2676,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/used-vehicle-valuation"
-              className="group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-linear-to-br from-[#131722]/90 to-[#0d1018]/92 hover:from-[#181e2c]/95 hover:to-[#111520]/95 border border-white/20 backdrop-blur-xl shadow-md transition-all cursor-pointer text-center"
+              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
             >
               <img
                 src="/valuation.svg"

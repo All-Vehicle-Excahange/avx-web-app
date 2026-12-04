@@ -69,7 +69,7 @@ export default function HeroSection() {
           effect="fade"
           fadeEffect={{ crossFade: true }}
           speed={1200}
-          autoplay={{ delay: 3500, disableOnInteraction: false }}
+          autoplay={{ delay: 7000, disableOnInteraction: false }}
           loop={true}
           allowTouchMove={false}
           className="w-full h-full"
@@ -105,7 +105,7 @@ export default function HeroSection() {
       <StickyHeroNavbar onScrollChange={setCollapsed} />
 
       {/* Hero Content Fold - Centered on mobile in upper blank area, left-aligned on desktop */}
-      <div className="relative z-10 w-full min-h-[100dvh] sm:min-h-screen flex flex-col justify-between items-center pt-24 sm:pt-28 lg:pt-32 sm:[@media(max-height:700px)]:pt-24 pb-3 sm:pb-8 lg:pb-10 px-3 sm:px-6 lg:px-4 max-w-[1440px] mx-auto overflow-visible">
+      <div className="relative z-10 w-full min-h-[100dvh] sm:min-h-screen flex flex-col justify-between items-center pt-24 sm:pt-28 lg:pt-32 sm:[@media(max-height:780px)]:pt-28 pb-3 sm:pb-8 lg:pb-10 sm:[@media(max-height:780px)]:pb-4 px-3 sm:px-6 lg:px-4 max-w-[1440px] mx-auto overflow-visible">
         {/* Banner Text Content (centered on mobile, left-aligned on desktop) */}
         {(() => {
           const currentSlide = slidesData[activeSlideIndex] || slidesData[0];
@@ -113,10 +113,10 @@ export default function HeroSection() {
           return (
             <div
               key={currentSlide.id}
-              className="flex flex-col items-center text-center sm:items-start sm:text-left w-full max-w-[1400px] mx-auto px-2 sm:px-0 lg:px-4 mt-auto mb-auto py-4 lg:py-6 select-none animate-fade-in"
+              className="flex flex-col items-center text-center sm:items-start sm:text-left w-full max-w-[1400px] mx-auto px-2 sm:px-0 lg:px-4 mt-auto mb-auto py-4 lg:py-6 sm:[@media(max-height:780px)]:py-1.5 select-none animate-fade-in"
             >
               <h1
-                className={`text-[26px] sm:text-3xl md:text-4xl lg:text-[46px] xl:text-[54px] font-bold tracking-tight leading-[1.14] font-primary max-w-sm sm:max-w-3xl ${isDark ? "text-white" : "text-[#0f172a]"
+                className={`text-[26px] sm:text-3xl md:text-4xl lg:text-[46px] xl:text-[54px] sm:[@media(max-height:780px)]:text-[34px] lg:[@media(max-height:780px)]:text-[38px] font-bold tracking-tight leading-[1.14] sm:[@media(max-height:780px)]:leading-[1.08] font-primary max-w-sm sm:max-w-3xl ${isDark ? "text-white" : "text-[#0f172a]"
                   }`}
               >
                 <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 1 ? "text-fourth" : ""}`}>
@@ -133,7 +133,7 @@ export default function HeroSection() {
               </h1>
 
               <p
-                className={`mt-3 sm:mt-4 lg:mt-5 sm:pl-3.5 sm:border-l-2 text-xs md:text-sm lg:text-[15px] font-medium max-w-xs sm:max-w-md leading-relaxed ${isDark
+                className={`mt-3 sm:mt-4 lg:mt-5 sm:[@media(max-height:780px)]:mt-2.5 sm:pl-3.5 sm:border-l-2 text-xs md:text-sm lg:text-[15px] sm:[@media(max-height:780px)]:text-[13px] font-medium max-w-xs sm:max-w-md leading-relaxed sm:[@media(max-height:780px)]:leading-snug ${isDark
                   ? "sm:border-white/75 text-white/85"
                   : "sm:border-slate-800 text-slate-800"
                   }`}
@@ -144,7 +144,7 @@ export default function HeroSection() {
           );
         })()}
 
-        <div className="w-full max-w-[1400px] mt-auto mb-2 sm:mb-6 lg:mb-8">
+        <div className="w-full max-w-[1400px] mt-auto mb-2 sm:mb-6 lg:mb-8 sm:[@media(max-height:780px)]:mb-1">
           <VehicleFilterBar isDarkBanner={activeSlideIndex === 0} />
         </div>
       </div>
