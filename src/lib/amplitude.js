@@ -1,7 +1,10 @@
 import * as amplitude from "@amplitude/unified";
 import { enqueueFunnelEvent } from "@/lib/funnelTracker";
+import {
+  enrichAttributionFields,
+  UTM_STORAGE_KEY,
+} from "@/lib/funnelAttribution";
 
-const UTM_STORAGE_KEY = "amp_first_touch_utms";
 const SESSION_STARTED_KEY = "amp_session_started";
 
 let didInit = false;
@@ -19,7 +22,7 @@ function captureFirstTouchUtms() {
     if (localStorage.getItem(UTM_STORAGE_KEY)) return;
 
     const params = new URLSearchParams(window.location.search);
-    const utms = {
+    const utms = enrichAttributionFields({
       utm_source: params.get("utm_source") || undefined,
       utm_medium: params.get("utm_medium") || undefined,
       utm_campaign: params.get("utm_campaign") || undefined,
@@ -29,10 +32,7 @@ function captureFirstTouchUtms() {
       fbclid: params.get("fbclid") || undefined,
       landing_path: window.location.pathname || undefined,
       referrer: document.referrer || undefined,
-    };
-
-    const hasAny = Object.values(utms).some(Boolean);
-    if (!hasAny) return;
+    });
 
     localStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(utms));
 
