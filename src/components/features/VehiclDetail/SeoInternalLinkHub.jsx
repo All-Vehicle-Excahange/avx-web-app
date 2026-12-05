@@ -62,15 +62,14 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
 
   const links = [];
 
-  // 1. City hub first (GEO / near-you signal) — same chips, stronger crawl path
-  if (citySlug) {
+  // Money-hub crawl path first: model×city → brand×city → city
+  if (brandSlug && modelSlug && citySlug) {
     links.push({
-      label: `Used ${kindLabel} in ${city}`,
-      href: `/search/buy-used-${kindSlug}-${citySlug}`,
+      label: `Used ${brand} ${model} in ${city}`,
+      href: `/search/buy-used-${brandSlug}-${modelSlug}-${kindSlug}-${citySlug}`,
     });
   }
 
-  // 2. Brand × City hub (e.g. Used Toyota Cars in Ahmedabad / Delhi)
   if (brandSlug && citySlug) {
     links.push({
       label: `Used ${brand} ${kindLabel} in ${city}`,
@@ -78,11 +77,10 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     });
   }
 
-  // 3. Brand + Model + City
-  if (brandSlug && modelSlug && citySlug) {
+  if (citySlug) {
     links.push({
-      label: `Used ${brand} ${model} ${kindLabel} in ${city}`,
-      href: `/search/buy-used-${brandSlug}-${modelSlug}-${kindSlug}-${citySlug}`,
+      label: `Used ${kindLabel} in ${city}`,
+      href: `/search/buy-used-${kindSlug}-${citySlug}`,
     });
   }
 

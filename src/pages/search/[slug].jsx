@@ -972,6 +972,8 @@ export async function getServerSideProps(context) {
     }
   }
 
+  // SEO inventory must stay city-true. Nearby/state stock is UI-only via client
+  // related rails — never used for title / intro / FAQ / ItemList counts.
   let totalCount = 0;
   let initialVehicles = [];
   let seoPlaceName = initialFilters.cityName || initialFilters.location || "";
@@ -1022,21 +1024,8 @@ export async function getServerSideProps(context) {
     totalCount = listed.totalCount;
     initialVehicles = listed.initialVehicles;
 
-    const hasBrandOrModel = Boolean(
-      initialFilters.makerId || initialFilters.modelId || brandName || modelName,
-    );
-    if (totalCount < 1 && body.cityId && body.stateId && hasBrandOrModel) {
-      const stateBody = { ...body };
-      delete stateBody.cityId;
-      const widened = await fetchLandingListings(apiUrl, filterPath, stateBody, clientType, sortParams);
-      if (widened.totalCount > 0) {
-        totalCount = widened.totalCount;
-        initialVehicles = widened.initialVehicles;
-        seoPlaceName = initialFilters.cityName || seoPlaceName;
-        // Do NOT delete initialFilters.cityId or wipe initialFilters.cityName,
-        // so the page and filter bar retain the user's selected city accurately.
-      }
-    }
+    // Do NOT replace SEO inventory with state-widened listings when the city
+    // is empty. SearchWithCard still shows similar/related rails for UX.
   } catch (e) {
     console.error("Search count resolution failed:", e);
   }
@@ -1061,6 +1050,14 @@ export async function getServerSideProps(context) {
     (modelName ? modelName.replace(/-/g, " ") : "");
   const resolvedCity = seoPlaceName || initialFilters.cityName || "";
   const topModels = extractTopModels(initialVehicles);
+  const hasPlaceIntent = Boolean(city || resolvedCity);
+  const hasBrandOrModelIntent = Boolean(
+    brandName ||
+      resolvedModel ||
+      details ||
+      initialFilters.makerId ||
+      initialFilters.modelId
+  );
 
   const prices = (initialVehicles || [])
     .map((v) => Number(v?.price))
@@ -1120,7 +1117,15 @@ export async function getServerSideProps(context) {
     canonical: `https://www.reecomm.com/search/${slug}`,
   });
 
-  const noindex = !isHub && totalCount < MIN_INDEXABLE_LISTINGS;
+  // National hubs stay indexable; place / brand×city / model×city need local stock.
+  // Thin or empty place landings stay noindex so they cannot steal money-hub rankings.
+  const noindex =
+    !isHub &&
+    (totalCount < MIN_INDEXABLE_LISTINGS ||
+      (hasPlaceIntent && totalCount < 1) ||
+      (hasPlaceIntent &&
+        hasBrandOrModelIntent &&
+        totalCount < MIN_INDEXABLE_LISTINGS));
   const firstWithImage = initialVehicles.find(
     (v) => v?.thumbnailUrl || v?.imageUrl
   );

@@ -34,17 +34,17 @@ export default function ReletedToSearch({
     <div className="">
       <div className="flex flex-col items-start gap-2">
         <p className="mb-2 inline-block text-sm tracking-[0.4em] uppercase text-third font-semibold relative">
-          Top Related
+          Similar Nearby
           <span className="absolute left-0 -bottom-2 h-0.5 w-16 bg-linear-to-r from-neutral-100 to-transparent" />
         </p>
 
         <h2 className="text-2xl md:text-3xl font-bold font-primary tracking-tight text-primary">
-          <span className="text-fourth"> Top Related</span> to Your Search
+          <span className="text-fourth"> Similar</span> Nearby Listings
         </h2>
 
         <p className="text-third">
-          Listings similar to what you&apos;re looking for — verified,
-          inspected, and ready to view.
+          Related matches from nearby cities and similar models — not always
+          in your selected city. Verified listings ready to compare.
         </p>
       </div>
 

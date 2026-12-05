@@ -8,6 +8,23 @@ import {
   MIN_INDEXABLE_LISTINGS,
 } from "@/lib/searchLandingSeo";
 
+/** Mirrors place-landing noindex rule in pages/search/[slug].jsx */
+function shouldNoindexPlaceLanding({
+  isHub,
+  totalCount,
+  hasPlaceIntent,
+  hasBrandOrModelIntent,
+}) {
+  return (
+    !isHub &&
+    (totalCount < MIN_INDEXABLE_LISTINGS ||
+      (hasPlaceIntent && totalCount < 1) ||
+      (hasPlaceIntent &&
+        hasBrandOrModelIntent &&
+        totalCount < MIN_INDEXABLE_LISTINGS))
+  );
+}
+
 describe("formatInventoryLead", () => {
   test("brand×city lead without Second Hand suffix", () => {
     expect(
@@ -187,5 +204,51 @@ describe("buildSearchItemListSchema images", () => {
     expect(image).toContain("image.reecomm.com");
     expect(image).toContain("vehicle-image/abc/cover.jpg");
     expect(image).not.toContain("s3.ap-south-1.amazonaws.com");
+  });
+});
+
+describe("place-landing noindex (geo-honest hubs)", () => {
+  test("indexes stocked brand×city (≥ MIN_INDEXABLE)", () => {
+    expect(
+      shouldNoindexPlaceLanding({
+        isHub: false,
+        totalCount: 3,
+        hasPlaceIntent: true,
+        hasBrandOrModelIntent: true,
+      })
+    ).toBe(false);
+  });
+
+  test("noindexes empty city×brand (no state-widen SEO)", () => {
+    expect(
+      shouldNoindexPlaceLanding({
+        isHub: false,
+        totalCount: 0,
+        hasPlaceIntent: true,
+        hasBrandOrModelIntent: true,
+      })
+    ).toBe(true);
+  });
+
+  test("noindexes thin 1–2 car city×brand pages", () => {
+    expect(
+      shouldNoindexPlaceLanding({
+        isHub: false,
+        totalCount: 2,
+        hasPlaceIntent: true,
+        hasBrandOrModelIntent: true,
+      })
+    ).toBe(true);
+  });
+
+  test("national hub stays indexable even when not place intent", () => {
+    expect(
+      shouldNoindexPlaceLanding({
+        isHub: true,
+        totalCount: 0,
+        hasPlaceIntent: false,
+        hasBrandOrModelIntent: true,
+      })
+    ).toBe(false);
   });
 });

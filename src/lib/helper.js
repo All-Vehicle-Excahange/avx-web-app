@@ -77,14 +77,38 @@ export const generateVehicleUrl = (vehicle) => {
   return vehicleSlug.buildCanonicalVehiclePath(vehicle);
 };
 
+/** Drop duplicate fuel tokens (e.g. "SX 1.6 DIESEL" + fuel DIESEL → one DIESEL). */
+function collapseDuplicateFuelToken(text, fuel) {
+  const raw = String(text || "").replace(/\s+/g, " ").trim();
+  const fuelToken = String(fuel || "").trim();
+  if (!raw || !fuelToken) return raw;
+  const escaped = fuelToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`\\b${escaped}\\b`, "gi");
+  const matches = raw.match(re);
+  if (!matches || matches.length < 2) return raw;
+  let seen = false;
+  return raw
+    .replace(re, (m) => {
+      if (seen) return "";
+      seen = true;
+      return m;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export const generateDynamicPageTitle = (vehicle) => {
   if (!vehicle) return "Vehicle Details | Reecomm";
 
   const year = vehicle.yearOfMfg || "";
   const make = vehicle.makerName || vehicle.makeName || "";
   const model = vehicle.modelName || "";
+  const fuel = vehicle.fuelType || "";
   // Keep title short for SERP: year + make + model (variant/price stay in description)
-  const baseName = [year, make, model].filter(Boolean).join(" ");
+  const baseName = collapseDuplicateFuelToken(
+    [year, make, model].filter(Boolean).join(" "),
+    fuel
+  );
 
   const city = (
     vehicle.cityName ||
@@ -109,7 +133,11 @@ export const generateDynamicMetaDescription = (vehicle, summary = {}) => {
   const make = vehicle.makerName || vehicle.makeName || "";
   const model = vehicle.modelName || "";
   const variant = vehicle.variantName || "";
-  const baseName = [year, make, model, variant].filter(Boolean).join(" ");
+  const fuel = vehicle.fuelType || "";
+  const baseName = collapseDuplicateFuelToken(
+    [year, make, model, variant].filter(Boolean).join(" "),
+    fuel
+  );
 
   const city = (
     vehicle.cityName ||
@@ -138,7 +166,6 @@ export const generateDynamicMetaDescription = (vehicle, summary = {}) => {
     ? `${vehicle.ownership}${typeof vehicle.ownership === "number" ? (vehicle.ownership === 1 ? "st" : vehicle.ownership === 2 ? "nd" : "rd") : ""} Owner`
     : "";
 
-  const fuel = vehicle.fuelType || "";
   const transmission = vehicle.transmissionType || "";
   const rating = vehicle.avxInspectionRating
     ? `AVX Inspected (Rating: ${vehicle.avxInspectionRating}/10)`
@@ -151,7 +178,20 @@ export const generateDynamicMetaDescription = (vehicle, summary = {}) => {
       ? `${vehicle.vehicleOwner.firstname || ""} ${vehicle.vehicleOwner.lastname || ""}`.trim()
       : null);
 
-  const specsList = [km, ownership, fuel, transmission].filter(Boolean).join(", ");
+  // Skip fuel in specs when already present in the vehicle name (avoids DIESEL DIESEL)
+  const nameHasFuel =
+    fuel &&
+    new RegExp(`\\b${fuel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(
+      baseName
+    );
+  const specsList = [
+    km,
+    ownership,
+    nameHasFuel ? "" : fuel,
+    transmission,
+  ]
+    .filter(Boolean)
+    .join(", ");
   const locationText = city ? ` in ${city}` : "";
   const priceText = formattedPrice ? ` for ${formattedPrice}` : "";
   const sellerText = sellerName ? `. Listed by ${sellerName}` : "";
