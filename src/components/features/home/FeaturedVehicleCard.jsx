@@ -12,6 +12,7 @@ import { useState } from "react";
 import Button from "@/components/ui/button";
 import { useRouter } from "next/router";
 import { generateVehicleSlug } from "@/lib/helper";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 export default function FeaturedVehicleCard({ data }) {
   const [isFavorite, setIsFavorite] = useState(false);
@@ -32,7 +33,7 @@ export default function FeaturedVehicleCard({ data }) {
 
         <Image
           src={data.image}
-          alt={data.title}
+          alt={buildVehicleImageAlt(data)}
           fill
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

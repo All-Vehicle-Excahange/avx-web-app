@@ -2463,6 +2463,13 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                 Quick and reliable checks for your vehicle, all in one place.
               </span>
             </div>
+            <Link
+              href="/vehicle-tools"
+              className={`text-xs sm:text-sm font-semibold shrink-0 underline-offset-2 hover:underline ${isDarkBanner ? "text-white/90" : "text-slate-800"
+                }`}
+            >
+              All tools
+            </Link>
           </div>
 
           {/* 6 Individual Squircle Service Cards */}

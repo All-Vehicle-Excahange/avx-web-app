@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { generateVehicleSlug } from "@/lib/helper";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 export default function RecentlyVisitedCard({ data }) {
   const { push } = useRouter();
@@ -23,7 +24,7 @@ export default function RecentlyVisitedCard({ data }) {
       <div className="relative h-32 w-full mb-2">
         <Image
           src={data.image}
-          alt={data.title}
+          alt={buildVehicleImageAlt(data)}
           fill
           className="object-contain"
         />

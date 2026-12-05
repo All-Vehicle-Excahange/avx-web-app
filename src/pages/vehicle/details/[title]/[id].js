@@ -15,6 +15,7 @@ import {
 } from "@/lib/helper";
 import { getClientType } from "@/lib/clientType";
 import { getCdnImageUrl } from "@/lib/cdnImage";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 function toCdnAbsolute(src, preset = "detail") {
   if (!src || typeof src !== "string") return "";
@@ -259,9 +260,7 @@ function Index({ seo, initialOverview = null, canonicalSlug = null }) {
     itemListElement: breadcrumbItems,
   };
 
-  const ogImageAlt =
-    `${vehicle.yearOfMfg || ""} ${vehicle.makerName || ""} ${vehicle.modelName || ""} ${vehicle.variantName || ""}${cityDisplay ? ` in ${cityDisplay}` : ""}`.trim() ||
-    displayTitle;
+  const ogImageAlt = buildVehicleImageAlt(vehicle);
 
   return (
     <>

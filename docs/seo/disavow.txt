@@ -1,0 +1,50 @@
+# Reecomm.com Google Disavow file
+# Generated: 2026-12-05
+# Source: DataForSEO live referring domains (spam score >= 50 + known spam directories)
+# Review manually before upload: GSC → Removals → Disavow links
+# Do NOT disavow startuptimes.net, itechguides.com, whatsaifor.com
+
+domain:anchorurl.cloud
+domain:archive-hu.com
+domain:bestnz-poker-casinoslot.com
+domain:betulcrime.com
+domain:betwinnermirror.com
+domain:bureatag.com
+domain:buzzshrink.website
+domain:bye.fyi
+domain:clifflisting.com
+domain:colonrejuvenatorsite.com
+domain:cvillico.com
+domain:dbike-us.com
+domain:drjack.world
+domain:dupurgeniefr.com
+domain:fashionclothingnews.com
+domain:film-japan.com
+domain:global-ranks.pages.dev
+domain:global-websites.pages.dev
+domain:homesforsaleoldgreenwichct.com
+domain:isonade.pages.dev
+domain:jake.eu
+domain:kernelpanicpodcast.com
+domain:lordsserial.xyz
+domain:lorentius.com
+domain:mediaboooster.com
+domain:merrigoldfinance.com
+domain:onvaxs.com
+domain:otorented.com
+domain:promoteyoursitewithpinterest.website
+domain:quero.party
+domain:quotesblom.com
+domain:rank-seo-now.shop
+domain:ready.pro
+domain:sahammurah.com
+domain:seonix.agency
+domain:shortenurls.eu
+domain:teaserspublichouse.com
+domain:techbumppy.com
+domain:thcradar.com
+domain:thedocmag.com
+domain:theforbestimes.com
+domain:topentreno.com
+domain:uncledspizza.com
+domain:websquemolan.com

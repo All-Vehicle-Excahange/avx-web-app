@@ -148,6 +148,14 @@ export default function HamburgerDrawer({ open, onClose }) {
                 </span>
                 <div className="space-y-2 flex flex-col">
                   <TabItem
+                    id="vehicle-tools-hub"
+                    label="All Vehicle Tools"
+                    hoveredTab={hoveredTab}
+                    setHoveredTab={setHoveredTab}
+                    href="/vehicle-tools"
+                    onClose={onClose}
+                  />
+                  <TabItem
                     id="e-challan"
                     label="E-Challan Check"
                     hoveredTab={hoveredTab}
@@ -157,7 +165,7 @@ export default function HamburgerDrawer({ open, onClose }) {
                   />
                   <TabItem
                     id="rc-check"
-                    label="RC Details Lookup"
+                    label="RC Check Online"
                     hoveredTab={hoveredTab}
                     setHoveredTab={setHoveredTab}
                     href="/vehicle-tools/rc-check"

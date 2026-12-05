@@ -29,6 +29,7 @@ import useEscapeKey from "@/hooks/useEscapeKey";
 import {
   getVehicleOwnerContact,
 } from "@/services/vehicle.service";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 export default function CallSellerPopup({
   isOpen,
@@ -272,7 +273,7 @@ export default function CallSellerPopup({
               <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-900 border border-white/10 shadow-inner group">
                 <Image
                   src={imgError ? "/request.webp" : vehicleImage}
-                  alt={vehicleTitle}
+                  alt={buildVehicleImageAlt(vehicle)}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   onError={() => setImgError(true)}

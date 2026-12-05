@@ -20,6 +20,7 @@ import {
   trackMakeOfferSubmitted as trackGaMakeOfferSubmitted,
 } from "@/lib/gtag";
 import Link from "next/link";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 export default function MakeOfferPopup({
   isOpen,
@@ -301,7 +302,7 @@ export default function MakeOfferPopup({
               {vehicle?.thumbnailUrl || vehicle?.image ? (
                 <Image
                   src={vehicle?.thumbnailUrl || vehicle?.image}
-                  alt="Vehicle"
+                  alt={buildVehicleImageAlt(vehicle)}
                   fill
                   className="object-cover"
                 />

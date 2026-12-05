@@ -3,6 +3,7 @@ import Image from "next/image";
 import NoPrefetchLink from "@/components/ui/NoPrefetchLink";
 import { formatVehicleListingLine } from "@/lib/searchLandingSeo";
 import { getCdnImageUrl } from "@/lib/cdnImage";
+import { buildVehicleImageAlt } from "@/lib/vehicleImage";
 
 /**
  * Server-rendered crawlable links (+ thumbs) to individual vehicle detail pages.
@@ -42,8 +43,6 @@ export default function SearchLandingVehicleLinks({
             const imgSrc = rawImg
               ? getCdnImageUrl(rawImg, { preset: "card" }) || rawImg
               : null;
-            const alt = `${label}${cityName ? ` in ${cityName}` : ""} on Reecomm`;
-
             return (
               <li key={v.id || href}>
                 <NoPrefetchLink
@@ -54,7 +53,7 @@ export default function SearchLandingVehicleLinks({
                     <span className="relative w-16 h-12 shrink-0 rounded overflow-hidden bg-black/20 border border-primary/10">
                       <Image
                         src={imgSrc}
-                        alt={alt}
+                        alt={buildVehicleImageAlt(v)}
                         fill
                         sizes="64px"
                         className="object-cover"

@@ -11,7 +11,7 @@ import { useDebouncedCallback } from "@/hooks/useDebounce";
 import { useQueryClient } from "@tanstack/react-query";
 import { event as metaEvent } from "@/lib/fpixel";
 import { trackWishlistLoginRequired } from "@/lib/amplitude";
-import { isCleanImageUrl } from "@/lib/vehicleImage";
+import { isCleanImageUrl, buildVehicleImageAlt } from "@/lib/vehicleImage";
 import VehicleGalleryModal from "./VehicleGalleryModal";
 
 const optimizeVideoUrl = (src) => {
@@ -45,25 +45,10 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const lastSyncedValue = useRef(vehicle?.isWishlisted || false);
 
-  const imageAltBase = useMemo(() => {
-    const year = vehicle?.yearOfMfg || vehicle?.year || "";
-    const make = vehicle?.makerName || vehicle?.makeName || "";
-    const model = vehicle?.modelName || "";
-    const variant = vehicle?.variantName || "";
-    const fuel = (vehicle?.fuelType || "").replace(/_/g, " ");
-    const city = String(
-      vehicle?.cityName ||
-      vehicle?.city ||
-      vehicle?.address?.city ||
-      vehicle?.vehicleAddress?.city ||
-      ""
-    )
-      .split(",")[0]
-      .trim();
-    const core = [year, make, model, variant, fuel].filter(Boolean).join(" ");
-    const loc = city ? ` in ${city}` : "";
-    return `${core || "Used vehicle"}${loc} | Reecomm`;
-  }, [vehicle]);
+  const imageAltBase = useMemo(
+    () => buildVehicleImageAlt(vehicle),
+    [vehicle],
+  );
 
   const debouncedSyncWishlist = useDebouncedCallback(async (nextState) => {
     try {
@@ -332,7 +317,9 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
                 ) : (
                   <Image
                     src={currentItem.src}
-                    alt={`${imageAltBase} — photo ${activeIndex + 1}`}
+                    alt={buildVehicleImageAlt(vehicle, {
+                      photoIndex: activeIndex,
+                    })}
                     fill
                     sizes="(max-width: 768px) 100vw, 800px"
                     className="object-cover pointer-events-none select-none"
@@ -420,7 +407,7 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
                         width={100}
                         height={100}
                         sizes="96px"
-                        alt={`${imageAltBase} — photo ${idx + 1}`}
+                        alt={buildVehicleImageAlt(vehicle, { photoIndex: idx })}
                         className="w-full h-full object-cover pointer-events-none select-none"
                         onError={() => markFailed(item.thumbnail)}
                       />
@@ -430,6 +417,9 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
                       <VideoThumbnail
                         videoUrl={item.src}
                         providedThumbnail={item.thumbnail}
+                        alt={buildVehicleImageAlt(vehicle, {
+                          suffix: "video thumbnail",
+                        })}
                       />
                       <div className="absolute inset-0 bg-black/30" />
                       <Play size={18} className="absolute text-white" />
@@ -459,7 +449,11 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
   );
 }
 
-const VideoThumbnail = ({ videoUrl, providedThumbnail }) => {
+const VideoThumbnail = ({
+  videoUrl,
+  providedThumbnail,
+  alt = "Used vehicle for sale | Reecomm — video thumbnail",
+}) => {
   const [imgError, setImgError] = useState(false);
 
   const isVideoFile = (url) => {
@@ -480,7 +474,7 @@ const VideoThumbnail = ({ videoUrl, providedThumbnail }) => {
         width={100}
         height={100}
         sizes="96px"
-        alt="video-thumbnail"
+        alt={alt}
         className="w-full h-full object-cover"
         onError={() => setImgError(true)}
       />

@@ -29,6 +29,7 @@ import toast from "react-hot-toast";
 import { event as metaEvent } from "@/lib/fpixel";
 import {
   resolveVehicleImageSrc,
+  buildVehicleImageAlt,
 } from "@/lib/vehicleImage";
 
 // Identified strictly as Reecomm Inventory (AVX Tier API):
@@ -350,10 +351,14 @@ export default function ReecommInventoryCard({
               {imageSrc ? (
                 <Image
                   src={imageSrc}
-                  alt={`${[mapped.year, mapped.title].filter(Boolean).join(" ")}${mapped.location && mapped.location !== "-"
-                    ? ` in ${mapped.location.split(",")[0].trim()}`
-                    : ""
-                    } | Reecomm`}
+                  alt={buildVehicleImageAlt({
+                    yearOfMfg: mapped.year || data?.yearOfMfg || data?.year,
+                    makerName: data?.makerName || data?.makeName,
+                    modelName: data?.modelName,
+                    variantName: data?.variantName,
+                    fuelType: data?.fuelType || mapped.fuel,
+                    title: mapped.title || data?.title,
+                  })}
                   fill
                   sizes="(max-width: 768px) 168px, 320px"
                   className="h-full w-full object-cover"

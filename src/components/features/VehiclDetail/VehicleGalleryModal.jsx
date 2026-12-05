@@ -205,7 +205,7 @@ export default function VehicleGalleryModal({ isOpen, onClose, media, initialSli
                           src={item.thumbnail}
                           fill
                           sizes="100px"
-                          alt="thumb"
+                          alt={`${imageAltBase} — photo ${idx + 1}`}
                           className="object-cover pointer-events-none"
                           onError={() => markFailed(item.thumbnail || item.src)}
                         />
@@ -220,7 +220,7 @@ export default function VehicleGalleryModal({ isOpen, onClose, media, initialSli
                             src={item.thumbnail}
                             fill
                             sizes="100px"
-                            alt="thumb"
+                            alt={`${imageAltBase} — video thumbnail`}
                             className="object-cover pointer-events-none"
                             onError={() => markFailed(item.thumbnail)}
                           />
