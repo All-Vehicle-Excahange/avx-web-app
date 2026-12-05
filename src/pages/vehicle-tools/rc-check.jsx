@@ -75,16 +75,26 @@ const maskMobile = (mobile) => {
 };
 
 // Helper to calculate vehicle age from registration date
+const MONTH_INDEX_MAP = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
 const calculateVehicleAge = (regDateStr) => {
   if (!regDateStr) return "N/A";
   try {
-    const parts = regDateStr.split(/[-/]/);
+    const parts = String(regDateStr).trim().split(/[-/]/);
     let date;
     if (parts.length === 3) {
+      const parseMonth = (m) => {
+        const num = Number(m);
+        if (!isNaN(num)) return num - 1;
+        return MONTH_INDEX_MAP[String(m).trim().slice(0, 3).toLowerCase()];
+      };
       if (parts[0].length === 4) {
-        date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        date = new Date(Number(parts[0]), parseMonth(parts[1]), Number(parts[2]));
       } else {
-        date = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+        date = new Date(Number(parts[2]), parseMonth(parts[1]), Number(parts[0]));
       }
     } else {
       date = new Date(regDateStr);
