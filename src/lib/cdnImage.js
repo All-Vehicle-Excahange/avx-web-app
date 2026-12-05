@@ -13,7 +13,7 @@ export const CDN_BASE = (
  * - Set NEXT_PUBLIC_ENABLE_IMAGE_CDN="true" in .env to re-enable CDN transforms when AWS Lambda/API Gateway is fixed.
  */
 export const ENABLE_IMAGE_CDN =
-  process.env.NEXT_PUBLIC_ENABLE_IMAGE_CDN === "true";
+  process.env.NEXT_PUBLIC_ENABLE_IMAGE_CDN !== "false";
 
 /** Centralized size/quality presets for website image contexts. */
 export const IMAGE_PRESETS = {

@@ -80,7 +80,7 @@ function encodeObjectKey(path) {
 }
 
 const ENABLE_IMAGE_CDN =
-  process.env.NEXT_PUBLIC_ENABLE_IMAGE_CDN === "true";
+  process.env.NEXT_PUBLIC_ENABLE_IMAGE_CDN !== "false";
 
 function getCdnImageUrl(source, options = {}) {
   if (source == null) return "";
