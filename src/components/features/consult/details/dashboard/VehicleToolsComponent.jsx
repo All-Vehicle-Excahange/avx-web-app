@@ -81,9 +81,29 @@ const STATE_NAMES = {
   BR: "Bihar",
 };
 
+const MONTH_INDEX_MAP = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
 function calculateAge(dateStr) {
   if (!dateStr) return "N/A";
-  const parsed = new Date(dateStr);
+  const parts = String(dateStr).trim().split(/[-/]/);
+  let parsed;
+  if (parts.length === 3) {
+    const parseMonth = (m) => {
+      const num = Number(m);
+      if (!isNaN(num)) return num - 1;
+      return MONTH_INDEX_MAP[String(m).trim().slice(0, 3).toLowerCase()];
+    };
+    if (parts[0].length === 4) {
+      parsed = new Date(Number(parts[0]), parseMonth(parts[1]), Number(parts[2]));
+    } else {
+      parsed = new Date(Number(parts[2]), parseMonth(parts[1]), Number(parts[0]));
+    }
+  } else {
+    parsed = new Date(dateStr);
+  }
   if (isNaN(parsed.getTime())) return "N/A";
   const diffYears = (Date.now() - parsed.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
   return `${Math.max(0, Math.floor(diffYears))} Years`;

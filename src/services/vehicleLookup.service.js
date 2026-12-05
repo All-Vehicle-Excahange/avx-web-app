@@ -122,6 +122,72 @@ function findNestedKey(node, keys, matcher, depth = 0) {
   return undefined;
 }
 
+function normalizeRcDetailsFields(rc) {
+  const rawFinancer = rc.rc_financer ?? rc.rcFinancer ?? "";
+  const isOnCash =
+    rc.financed === false &&
+    String(rawFinancer).trim().toLowerCase() === "on cash";
+
+  return {
+    ...rc,
+    reg_no: rc.reg_no || rc.regNo || rc.vehicleNumber || "",
+    class: rc.class || rc.vehicleClass || "",
+    vehicle_manufacturer_name:
+      rc.vehicle_manufacturer_name || rc.vehicleManufacturerName || "",
+    vehicle_colour: rc.vehicle_colour || rc.vehicleColour || "",
+    norms_type: rc.norms_type || rc.normsType || "",
+    body_type: rc.body_type || rc.bodyType || "",
+    owner_count: rc.owner_count ?? rc.ownerCount ?? "",
+    owner_name: rc.owner_name || rc.ownerName || rc.owner || "",
+    owner_father_name: rc.owner_father_name || rc.ownerFatherName || "",
+    mobile_number: rc.mobile_number ?? rc.mobileNumber ?? "",
+    status_as_on: rc.status_as_on || rc.statusAsOn || "",
+    reg_authority: rc.reg_authority || rc.regAuthority || "",
+    reg_date: rc.reg_date || rc.regDate || "",
+    vehicle_manufacturing_month_year:
+      rc.vehicle_manufacturing_month_year ||
+      rc.vehicleManufacturingMonthYear ||
+      "",
+    rc_expiry_date: rc.rc_expiry_date || rc.rcExpiryDate || "",
+    vehicle_tax_upto: rc.vehicle_tax_upto || rc.vehicleTaxUpto || "",
+    vehicle_insurance_company_name:
+      rc.vehicle_insurance_company_name ||
+      rc.vehicleInsuranceCompanyName ||
+      "",
+    vehicle_insurance_upto:
+      rc.vehicle_insurance_upto || rc.vehicleInsuranceUpto || "",
+    vehicle_insurance_policy_number:
+      rc.vehicle_insurance_policy_number ||
+      rc.vehicleInsurancePolicyNumber ||
+      "",
+    rc_financer: isOnCash ? "" : rawFinancer,
+    present_address: rc.present_address || rc.presentAddress || "",
+    permanent_address: rc.permanent_address || rc.permanentAddress || "",
+    vehicle_cubic_capacity:
+      rc.vehicle_cubic_capacity || rc.vehicleCubicCapacity || "",
+    gross_vehicle_weight:
+      rc.gross_vehicle_weight || rc.grossVehicleWeight || "",
+    unladen_weight: rc.unladen_weight || rc.unladenWeight || "",
+    vehicle_category: rc.vehicle_category || rc.vehicleCategory || "",
+    rc_standard_cap: rc.rc_standard_cap || rc.rcStandardCap || "",
+    vehicle_cylinders_no:
+      rc.vehicle_cylinders_no || rc.vehicleCylindersNo || "",
+    vehicle_seat_capacity:
+      rc.vehicle_seat_capacity || rc.vehicleSeatCapacity || "",
+    vehicle_sleeper_capacity:
+      rc.vehicle_sleeper_capacity ?? rc.vehicleSleeperCapacity ?? "",
+    vehicle_standing_capacity:
+      rc.vehicle_standing_capacity ?? rc.vehicleStandingCapacity ?? "",
+    pucc_number: rc.pucc_number || rc.puccNumber || "",
+    pucc_upto: rc.pucc_upto || rc.puccUpto || "",
+    blacklist_status: rc.blacklist_status || rc.blacklistStatus || "",
+    blacklist_details: rc.blacklist_details || rc.blacklistDetails || [],
+    is_commercial: rc.is_commercial ?? rc.isCommercial ?? "",
+    noc_details: rc.noc_details ?? rc.nocDetails ?? "",
+    rto_code: rc.rto_code || rc.rtoCode || "",
+  };
+}
+
 function normalizeRcLookupResponse(resJson) {
   if (!resJson || resJson.success === false) return resJson;
 
@@ -129,7 +195,7 @@ function normalizeRcLookupResponse(resJson) {
   const rcObj = findNestedKey(resJson.data, containerKeys, (node) => {
     if (node.rcDetails && typeof node.rcDetails === "object") return node.rcDetails;
     if (node.rc_details && typeof node.rc_details === "object") return node.rc_details;
-    if (node.reg_no || node.regNo || node.result_code === 103) return node;
+    if (node.reg_no || node.regNo || node.vehicleNumber || node.result_code === 103) return node;
     return undefined;
   });
 
@@ -141,8 +207,7 @@ function normalizeRcLookupResponse(resJson) {
     return undefined;
   });
 
-  const normalizedRc =
-    rcObj.reg_no || !rcObj.regNo ? rcObj : { ...rcObj, reg_no: rcObj.regNo };
+  const normalizedRc = normalizeRcDetailsFields(rcObj);
 
   return {
     ...resJson,
