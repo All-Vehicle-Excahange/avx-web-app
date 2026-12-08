@@ -34,6 +34,7 @@ export default function MakeOfferPopup({
   const [offerPrice, setOfferPrice] = useState("");
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [isClosing, setIsClosing] = useState(false);
   const [pendingSubmit, setPendingSubmit] = useState(false);
 
@@ -77,6 +78,7 @@ export default function MakeOfferPopup({
     setIsClosing(true);
     setTimeout(() => {
       setIsClosing(false);
+      setSubmitError("");
       onClose();
     }, 150);
   }, [onClose]);
@@ -201,6 +203,7 @@ export default function MakeOfferPopup({
 
     if (!currentOffer || currentOffer <= 0 || !vehicleId) return;
     try {
+      setSubmitError("");
       setIsLoading(true);
       const payload = {
         inquiryTitle: `Offer: ₹${currentOffer.toLocaleString("en-IN")}`,
@@ -208,7 +211,10 @@ export default function MakeOfferPopup({
           message.trim() ||
           `I would like to make an offer of ₹${currentOffer.toLocaleString("en-IN")} for this vehicle.`,
       };
-      await sendInquary(vehicleId, payload);
+      const res = await sendInquary(vehicleId, payload);
+      if (res?.success === false) {
+        throw new Error(res?.message || "Failed to send offer. Please try again.");
+      }
 
       const makeOfferSubmittedProps = {
         ...offerBaseProps(),
@@ -262,6 +268,11 @@ export default function MakeOfferPopup({
       handleClose();
     } catch (error) {
       console.error("Failed to send offer:", error);
+      setSubmitError(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Failed to send offer. Please try again.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -395,14 +406,21 @@ export default function MakeOfferPopup({
             />
           </div>
 
+          {/* SUBMIT ERROR */}
+          {submitError && (
+            <p className="text-xs font-medium text-rose-400">
+              {submitError}
+            </p>
+          )}
+
           {/* ACTIONS */}
-          <div className="flex justify-end gap-3 pt-2 mt-auto">
-            <Link href="/download" className="mr-auto">
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-2.5 pt-2 mt-auto">
+            <Link href="/download" className="mr-auto shrink-0">
               <Button
                 showIcon={false}
                 variant="ghost"
                 size="sm"
-                className="w-full"
+                className="whitespace-nowrap px-4"
               >
                 <span className="hidden sm:inline">Chat with consultant</span>
                 <span className="sm:hidden">Chat</span>
@@ -414,6 +432,7 @@ export default function MakeOfferPopup({
               onClick={handleClose}
               disabled={isLoading}
               size="sm"
+              className="whitespace-nowrap shrink-0"
             >
               Cancel
             </Button>
@@ -424,8 +443,9 @@ export default function MakeOfferPopup({
               loading={isLoading}
               locked={!currentOffer || currentOffer <= 0 || hasError}
               size="sm"
+              className="whitespace-nowrap shrink-0 min-w-[118px]"
             >
-              Send Offer
+              {isLoading ? "Sending..." : "Send Offer"}
             </Button>
           </div>
         </div>
