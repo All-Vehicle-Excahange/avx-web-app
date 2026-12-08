@@ -17,6 +17,7 @@ import {
 import DownloadAppPopup from "@/components/ui/DownloadAppPopup";
 import RequestAlredySentPopup from "./RequestAlredySentPopup";
 import MakeOfferPopup from "./MakeOfferPopup";
+import OfferSubmittedPopup from "./OfferSubmittedPopup";
 import NoPrefetchLink from "@/components/ui/NoPrefetchLink";
 import { useRouter } from "next/router";
 import {
@@ -72,6 +73,7 @@ export default function VehicleSummaryRight({
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const [isMakeOfferOpen, setIsMakeOfferOpen] = useState(false);
   const [isOfferSuccess, setIsOfferSuccess] = useState(false);
+  const [isOfferSubmittedOpen, setIsOfferSubmittedOpen] = useState(false);
   const [isAlreadySentOpen, setIsAlreadySentOpen] = useState(false);
   const [inquiryStatus, setInquiryStatus] = useState(null);
   const [localInquiryCount, setLocalInquiryCount] = useState(
@@ -856,9 +858,14 @@ export default function VehicleSummaryRight({
         summary={summary}
         onSuccess={() => {
           setIsOfferSuccess(true);
-          setIsPopupOpen(true);
+          setIsOfferSubmittedOpen(true);
           handleInquirySuccess();
         }}
+      />
+      <OfferSubmittedPopup
+        isOpen={isOfferSubmittedOpen}
+        onClose={() => setIsOfferSubmittedOpen(false)}
+        vehicle={vehicle}
       />
       <CallSellerPopup
         isOpen={isCallPopupOpen}
