@@ -1254,9 +1254,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
               <span className="font-semibold text-gray-900 text-[12.5px] transition-colors truncate">
                 {item.title}
               </span>
-              {formatSearchBadge(item.badge, item.type === "CONSULTATION") && (
+              {item.type !== "CONSULTATION" && formatSearchBadge(item.badge, false) && (
                 <span className="text-[9px] font-semibold text-fourth tracking-wider bg-fourth/10 px-1.5 py-0.5 rounded-full shrink-0">
-                  {formatSearchBadge(item.badge, item.type === "CONSULTATION")}
+                  {formatSearchBadge(item.badge, false)}
                 </span>
               )}
             </div>
@@ -1486,14 +1486,14 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       <div
         ref={searchContainerRef}
         className={`hidden lg:flex relative items-center h-[44px] md:h-[46px] w-[340px] lg:w-[440px] xl:w-[530px] 2xl:w-[580px] rounded-full transition-all duration-300 group pointer-events-auto ${heroMode && !scrolled
-          ? "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_2px_rgba(255,255,255,0.18)] text-white"
+          ? "bg-white/30 backdrop-blur-xl backdrop-saturate-170 border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70),inset_0_-1px_1px_rgba(255,255,255,0.20)] text-slate-900"
           : "bg-gray-100 border border-gray-200/80 focus-within:border-gray-300 focus-within:shadow-sm"
           }`}
       >
         {/* Search Input */}
         <div className="flex-1 flex items-center h-full relative pl-2">
           <Search
-            className={`w-4 h-4 ml-3 mr-2 shrink-0 ${heroMode && !scrolled ? "text-white/80" : "text-gray-400"
+            className={`w-4 h-4 ml-3 mr-2 shrink-0 ${heroMode && !scrolled ? "text-slate-700" : "text-gray-400"
               }`}
           />
 
@@ -1513,7 +1513,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                   <span
                     key={idx}
                     className={`flex items-center h-[46px] shrink-0 text-[13px] font-medium ${heroMode && !scrolled
-                      ? "text-white/70"
+                      ? "text-slate-800"
                       : "text-gray-400"
                       }`}
                   >
@@ -1532,7 +1532,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
             onFocus={openDropdown}
             onKeyDown={handleKeyDown}
             className={`w-full h-full bg-transparent focus:outline-none text-[13px] font-medium z-10 relative cursor-text ${heroMode && !scrolled
-              ? "text-white caret-white"
+              ? "text-slate-900 caret-slate-900"
               : "text-gray-800 caret-black [caret-color:#000000]"
               }`}
             placeholder=""
@@ -1546,7 +1546,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                 setSelectedIndex(-1);
               }}
               className={`mr-2 p-1.5 rounded-full transition-colors absolute right-0 cursor-pointer z-20 ${heroMode && !scrolled
-                ? "text-white/80 hover:text-white hover:bg-white/20"
+                ? "text-slate-700 hover:text-slate-900 hover:bg-black/10"
                 : "text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                 }`}
             >

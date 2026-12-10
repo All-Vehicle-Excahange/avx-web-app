@@ -12,7 +12,11 @@ export const useCompareStore = create((set, get) => ({
         isVehicleDetails: isDetails,
         selectedVehicle: vehicle || state.selectedVehicle 
     })),
-    closeCompare: () => set({ isOpen: false, compareVehicles: [] }),
+    closeCompare: () => set({ isOpen: false }),
+    clearCompare: () => set({ compareVehicles: [], isOpen: false }),
+    removeFromCompare: (id) => set((state) => ({
+        compareVehicles: state.compareVehicles.filter(v => v.id !== id)
+    })),
     toggleCompare: () => set((state) => ({ isOpen: !state.isOpen })),
     setSelectedVehicle: (vehicle) => set({ selectedVehicle: vehicle }),
     
@@ -21,16 +25,11 @@ export const useCompareStore = create((set, get) => ({
         const exists = compareVehicles.find(v => v.id === vehicle.id);
         
         if (exists) {
-            // Remove if already added
             set({ compareVehicles: compareVehicles.filter(v => v.id !== vehicle.id) });
             return;
         }
 
-        const newVehicles = [...compareVehicles, vehicle];
-        set({ compareVehicles: newVehicles });
-
-        if (newVehicles.length === 2) {
-            set({ isOpen: true, isVehicleDetails: false });
-        }
+        if (compareVehicles.length >= 4) return;
+        set({ compareVehicles: [...compareVehicles, vehicle] });
     }
 }));

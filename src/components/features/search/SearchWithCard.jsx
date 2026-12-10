@@ -993,7 +993,9 @@ export default function SearchWithCard({
       setIsLoadingMore(false);
       setSearchSessionId(null);
       searchSessionIdRef.current = null;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!skipFirstFilterTrackRef.current) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
       if (skipFirstFilterTrackRef.current) {
         skipFirstFilterTrackRef.current = false;
