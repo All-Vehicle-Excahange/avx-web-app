@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Star, ExternalLink, Share2 } from "lucide-react";
+import { ChevronRight, Star, ExternalLink, Share2, Handshake } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -191,19 +191,18 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
               onClick={isTierActive ? () => setIsShareOpen(true) : undefined}
               disabled={!isTierActive}
               title={!isTierActive ? "Unavailable" : "Share Vehicle"}
-              className={`sm:hidden flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 border shadow-sm mt-0.5 ${
-                !isTierActive
+              className={`sm:hidden flex h-9 w-9 items-center justify-center rounded-full transition-all shrink-0 border shadow-sm mt-0.5 ${!isTierActive
                   ? "!bg-white/5 !text-white/40 !border-white/10 cursor-not-allowed opacity-50 pointer-events-none"
                   : "bg-primary/20 text-primary hover:bg-primary/30 active:scale-95 cursor-pointer border-primary/20"
-              }`}
+                }`}
               aria-label="Share Vehicle"
             >
               <Share2 className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Badges (Rating + Sold) */}
-          {(vehicle?.inspectionStatus === "AVX_INSPECTED" || vehicle?.avxInspectionRating || vehicle?.isVehicleSold) && (
+          {/* Badges (Rating + Sold + Negotiable) */}
+          {(vehicle?.inspectionStatus === "AVX_INSPECTED" || vehicle?.avxInspectionRating || vehicle?.isVehicleSold || vehicle?.isNegotiable) && (
             <div className="flex flex-wrap items-center gap-2.5 mt-0.5">
               {/* 1. Rating */}
               {vehicle?.inspectionStatus === "AVX_INSPECTED" ? (
@@ -243,6 +242,16 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
                   Sold
                 </span>
               )}
+
+              {/* 3. Negotiable Badge */}
+              {vehicle?.isNegotiable && (
+                <div className="flex items-center gap-1.5 bg-emerald-700 text-white px-2.5 py-1 rounded border border-transparent w-fit shrink-0 shadow-sm">
+                  <Handshake className="text-white" size={14} />
+                  <span className="text-xs font-semibold leading-normal">
+                    Price Negotiable
+                  </span>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -273,11 +282,10 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
             onClick={isTierActive ? () => setIsShareOpen(true) : undefined}
             disabled={!isTierActive}
             title={!isTierActive ? "Unavailable" : "Share"}
-            className={`flex h-10 w-10 items-center justify-center rounded-full p-0 transition-all shrink-0 border shadow-sm ${
-              !isTierActive
+            className={`flex h-10 w-10 items-center justify-center rounded-full p-0 transition-all shrink-0 border shadow-sm ${!isTierActive
                 ? "!bg-white/5 !text-white/40 !border-white/10 cursor-not-allowed opacity-50 pointer-events-none"
                 : "bg-primary/20 text-primary hover:bg-primary/30 hover:scale-105 cursor-pointer border-primary/20"
-            }`}
+              }`}
           >
             <Share2 className="h-4 w-4" />
           </button>
@@ -288,7 +296,32 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
         url={currentUrl}
-        title={vehicleNameBase}
+        title={[
+          [vehicleNameBase, vehicle?.yearOfMfg].filter(Boolean).join(" "),
+          (() => {
+            const owner = vehicle?.vehicleOwner;
+            const publisher =
+              owner?.consultationName ||
+              [owner?.firstname, owner?.lastname].filter(Boolean).join(" ").trim();
+            return publisher ? `Published by: ${publisher}` : null;
+          })(),
+          rawPrice ? `Price: ₹${rawPrice.toLocaleString("en-IN")}` : null,
+          vehicle?.fuelType
+            ? `Fuel Type: ${String(vehicle.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ")}`
+            : null,
+          vehicle?.transmissionType ? `Transmission: ${vehicle.transmissionType}` : null,
+          vehicle?.kmDriven != null
+            ? `KM Driven: ${Number(vehicle.kmDriven).toLocaleString("en-IN")} km`
+            : null,
+          (() => {
+            const addr = vehicle?.vehicleAddress;
+            const loc = [addr?.city, addr?.state].filter(Boolean).join(", ");
+            return loc ? `Location: ${loc}` : null;
+          })(),
+          "Listed on Reecomm Marketplace",
+        ]
+          .filter(Boolean)
+          .join("\n")}
       />
     </header>
   );

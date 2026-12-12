@@ -8,11 +8,11 @@ import "@/styles/globals.css";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
 
-NProgress.configure({ 
+NProgress.configure({
   showSpinner: false,
-  minimum: 0.6, 
-  trickleSpeed: 50, 
-  speed: 200 
+  minimum: 0.6,
+  trickleSpeed: 50,
+  speed: 200
 });
 
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -49,7 +49,7 @@ import {
   geist,
 } from "@/lib/fonts";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+// import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { checkIsMetaExist } from "@/services/user.service";
 import { queryClient } from "@/lib/queryClient";
 
@@ -87,9 +87,9 @@ export default function App({ Component, pageProps }) {
   const closeLoginPopup = useAuthStore((state) => state.closeLoginPopup);
   const openLoginPopup = useAuthStore((state) => state.openLoginPopup);
   const authPopupDefaultTab = useAuthStore((state) => state.authPopupDefaultTab);
-  
-  
-  
+
+
+
   const isCompleteProfilePopupOpen = useAuthStore(
     (state) => state.isCompleteProfilePopupOpen,
   );
@@ -201,11 +201,11 @@ export default function App({ Component, pageProps }) {
         sessionStorage.removeItem("triggerLoginPopup");
         if (!hasTokenInUrl) {
           setTimeout(() => {
-             openLoginPopup({
-               entry_context: "direct",
-               trigger_action: "login_click",
-               user_role_intent: "buyer",
-             });
+            openLoginPopup({
+              entry_context: "direct",
+              trigger_action: "login_click",
+              user_role_intent: "buyer",
+            });
           }, 150);
         }
       }
@@ -321,10 +321,9 @@ export default function App({ Component, pageProps }) {
             <Script
               id="adsense-loader"
               async
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${
-                process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ||
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ||
                 "ca-pub-1185685643057405"
-              }`}
+                }`}
               crossOrigin="anonymous"
               strategy="afterInteractive"
             />
@@ -354,7 +353,7 @@ export default function App({ Component, pageProps }) {
                 // Strictly only show for basic buyers.
                 const role = params.userRole || useAuthStore.getState().user?.role || "USER";
                 const accType = params.accountType || "personal";
-                
+
                 if (accType === "consultant" || role.includes("CONSULTANT") || role.includes("SELLER")) {
                   return; // Never show profile popup for them
                 }
@@ -400,7 +399,7 @@ export default function App({ Component, pageProps }) {
               <GlobalCompareButton />
             )}
         </div>
-        <ReactQueryDevtools initialIsOpen={false} />
+        {/* <ReactQueryDevtools initialIsOpen={false} /> */}
       </QueryClientProvider>
     </>
   );

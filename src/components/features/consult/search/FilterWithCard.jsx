@@ -436,7 +436,9 @@ export default function FilterWithCard({
 
       const [filteredRes, premiumRes] = await Promise.all([
         getFilteredConsult(requestData, requestPayload),
-        getPremiumConsult(premiumRequestData, requestPayload),
+        page === 1
+          ? getPremiumConsult(premiumRequestData, requestPayload)
+          : Promise.resolve(null),
       ]);
 
       const newSessionId =
@@ -479,10 +481,10 @@ export default function FilterWithCard({
 
       if (page === 1) {
         setConsultants(mapToCardFormat(filteredData));
+        setPremiumConsultants(mapToCardFormat(premiumData));
       } else {
         setConsultants((prev) => [...prev, ...mapToCardFormat(filteredData)]);
       }
-      setPremiumConsultants(mapToCardFormat(premiumData));
     } catch (err) {
       console.error("Failed to fetch consultants:", err);
       prevPayloadRef.current = "";

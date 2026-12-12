@@ -70,7 +70,7 @@ export default function SharePopup({
 
   const encodedUrl = encodeURIComponent(finalShareUrl);
   const encodedTitle = encodeURIComponent(title);
-  const shareText = encodeURIComponent(`${title} ${finalShareUrl}`);
+  const shareText = encodeURIComponent(`${title}\n\n${finalShareUrl}`);
 
   const handleCopyLink = async () => {
     try {

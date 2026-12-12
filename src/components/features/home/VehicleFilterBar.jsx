@@ -20,6 +20,7 @@ import {
   Clock,
   ChevronRight,
   ChevronDown,
+  LayoutGrid,
   Layers,
   FileText,
   CreditCard,
@@ -150,7 +151,17 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
   /* ================= RECENT SEARCHES API (NAVBAR EQUIVALENT) ================= */
   const queryClient = useQueryClient();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [toolsSheetOpen, setToolsSheetOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    if (!toolsSheetOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [toolsSheetOpen]);
 
   useEffect(() => {
     queueMicrotask(() => setIsClient(true));
@@ -1368,9 +1379,13 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
     <>
       <style>{`
         .dropdown-active button:focus {
-          background-color: rgba(255, 255, 255, 0.1) !important;
-          outline: 1px solid rgba(255, 255, 255, 0.2) !important;
+          background-color: rgba(255, 255, 255, 0.75) !important;
+          outline: 1px solid rgba(255, 255, 255, 0.90) !important;
           outline-offset: -1px;
+          color: var(--color-fourth) !important;
+        }
+        .dropdown-active button:focus * {
+          color: var(--color-fourth) !important;
         }
 
         /* ==========================================================================
@@ -1383,18 +1398,12 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           border-top-right-radius: 28px;
           border-bottom-right-radius: 28px;
           border-bottom-left-radius: 28px;
-          background: linear-gradient(
-            135deg,
-            rgba(14, 17, 25, 0.90) 0%,
-            rgba(20, 24, 36, 0.86) 50%,
-            rgba(12, 15, 22, 0.92) 100%
-          );
-          backdrop-filter: blur(28px) saturate(160%);
-          -webkit-backdrop-filter: blur(28px) saturate(160%);
-          border: 1.5px solid rgba(255, 255, 255, 0.22);
+          border: 1.5px solid rgba(255, 255, 255, 0.55);
           box-shadow:
-            0 24px 60px rgba(0, 0, 0, 0.45),
-            0 8px 24px rgba(0, 0, 0, 0.30);
+            0 16px 40px rgba(0, 0, 0, 0.10),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.70),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.20);
+          color: #0f172a;
           overflow: visible;
           transition: box-shadow 0.3s ease;
         }
@@ -1416,11 +1425,13 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           border-bottom-right-radius: 28px;
           border-bottom-left-radius: 28px;
           background: linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.10) 0%,
-            rgba(255, 255, 255, 0.02) 35%,
-            transparent 65%
+            135deg,
+            rgba(255, 255, 255, 0.34) 0%,
+            rgba(255, 255, 255, 0.18) 50%,
+            rgba(255, 255, 255, 0.30) 100%
           );
+          backdrop-filter: blur(22px) saturate(170%);
+          -webkit-backdrop-filter: blur(22px) saturate(170%);
           pointer-events: none;
           z-index: 1;
         }
@@ -1429,17 +1440,32 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           position: relative;
           background: linear-gradient(
             135deg,
-            rgba(14, 17, 25, 0.90) 0%,
-            rgba(20, 24, 36, 0.86) 50%,
-            rgba(12, 15, 22, 0.92) 100%
+            rgba(255, 255, 255, 0.34) 0%,
+            rgba(255, 255, 255, 0.18) 50%,
+            rgba(255, 255, 255, 0.30) 100%
           );
-          backdrop-filter: blur(28px) saturate(160%);
-          -webkit-backdrop-filter: blur(28px) saturate(160%);
-          border: 1.5px solid rgba(255, 255, 255, 0.22);
+          backdrop-filter: blur(22px) saturate(170%);
+          -webkit-backdrop-filter: blur(22px) saturate(170%);
+          border: 1.5px solid rgba(255, 255, 255, 0.55);
           box-shadow:
-            0 16px 40px rgba(0, 0, 0, 0.40),
-            0 6px 18px rgba(0, 0, 0, 0.25);
+            0 12px 32px rgba(0, 0, 0, 0.08),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.70),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.20);
+          color: #0f172a;
           overflow: hidden;
+        }
+        .unified-glass-tool-card span,
+        .unified-glass-tool-card p,
+        .unified-glass-tool-card svg {
+          color: #0f172a !important;
+        }
+        .unified-glass-card input {
+          color: #0f172a !important;
+          caret-color: #0f172a !important;
+        }
+        .unified-glass-card input::placeholder {
+          color: #334155 !important;
+          opacity: 1 !important;
         }
         .unified-glass-tool-card::before {
           content: '';
@@ -1456,21 +1482,58 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           z-index: 0;
         }
         .unified-glass-tool-card:hover {
-          border-color: rgba(255, 255, 255, 0.36);
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.45) 0%,
+            rgba(255, 255, 255, 0.28) 50%,
+            rgba(255, 255, 255, 0.40) 100%
+          );
+          border-color: rgba(255, 255, 255, 0.80);
           box-shadow:
-            0 20px 48px rgba(0, 0, 0, 0.50),
-            0 8px 22px rgba(0, 0, 0, 0.30);
+            0 12px 32px rgba(0, 0, 0, 0.12),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.30);
         }
 
         .lg-glass-dropdown {
-          background: rgba(18, 18, 22, 0.95);
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.20);
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.34) 0%,
+            rgba(255, 255, 255, 0.18) 50%,
+            rgba(255, 255, 255, 0.30) 100%
+          );
+          backdrop-filter: blur(22px) saturate(170%);
+          -webkit-backdrop-filter: blur(22px) saturate(170%);
+          border: 1.5px solid rgba(255, 255, 255, 0.55);
           box-shadow:
-            0 24px 64px rgba(0, 0, 0, 0.75),
-            inset 0 1px 0 rgba(255, 255, 255, 0.12);
-          color: #ffffff;
+            0 16px 40px rgba(0, 0, 0, 0.10),
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.70),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.20);
+          color: #0f172a;
+        }
+        .lg-glass-dropdown * {
+          color: #0f172a !important;
+        }
+        .lg-glass-dropdown .text-fourth,
+        .lg-glass-dropdown .text-fourth * {
+          color: var(--color-fourth, #2563eb) !important;
+        }
+        .lg-glass-dropdown .bg-fourth,
+        .lg-glass-dropdown .bg-fourth * {
+          color: #ffffff !important;
+        }
+        .lg-glass-dropdown button.underline:hover {
+          color: var(--color-fourth, #2563eb) !important;
+          background-color: transparent !important;
+        }
+        .lg-glass-dropdown button:not(.underline):hover,
+        .lg-glass-dropdown div[role="button"]:hover {
+          background-color: rgba(255, 255, 255, 0.75) !important;
+          color: var(--color-fourth, #2563eb) !important;
+        }
+        .lg-glass-dropdown button:not(.underline):hover *,
+        .lg-glass-dropdown div[role="button"]:hover * {
+          color: var(--color-fourth, #2563eb) !important;
         }
 
         .lg-glass-inner {
@@ -1630,7 +1693,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
         {/* HERO NAVIGATION TABS (CARS, BIKES, CONSULTANTS) WITH SYMMETRICAL MATCHING RADIUS ON BOTH LEFT & RIGHT */}
         <div className="flex items-end justify-start w-full -mb-[1px] z-30 select-none relative pl-0">
           {/* CONTINUOUS TAB ROOF WRAPPER - SAME 24PX RADIUS ON BOTH LEFT AND RIGHT, NO EXTRA SLOPES */}
-          <div className="flex items-center h-[46px] rounded-tl-[24px] rounded-tr-[24px] bg-linear-to-b from-[#161a24]/92 via-[#12151e]/90 to-[#0e1118]/95 backdrop-blur-2xl border-t border-l border-r border-white/20 border-b-transparent shadow-[0_-6px_24px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(255,255,255,0.18)] p-1 gap-1">
+          <div className="flex items-center h-[46px] rounded-tl-[24px] rounded-tr-[24px] bg-white/45 backdrop-blur-2xl backdrop-saturate-180 border-t border-l border-r border-white/65 border-b-transparent shadow-[0_-6px_24px_rgba(0,0,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.75)] text-slate-900 [&_*]:!text-slate-900 p-1 gap-1">
             {/* TAB 1: CARS */}
             <button
               type="button"
@@ -1715,7 +1778,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
         </div>
 
         {/* MAIN FILTER CARD (SEAMLESS GLASS CARD - NO NESTED INNER BOX) */}
-        <div className={`unified-glass-card tl-square relative w-full h-[76px] sm:h-[80px] rounded-tr-[28px] rounded-b-[28px] flex items-center p-0 pr-3 transition-all duration-200 ${activeTab !== null ? "z-50" : "z-20"}`}>
+        <div className={`unified-glass-card tl-square relative w-full h-[76px] sm:h-[80px] rounded-tr-[28px] rounded-b-[28px] flex items-center p-0 pr-3 transition-all duration-200 [&_.lg-filter-section>*:not(.lg-glass-dropdown)]:!text-slate-900 [&_.lg-filter-section>*:not(.lg-glass-dropdown)_*]:!text-slate-900 [&_button.bg-fourth_*]:!text-white ${activeTab !== null ? "z-50" : "z-20"}`}>
           <div ref={containerRef} className="lg-glass-inner">
             <div className="relative z-10 flex items-center w-full h-full text-white gap-0">
               {internalActiveType === "consult" ? (
@@ -2465,10 +2528,11 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
             </div>
             <Link
               href="/vehicle-tools"
-              className={`text-xs sm:text-sm font-semibold shrink-0 underline-offset-2 hover:underline ${isDarkBanner ? "text-white/90" : "text-slate-800"
+              className={`inline-flex items-center gap-1 group text-xs sm:text-sm font-semibold shrink-0 transition-colors ${isDarkBanner ? "text-white/90 hover:text-white" : "text-slate-800 hover:text-slate-950"
                 }`}
             >
-              All tools
+              <span>All tools</span>
+              <ChevronRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
@@ -2476,7 +2540,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 w-full">
             <Link
               href="/vehicle-tools/e-challan-check"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/echallan.svg"
@@ -2495,7 +2559,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/rc-check"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/rc.svg"
@@ -2514,7 +2578,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/finance-check"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/finance.svg"
@@ -2533,7 +2597,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/insurance-check"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/insurance.svg"
@@ -2552,7 +2616,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/puc-fitness-check"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/puc.svg"
@@ -2571,7 +2635,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
             <Link
               href="/vehicle-tools/used-vehicle-valuation"
-              className="unified-glass-tool-card group flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
+              className="unified-glass-tool-card group flex items-center [&_span]:!text-slate-900 [&_svg]:!text-slate-900 gap-3 p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer"
             >
               <img
                 src="/valuation.svg"
@@ -2593,110 +2657,112 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
       {/* MOBILE-ONLY SECTION (< lg): VEHICLE TOOLS ON TOP, SEARCH BAR ON BOTTOM */}
       <div className="lg:hidden w-full max-w-md mx-auto px-1 z-20">
-        {/* VEHICLE TOOLS & SERVICES (COMPACT ONE-FOLD UI) */}
-        <div id="mobile-vehicle-tools-section" className="w-full select-none relative z-10 mb-[72px]">
-          <div className="flex items-center justify-between w-full mb-2 px-0.5">
-            <h3 className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#10131b]/85 border border-white/15 text-xs font-bold text-white font-primary tracking-tight shadow-sm backdrop-blur-md">
-              Vehicle Tools &amp; Services
-            </h3>
-            <span className="text-[11px] text-white/50 font-medium hidden sm:inline">
-              Quick and reliable checks for your vehicle, all in one place.
-            </span>
-          </div>
-
-          {/* 6 Compact Squircle Service Cards */}
-          <div className="grid grid-cols-3 gap-1.5 w-full">
-            <Link
-              href="/vehicle-tools/e-challan-check"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
+        {/* MOBILE VEHICLE TOOLS BOTTOM SHEET */}
+        {isClient && toolsSheetOpen &&
+          createPortal(
+            <div
+              className="md:hidden fixed inset-0 z-[1200] flex items-end justify-center bg-black/50 backdrop-blur-sm animate-fade-in"
+              onClick={() => setToolsSheetOpen(false)}
             >
-              <img
-                src="/echallan.svg"
-                alt="E-Challan Check"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">E-Challan</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
-              </div>
-            </Link>
+              <div
+                className="w-full max-w-md rounded-t-3xl bg-[#111111] border-t border-white/15 shadow-2xl p-5 pb-8"
+                style={{ animation: "slideUpSheet 0.25s ease-out forwards" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Drag Handle */}
+                <div className="w-10 h-1.5 rounded-full bg-white/20 mx-auto mb-4" />
 
-            <Link
-              href="/vehicle-tools/rc-check"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
-            >
-              <img
-                src="/rc.svg"
-                alt="RC Details"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">RC</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Details</span>
-              </div>
-            </Link>
+                {/* Header */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <LayoutGrid className="w-4 h-4 text-fourth" />
+                    <h3 className="text-sm font-bold text-white">
+                      Vehicle Tools &amp; Services
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setToolsSheetOpen(false)}
+                    className="p-1.5 rounded-full bg-[#222] text-gray-400 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Close"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
 
-            <Link
-              href="/vehicle-tools/finance-check"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
-            >
-              <img
-                src="/finance.svg"
-                alt="Finance Check"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">Finance</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
+                {/* 3-Column, 2-Row Grid */}
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    {
+                      href: "/vehicle-tools/e-challan-check",
+                      icon: "/echallan.svg",
+                      title: "E-Challan",
+                      sub: "Check",
+                      bg: "bg-blue-500/10 border-blue-500/20",
+                    },
+                    {
+                      href: "/vehicle-tools/rc-check",
+                      icon: "/rc.svg",
+                      title: "RC",
+                      sub: "Details",
+                      bg: "bg-emerald-500/10 border-emerald-500/20",
+                    },
+                    {
+                      href: "/vehicle-tools/finance-check",
+                      icon: "/finance.svg",
+                      title: "Finance",
+                      sub: "Check",
+                      bg: "bg-amber-500/10 border-amber-500/20",
+                    },
+                    {
+                      href: "/vehicle-tools/insurance-check",
+                      icon: "/insurance.svg",
+                      title: "Insurance",
+                      sub: "Check",
+                      bg: "bg-purple-500/10 border-purple-500/20",
+                    },
+                    {
+                      href: "/vehicle-tools/puc-fitness-check",
+                      icon: "/puc.svg",
+                      title: "PUC &",
+                      sub: "Fitness",
+                      bg: "bg-rose-500/10 border-rose-500/20",
+                    },
+                    {
+                      href: "/vehicle-tools/used-vehicle-valuation",
+                      icon: "/valuation.svg",
+                      title: "Vehicle",
+                      sub: "Valuation",
+                      bg: "bg-cyan-500/10 border-cyan-500/20",
+                    },
+                  ].map((tool) => (
+                    <Link
+                      key={tool.href}
+                      href={tool.href}
+                      onClick={() => setToolsSheetOpen(false)}
+                      className={`flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border ${tool.bg} active:scale-95 transition-transform text-center`}
+                    >
+                      <img
+                        src={tool.icon}
+                        alt={`${tool.title} ${tool.sub}`}
+                        className="w-7 h-7 object-contain brightness-0 invert"
+                      />
+                      <div className="flex flex-col leading-tight">
+                        <span className="text-[11px] font-bold text-white">
+                          {tool.title}
+                        </span>
+                        <span className="text-[10px] font-medium text-gray-400">
+                          {tool.sub}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </Link>
-
-            <Link
-              href="/vehicle-tools/insurance-check"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
-            >
-              <img
-                src="/insurance.svg"
-                alt="Insurance Check"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">Insurance</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Check</span>
-              </div>
-            </Link>
-
-            <Link
-              href="/vehicle-tools/puc-fitness-check"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
-            >
-              <img
-                src="/puc.svg"
-                alt="PUC & Fitness"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">PUC &amp;</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Fitness</span>
-              </div>
-            </Link>
-
-            <Link
-              href="/vehicle-tools/used-vehicle-valuation"
-              className="unified-glass-tool-card group flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl transition-all cursor-pointer text-center"
-            >
-              <img
-                src="/valuation.svg"
-                alt="Vehicle Valuation"
-                className="w-6 h-6 shrink-0 object-contain"
-              />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[10px] font-bold text-white truncate">Valuation</span>
-                <span className="text-[9px] font-medium text-white/70 truncate">Vehicle</span>
-              </div>
-            </Link>
-          </div>
-        </div>
+              <style>{`@keyframes slideUpSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
+            </div>,
+            document.body,
+          )}
       </div>
 
       {/* MOBILE FIXED FLOATING/MORPHING SEARCH BAR & MODAL (PORTALED TO BODY TO ESCAPE HERO STACKING CONTEXT) */}
@@ -2705,20 +2771,40 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
           <>
             <div
               ref={mobileTriggerRef}
-              className={`lg:hidden fixed z-[1050] transition-all duration-500 ease-in-out ${isScrolled
-                ? "bottom-4 right-4 w-14 h-14"
-                : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem] h-14"
+              className={`lg:hidden fixed z-[1050] flex flex-col items-end gap-3 transition-all duration-300 ease-in-out ${isScrolled
+                ? "bottom-4 right-4 w-[52px]"
+                : "bottom-3.5 right-3 w-[calc(100%-1.5rem)] md:right-[calc(50%-14rem)] md:w-[28rem]"
                 }`}
             >
+              {/* Floating Vehicle Tools Button (visible when scrolled) */}
               <button
                 type="button"
+                onClick={() => setToolsSheetOpen(true)}
+                aria-label="Vehicle Tools & Services"
+                className={`w-[52px] h-[52px] rounded-full bg-fourth text-white shadow-lg shadow-fourth/30 flex items-center justify-center cursor-pointer transition-all duration-300 active:scale-95 ${isScrolled
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 translate-y-3 pointer-events-none h-0 overflow-hidden"
+                  }`}
+              >
+                <LayoutGrid className="w-5 h-5" />
+              </button>
+
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => {
                   setMobileOpen(true);
                   setActiveTab("location");
                 }}
-                className={`relative w-full h-full flex items-center justify-between rounded-full transition-all duration-500 ease-in-out overflow-hidden cursor-pointer group ${isScrolled
-                  ? "bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0"
-                  : "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_2px_rgba(255,255,255,0.18)] pl-5 pr-2"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    setMobileOpen(true);
+                    setActiveTab("location");
+                  }
+                }}
+                className={`relative flex items-center justify-between rounded-full transition-all duration-300 ease-in-out overflow-hidden cursor-pointer group ${isScrolled
+                  ? "w-[52px] h-[52px] bg-fourth shadow-lg shadow-fourth/30 border-transparent p-0 justify-center"
+                  : "w-full h-14 bg-white/30 backdrop-blur-[16px] backdrop-saturate-170 border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.10),inset_0_1.5px_1px_rgba(255,255,255,0.70)] text-slate-900 [&_span]:!text-slate-900 pl-5 pr-2"
                   }`}
                 aria-label="Search vehicles"
               >
@@ -2760,7 +2846,28 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                 >
                   <Search size={isScrolled ? 22 : 18} className="text-white shrink-0" />
                 </div>
-              </button>
+
+                {/* Integrated Tools Button + Vertical Divider (visible when not scrolled) */}
+                {!isScrolled && (
+                  <div className="flex items-center shrink-0">
+                    <div className="w-px h-7 bg-slate-900/15 mx-2" />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setToolsSheetOpen(true);
+                      }}
+                      className="flex flex-col items-center justify-center px-2.5 py-1 rounded-full hover:bg-white/40 active:scale-95 transition-all cursor-pointer"
+                      aria-label="Open Vehicle Tools & Services"
+                    >
+                      <LayoutGrid className="w-4 h-4 text-fourth" />
+                      <span className="text-[10px] font-bold text-slate-900 leading-tight mt-0.5">
+                        Tools
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* MOBILE FULLSCREEN DRAWER -> NOW A PROPER MODAL BOX */}
@@ -2818,7 +2925,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                     <img
                       src="/bodytype.svg"
                       alt="Cars"
-                      className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+                      className={`w-5 h-5 object-contain brightness-0 invert transition-opacity ${heroMainTab === "cars" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
                     />
                     Cars
                     {heroMainTab === "cars" && internalActiveType === "vehicle" && (
@@ -2840,7 +2947,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                     <img
                       src="/bike.svg"
                       alt="Bikes"
-                      className={`w-5 h-5 object-contain transition-opacity ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
+                      className={`w-5 h-5 object-contain brightness-0 invert transition-opacity ${heroMainTab === "bikes" && internalActiveType === "vehicle" ? "opacity-100" : "opacity-50"}`}
                     />
                     Bikes
                     {heroMainTab === "bikes" && internalActiveType === "vehicle" && (
@@ -2861,7 +2968,7 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                     <img
                       src="/consultant.svg"
                       alt="Consultant"
-                      className={`w-5 h-5 object-contain transition-opacity ${internalActiveType === "consult" ? "opacity-100" : "opacity-50"}`}
+                      className={`w-5 h-5 object-contain brightness-0 invert transition-opacity ${internalActiveType === "consult" ? "opacity-100" : "opacity-50"}`}
                     />
                     Consultant
                     {internalActiveType === "consult" && (

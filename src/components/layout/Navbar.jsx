@@ -296,8 +296,8 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
         {/* ================= TOP MINI BAR (CITY SELECTOR - HOME ONLY) ================= */}
         {!insideDrawer && isHomePage && !menuOpen && (
           <div className={`pointer-events-auto w-full transition-all duration-300 ${heroMode && !scrolled
-              ? 'bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border-b border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.35)] text-white'
-              : 'bg-secondary/95 backdrop-blur-md text-primary border-b border-white/10 shadow-xs'
+            ? 'bg-white/30 backdrop-blur-xl backdrop-saturate-170 border-b border-white/55 shadow-[0_4px_16px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.65)] text-slate-900 [&_*]:!text-slate-900'
+            : 'bg-secondary/95 backdrop-blur-md text-primary border-b border-white/10 shadow-xs'
             }`}>
             <div className="w-full px-2.5 sm:px-4 md:px-6 lg:px-8 mx-auto h-7 sm:h-8 flex items-center justify-between">
               <div className="flex items-center">
@@ -325,10 +325,10 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                 href="/"
                 onClick={insideDrawer ? onClose : (menuOpen ? () => setMenuOpen(false) : undefined)}
                 className={`flex items-center px-2.5 sm:px-4 md:px-5 gap-2 sm:gap-3 transition-all duration-500 ease-in-out ${menuOpen
-                    ? "h-10 md:h-11 bg-white/10 rounded-full text-white border border-white/20"
-                    : heroMode && !scrolled
-                      ? "h-11 bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_2px_rgba(255,255,255,0.18)] text-white"
-                      : "h-10 md:h-11 bg-secondary rounded-full text-primary"
+                  ? "h-10 md:h-11 bg-white/10 rounded-full text-white border border-white/20"
+                  : heroMode && !scrolled
+                    ? "h-11 bg-white/30 backdrop-blur-xl backdrop-saturate-170 rounded-full border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70),inset_0_-1px_1px_rgba(255,255,255,0.20)] text-slate-900"
+                    : "h-10 md:h-11 bg-secondary rounded-full text-primary"
                   }`}
               >
                 {!insideDrawer && (
@@ -357,7 +357,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                 )}
                 <div className="flex flex-col items-start justify-center">
                   <Image
-                    src="/logo/logo.webp"
+                    src={heroMode && !scrolled && !menuOpen ? "/logo/logo-black.webp" : "/logo/logo.webp"}
                     alt="Reecomm Logo"
                     width={120}
                     height={24}
@@ -513,7 +513,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                           }}
                           size="sm"
                           className={`hidden md:block text-xs xl:text-sm whitespace-nowrap transition-all duration-500 ease-in-out ${heroMode && !scrolled
-                            ? "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_2px_rgba(255,255,255,0.18)] text-white hover:from-[#181e2c]/95 hover:to-[#111520]/95 hover:text-white hover:border-white/30"
+                            ? "bg-white/30 backdrop-blur-xl backdrop-saturate-170 rounded-full border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70),inset_0_-1px_1px_rgba(255,255,255,0.20)] text-slate-900 hover:bg-white/45 hover:text-slate-900 hover:border-white/75"
                             : "text-primary border border-primary hover:bg-primary hover:text-secondary"
                             }`}
                         >
@@ -606,7 +606,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                     type="button"
                     onClick={() => setIsMobileSearchOpen(true)}
                     className={`lg:hidden flex items-center justify-center w-11 h-11 rounded-full transition-all cursor-pointer shrink-0 active:scale-95 ${heroMode && !scrolled
-                      ? "bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/20 text-white hover:from-[#181e2c]/95 hover:to-[#111520]/95 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+                      ? "bg-white/30 backdrop-blur-xl backdrop-saturate-170 border border-white/55 text-slate-900 hover:bg-white/45 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70)]"
                       : "bg-gray-100 border border-gray-200/80 text-gray-700 hover:bg-gray-200 shadow-xs"
                       }`}
                     aria-label="Open global search"
@@ -637,7 +637,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                       }}
                       className={`flex cursor-pointer items-center gap-1 sm:gap-1.5 h-11 px-2.5 sm:px-3.5 rounded-full transition-all outline outline-2 outline-transparent text-xs xl:text-sm
                     ${heroMode && !scrolled
-                          ? `bg-gradient-to-br from-[#141824]/92 to-[#0d1018]/92 backdrop-blur-2xl border border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.35)] text-white hover:outline-white/30 ${accountOpen ? "!outline-white/40" : ""}`
+                          ? `bg-white/30 backdrop-blur-xl backdrop-saturate-170 border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70),inset_0_-1px_1px_rgba(255,255,255,0.20)] text-slate-900 hover:outline-white/50 ${accountOpen ? "!outline-white/70" : ""}`
                           : `text-black hover:outline-black/20 ${accountOpen ? "!outline-black/20" : ""}`
                         }`}
                     >

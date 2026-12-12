@@ -158,12 +158,6 @@ export default function ReecommInventoryCard({
       return;
     }
 
-    if (compareVehicles.length >= 1 && !isLoggedIn) {
-      pendingAction.current = "compare";
-      setIsLoginOpen(true);
-      return;
-    }
-
     addToCompare(data);
   };
 

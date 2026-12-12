@@ -3,10 +3,11 @@ import Image from "next/image";
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X, Search, Loader2 } from "lucide-react";
+import { X, Search, Loader2, CarFront, SlidersHorizontal, ShieldCheck, FileCheck2, Tag, Calendar, IndianRupee, MapPin, Fuel, Gauge, KeyRound, CheckCircle2 } from "lucide-react";
 import Button from "@/components/ui/button";
-import { getWishList } from "@/services/user.service";
+import Link from "next/link";
 import { getVehicleOverview } from "@/services/vehicle.service";
+import { generateVehicleSlug } from "@/lib/helper";
 import { useCompareStore } from "@/stores/useCompareStore";
 import { useAuthStore } from "@/stores/useAuthStore";
 import CompareSkeleton from "@/components/ui/skeleton/CompareSkeleton";
@@ -51,7 +52,9 @@ export default function VehicleComparePopup({
     onClose,
     selectedVehicle
 }) {
-    const { isVehicleDetails, compareVehicles } = useCompareStore();
+    const { isVehicleDetails, compareVehicles, removeFromCompare } = useCompareStore();
+    const [detailedVehicles, setDetailedVehicles] = useState([]);
+    const [isFetchingDetails, setIsFetchingDetails] = useState(false);
     const { isLoggedIn, openLoginPopup } = useAuthStore();
     const [isClosing, setIsClosing] = useState(false);
 
@@ -91,16 +94,6 @@ export default function VehicleComparePopup({
 
     useEffect(() => {
         if (isOpen) {
-            if (!isLoggedIn) {
-                onClose();
-                openLoginPopup({
-                    entry_context: isVehicleDetails ? "vehicle_detail" : "search",
-                    trigger_action: "compare",
-                    user_role_intent: "buyer",
-                });
-                return;
-            }
-
             // Reset states
             if (compareVehicles.length > 0) {
                 setLeftVehicle(compareVehicles[0]);
@@ -122,31 +115,27 @@ export default function VehicleComparePopup({
             setIsClosing(false);
             setIsComparing(false);
             setFullCompareData(null);
+            setWishlistCars([]);
+            setIsLoading(false);
 
-            const fetchWishlist = async () => {
-                setIsLoading(true);
-                try {
-                    const res = await getWishList({ pageNo: 1, size: 50 });
-                    if (res?.success && res?.data) {
-                        const formattedCars = res.data.map(car => ({
-                            ...car,
-                            registrationYear: car.yearOfMfg,
-                            transmission: car.transmissionType,
-                            owner: car.ownership ? `${car.ownership} Owner` : "1st Owner"
-                        }));
-                        setWishlistCars(formattedCars);
-                    } else {
-                        setWishlistCars([]);
-                    }
-                } catch (error) {
-                    console.error("Failed to fetch compare wishlist:", error);
-                    setWishlistCars([]);
-                } finally {
-                    setIsLoading(false);
-                }
-            };
-
-            fetchWishlist();
+            if (compareVehicles.length >= 2) {
+                setIsFetchingDetails(true);
+                Promise.all(
+                    compareVehicles.map(async (v) => {
+                        try {
+                            const res = await getVehicleOverview(v.id);
+                            return res?.data ? { ...v, ...res.data } : v;
+                        } catch {
+                            return v;
+                        }
+                    })
+                ).then((results) => {
+                    setDetailedVehicles(results);
+                    setIsFetchingDetails(false);
+                });
+            } else {
+                setDetailedVehicles([]);
+            }
         }
     }, [isOpen, isVehicleDetails, selectedVehicle]);
 
@@ -402,75 +391,297 @@ export default function VehicleComparePopup({
             style={{ animation: isClosing ? 'modalBackdropOut 0.25s ease-in forwards' : 'modalBackdropIn 0.25s ease-out' }}
         >
             <div
-                className="w-full max-w-[850px] max-h-full sm:max-h-[90vh] rounded-xl sm:rounded-2xl bg-secondary shadow-2xl relative flex flex-col overflow-hidden"
+                className={`w-full ${compareVehicles.length > 2 ? "max-w-[1200px]" : "max-w-[850px]"} max-h-full sm:max-h-[90vh] rounded-xl sm:rounded-2xl bg-secondary shadow-2xl relative flex flex-col overflow-hidden`}
                 onClick={(e) => e.stopPropagation()}
                 style={{ animation: isClosing ? 'modalCardOut 0.25s ease-in forwards' : 'modalCardIn 0.3s ease-out' }}
             >
-                <div className="sticky top-0 bg-secondary px-4 sm:px-6 md:px-8 py-3 sm:py-4 flex items-center justify-between border-b border-primary/10 shadow-sm shrink-0 z-30">
-                    <h2 className="text-lg sm:text-2xl font-bold text-primary m-0">
+                <div className="sticky top-0 bg-secondary px-4 py-3 flex items-center justify-between border-b border-primary/10 shadow-sm shrink-0 z-30">
+                    <h2 className="text-lg sm:text-2xl font-semibold font-primary text-primary m-0">
                         Compare Vehicles
                     </h2>
                     <button
                         onClick={triggerClose}
-                        className="bg-white cursor-pointer p-1.5 sm:p-2 rounded-full hover:opacity-80 text-black shadow-md transition-all shrink-0"
+                        className="bg-white cursor-pointer p-1.5 sm:p-1.5 rounded-full hover:opacity-80 text-black shadow-md transition-all shrink-0"
                         aria-label="Close modal"
                     >
-                        <X size={18} className="text-black sm:w-5 sm:h-5" />
+                        <X size={17} className="text-black sm:w-4 sm:h-4" />
                     </button>
                 </div>
 
                 <div className="overflow-y-auto custom-scrollbar flex-1 p-3 sm:p-5 md:p-6 flex flex-col">
-                    <div className="grid grid-cols-2 gap-2 sm:gap-6 relative mb-4 sm:mb-6 shrink-0">
-                        <div>
-                            {renderVehicleBox(leftVehicle, "left")}
-                        </div>
+                    {compareVehicles.length >= 2 ? (
+                        (() => {
+                            const vehiclesToShow = detailedVehicles.length === compareVehicles.length ? detailedVehicles : compareVehicles;
+                            const sections = [
+                                {
+                                    title: "Overview",
+                                    Icon: CarFront,
+                                    rows: [
+                                        { label: "Make", Icon: Tag, getValue: (v) => v?.makerName || "-" },
+                                        { label: "Model", Icon: CarFront, getValue: (v) => v?.modelName || "-" },
+                                        { label: "Variant", Icon: Tag, getValue: (v) => v?.variantName || "-" },
+                                        { label: "Vehicle Type", Icon: CarFront, getValue: (v) => v?.vehicleType ? String(v.vehicleType).replaceAll("_", " ") : "-" },
+                                        { label: "Sub Type", Icon: CarFront, getValue: (v) => v?.vehicleSubType ? String(v.vehicleSubType).replaceAll("_", " ") : "-" },
+                                        { label: "Registration Year", Icon: Calendar, getValue: (v) => v?.yearOfMfg || v?.registrationYear || "-" },
+                                        { label: "Price", Icon: IndianRupee, getValue: (v) => v?.price != null ? `₹${Number(v.price).toLocaleString("en-IN")}` : "-" },
+                                        { label: "Negotiable", Icon: CheckCircle2, getValue: (v) => v?.isNegotiable ? "Yes" : "No" },
+                                        { label: "Colour", Icon: Tag, getValue: (v) => v?.vehicleDocument?.rcVehicleColor || v?.colour || "-" },
+                                        { label: "Location", Icon: MapPin, getValue: (v) => [v?.vehicleAddress?.city || v?.address?.city || v?.city, v?.vehicleAddress?.state || v?.address?.state || v?.state].filter(Boolean).join(", ") || "-" },
+                                    ],
+                                },
+                                {
+                                    title: "Specifications",
+                                    Icon: SlidersHorizontal,
+                                    rows: [
+                                        { label: "Fuel Type", Icon: Fuel, getValue: (v) => v?.fuelType ? String(v.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ") : "-" },
+                                        { label: "Transmission", Icon: SlidersHorizontal, getValue: (v) => v?.transmissionType || v?.transmission || "-" },
+                                        { label: "Kilometers", Icon: Gauge, getValue: (v) => v?.kmDriven != null ? `${Number(v.kmDriven).toLocaleString("en-IN")} km` : "-" },
+                                        { label: "Ownership", Icon: CheckCircle2, getValue: (v) => v?.ownership ? `${v.ownership} Owner` : v?.owner || "1st Owner" },
+                                        { label: "CNG Fitted", Icon: Fuel, getValue: (v) => v?.isCngFitted ? (v?.cngType || "Yes") : "No" },
+                                        { label: "Spare Key", Icon: KeyRound, getValue: (v) => v?.spareKey ? "Yes" : "No" },
+                                        { label: "Spare Wheel", Icon: CheckCircle2, getValue: (v) => v?.spareWheel ? "Yes" : "No" },
+                                    ],
+                                },
+                                {
+                                    title: "Condition",
+                                    Icon: ShieldCheck,
+                                    rows: [
+                                        { label: "Inspection Rating", Icon: ShieldCheck, getValue: (v) => formatInspectionRating(v) },
+                                        { label: "Challan Pending", Icon: FileCheck2, getValue: (v) => v?.hasChallan ? "Yes" : "No" },
+                                        { label: "Test Drive", Icon: CarFront, getValue: (v) => v?.testDriveAvl ? "Available" : "Not Available" },
+                                        { label: "Last Service Date", Icon: Calendar, getValue: (v) => v?.lastServiceDate ? new Date(v.lastServiceDate).toLocaleDateString("en-IN") : "-" },
+                                    ],
+                                },
+                                {
+                                    title: "Inspection & Documents",
+                                    Icon: FileCheck2,
+                                    rows: [
+                                        { label: "Inspection Status", Icon: ShieldCheck, getValue: (v) => v?.inspectionStatus ? String(v.inspectionStatus).replaceAll("_", " ") : "-" },
+                                        { label: "Insurance Status", Icon: FileCheck2, getValue: (v) => v?.vehicleDocument?.insurance ? "Valid" : "Expired/NA" },
+                                        { label: "Insurance Type", Icon: FileCheck2, getValue: (v) => v?.vehicleDocument?.typeOfInsurance || "-" },
+                                        { label: "PUC Status", Icon: CheckCircle2, getValue: (v) => v?.vehicleDocument?.puc ? "Valid" : "Expired/NA" },
+                                        { label: "RTO Passing", Icon: MapPin, getValue: (v) => v?.vehicleDocument?.rtoPassing || "-" },
+                                        { label: "Reg. State", Icon: MapPin, getValue: (v) => v?.vehicleDocument?.regState || "-" },
+                                        { label: "Under Finance", Icon: IndianRupee, getValue: (v) => v?.vehicleDocument?.underFinance == null ? "-" : (v.vehicleDocument.underFinance ? "Yes" : "No") },
+                                    ],
+                                },
+                            ];
 
-                        <div className="absolute left-1/2 top-[40%] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 sm:w-10 sm:h-10 bg-primary text-secondary rounded-full flex items-center justify-center font-bold text-[8px] sm:text-sm shadow-md z-10 border-2 sm:border-[3px] border-secondary">
-                            VS
-                        </div>
+                            return (
+                                <div className="overflow-x-auto custom-scrollbar rounded-xl border border-primary/15">
+                                    <table className="w-full min-w-[760px] text-left border-collapse text-xs sm:text-sm">
+                                        <thead>
+                                            <tr className="border-b border-primary/15 align-top">
+                                                <th className="p-3 sm:p-4 md:sticky md:left-0 z-20 bg-secondary w-44 sm:w-52 border-r border-primary/10 font-normal">
+                                                    <div className="flex flex-col justify-start">
+                                                        <div>
+                                                            <h3 className="text-sm sm:text-base font-bold font-primary text-primary">
+                                                                Vehicle Overview
+                                                            </h3>
+                                                            <p className="text-[11px] sm:text-xs font-secondary text-third mt-1 leading-relaxed">
+                                                                Compare features, specifications, condition, and inspection side-by-side.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </th>
+                                                {vehiclesToShow.map((v, idx) => {
+                                                    const title = v.title || [v.makerName, v.modelName, v.variantName].filter(Boolean).join(" ") || "Vehicle";
+                                                    const thumb = v.thumbnailUrl || v.image;
+                                                    const vdpHref = v.id ? `/vehicle/details/${generateVehicleSlug(v)}/${v.id}` : "#";
+                                                    return (
+                                                        <th key={v.id || idx} className="p-3 min-w-[200px] sm:min-w-[220px] border-r border-primary/10 last:border-r-0 font-normal align-top">
+                                                            <div className="relative flex flex-col gap-2">
+                                                                <div className="w-full h-28 rounded-lg overflow-hidden bg-black/40">
+                                                                    {thumb ? (
+                                                                        <img src={thumb} alt={title} className="w-full h-full object-cover" />
+                                                                    ) : (
+                                                                        <div className="w-full h-full flex items-center justify-center text-xs text-third">No Image</div>
+                                                                    )}
+                                                                </div>
+                                                                <p className="text-xs sm:text-sm font-bold font-primary text-primary line-clamp-2 leading-snug">{title}</p>
+                                                                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] text-third">
+                                                                    {(v.yearOfMfg || v.registrationYear) && <span>{v.yearOfMfg || v.registrationYear}</span>}
+                                                                    {v.kmDriven != null && <span>• {Number(v.kmDriven).toLocaleString("en-IN")} km</span>}
+                                                                    {v.fuelType && <span>• {String(v.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ")}</span>}
+                                                                </div>
+                                                                <div className="flex items-center justify-between gap-2 pt-1">
+                                                                    {v.price != null && (
+                                                                        <span className="text-sm font-extrabold text-fourth">
+                                                                            ₹{Number(v.price).toLocaleString("en-IN")}
+                                                                        </span>
+                                                                    )}
+                                                                    <Link
+                                                                        href={vdpHref}
+                                                                        onClick={triggerClose}
+                                                                        className="px-2.5 py-1 rounded-full bg-fourth text-white text-[10px] sm:text-[11px] font-semibold font-secondary hover:bg-fourth/90 transition-colors shrink-0"
+                                                                    >
+                                                                        View Details
+                                                                    </Link>
+                                                                </div>
+                                                            </div>
+                                                        </th>
+                                                    );
+                                                })}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {sections.map((section) => (
+                                                <>
+                                                    <tr key={`sec-${section.title}`} className="bg-fourth/10 border-y border-fourth/20">
+                                                        <td colSpan={vehiclesToShow.length + 1} className="py-2.5 px-3 sm:px-4 font-bold font-primary text-fourth uppercase tracking-wider text-[11px] sm:text-xs">
+                                                            <div className="flex items-center gap-2">
+                                                                {section.Icon && <section.Icon size={14} className="text-fourth shrink-0" />}
+                                                                <span>{section.title}</span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    {section.rows.map((row) => (
+                                                        <tr key={`${section.title}-${row.label}`} className="border-b border-primary/10 last:border-b-0">
+                                                            <td className="py-2.5 px-3 sm:px-4 md:sticky md:left-0 z-10 bg-secondary text-primary/90 font-semibold font-secondary whitespace-nowrap border-r border-primary/15">
+                                                                <div className="flex items-center gap-2">
+                                                                    {row.Icon && <row.Icon size={14} className="text-fourth shrink-0" />}
+                                                                    <span>{row.label}</span>
+                                                                </div>
+                                                            </td>
+                                                            {vehiclesToShow.map((v, idx) => (
+                                                                <td key={v.id || idx} className="py-2.5 px-3 font-medium font-secondary text-primary border-r border-primary/10 last:border-r-0">
+                                                                    {row.getValue(v)}
+                                                                </td>
+                                                            ))}
+                                                        </tr>
+                                                    ))}
+                                                </>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            );
+                        })()
+                    ) : (
+                        <>
+                            <div className="grid grid-cols-2 gap-2 sm:gap-6 relative mb-4 sm:mb-6 shrink-0">
+                                <div>
+                                    {renderVehicleBox(leftVehicle, "left")}
+                                </div>
 
-                        <div>
-                            {renderVehicleBox(rightVehicle, "right")}
-                        </div>
-                    </div>
+                                <div className="absolute left-1/2 top-[40%] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 sm:w-10 sm:h-10 bg-primary text-secondary rounded-full flex items-center justify-center font-bold text-[8px] sm:text-sm shadow-md z-10 border-2 sm:border-[3px] border-secondary">
+                                    VS
+                                </div>
 
-                    {!isComparing && (
-                        <div className="flex justify-end w-full mb-2">
-                            <Button
-                                variant="outlineSecondary"
-                                locked={!leftVehicle || !rightVehicle || isFetchingComparison}
-                                className="py-2 w-[160px] sm:w-[180px] text-sm flex items-center justify-center gap-2 transition-all"
-                                onClick={handleCompareNow}
-                            >
-                                {isFetchingComparison ? (
-                                    <>
-                                        <Loader2 className="animate-spin" size={16} />
-                                        <span>Fetching...</span>
-                                    </>
-                                ) : (
-                                    "Compare Now"
-                                )}
-                            </Button>
-                        </div>
-                    )}
-
-                    {isComparing && fullCompareData && (
-                        <div ref={compareSectionRef} className="mt-2 sm:mt-4 border-t border-primary/20 pt-6 animate-fade-in transition-all scroll-m-4">
-                            <h3 className="text-lg sm:text-xl font-bold text-primary mb-6 text-center">Detailed Comparison</h3>
-                            <div className="space-y-2">
-                                {renderCompareSection("Overview", overviewFields)}
-                                {renderCompareSection("Specifications", specFields)}
-                                {renderCompareSection("Condition", conditionFields)}
-                                {renderCompareSection("Inspection", inspectFields)}
+                                <div>
+                                    {renderVehicleBox(rightVehicle, "right")}
+                                </div>
                             </div>
-                        </div>
+
+                            {!isComparing && (
+                                <div className="flex justify-end w-full mb-2">
+                                    <Button
+                                        variant="outlineSecondary"
+                                        locked={!leftVehicle || !rightVehicle || isFetchingComparison}
+                                        className="py-2 w-[160px] sm:w-[180px] text-sm flex items-center justify-center gap-2 transition-all"
+                                        onClick={handleCompareNow}
+                                    >
+                                        {isFetchingComparison ? (
+                                            <>
+                                                <Loader2 className="animate-spin" size={16} />
+                                                <span>Fetching...</span>
+                                            </>
+                                        ) : (
+                                            "Compare Now"
+                                        )}
+                                    </Button>
+                                </div>
+                            )}
+
+                            {isComparing && (
+                                <div ref={compareSectionRef} className="mt-2 sm:mt-4 border-t border-primary/20 pt-6 animate-fade-in transition-all scroll-m-4">
+                                    <h3 className="text-lg sm:text-xl font-bold text-primary mb-6 text-center">Detailed Comparison</h3>
+                                    <div className="space-y-4">
+                                        {[
+                                            {
+                                                title: "Overview",
+                                                rows: [
+                                                    { label: "Make", getValue: (v) => v?.makerName || "-" },
+                                                    { label: "Model", getValue: (v) => v?.modelName || "-" },
+                                                    { label: "Variant", getValue: (v) => v?.variantName || "-" },
+                                                    { label: "Vehicle Type", getValue: (v) => v?.vehicleType ? String(v.vehicleType).replaceAll("_", " ") : "-" },
+                                                    { label: "Sub Type", getValue: (v) => v?.vehicleSubType ? String(v.vehicleSubType).replaceAll("_", " ") : "-" },
+                                                    { label: "Registration Year", getValue: (v) => v?.yearOfMfg || v?.registrationYear || "-" },
+                                                    { label: "Price", getValue: (v) => v?.price != null ? `₹${Number(v.price).toLocaleString("en-IN")}` : "-" },
+                                                    { label: "Negotiable", getValue: (v) => v?.isNegotiable ? "Yes" : "No" },
+                                                    { label: "Colour", getValue: (v) => v?.vehicleDocument?.rcVehicleColor || v?.colour || "-" },
+                                                    { label: "Location", getValue: (v) => [v?.vehicleAddress?.city || v?.address?.city || v?.city, v?.vehicleAddress?.state || v?.address?.state || v?.state].filter(Boolean).join(", ") || "-" },
+                                                ],
+                                            },
+                                            {
+                                                title: "Specifications",
+                                                rows: [
+                                                    { label: "Fuel Type", getValue: (v) => v?.fuelType ? String(v.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ") : "-" },
+                                                    { label: "Transmission", getValue: (v) => v?.transmissionType || v?.transmission || "-" },
+                                                    { label: "Kilometers", getValue: (v) => v?.kmDriven != null ? `${Number(v.kmDriven).toLocaleString("en-IN")} km` : "-" },
+                                                    { label: "Ownership", getValue: (v) => v?.ownership ? `${v.ownership} Owner` : v?.owner || "1st Owner" },
+                                                    { label: "CNG Fitted", getValue: (v) => v?.isCngFitted ? (v?.cngType || "Yes") : "No" },
+                                                    { label: "Spare Key", getValue: (v) => v?.spareKey ? "Yes" : "No" },
+                                                    { label: "Spare Wheel", getValue: (v) => v?.spareWheel ? "Yes" : "No" },
+                                                ],
+                                            },
+                                            {
+                                                title: "Condition",
+                                                rows: [
+                                                    { label: "Inspection Rating", getValue: (v) => formatInspectionRating(v) },
+                                                    { label: "Challan Pending", getValue: (v) => v?.hasChallan ? "Yes" : "No" },
+                                                    { label: "Test Drive", getValue: (v) => v?.testDriveAvl ? "Available" : "Not Available" },
+                                                    { label: "Last Service Date", getValue: (v) => v?.lastServiceDate ? new Date(v.lastServiceDate).toLocaleDateString("en-IN") : "-" },
+                                                ],
+                                            },
+                                            {
+                                                title: "Inspection & Documents",
+                                                rows: [
+                                                    { label: "Inspection Status", getValue: (v) => v?.inspectionStatus ? String(v.inspectionStatus).replaceAll("_", " ") : "-" },
+                                                    { label: "Insurance Status", getValue: (v) => v?.vehicleDocument?.insurance ? "Valid" : "Expired/NA" },
+                                                    { label: "Insurance Type", getValue: (v) => v?.vehicleDocument?.typeOfInsurance || "-" },
+                                                    { label: "PUC Status", getValue: (v) => v?.vehicleDocument?.puc ? "Valid" : "Expired/NA" },
+                                                    { label: "RTO Passing", getValue: (v) => v?.vehicleDocument?.rtoPassing || "-" },
+                                                    { label: "Reg. State", getValue: (v) => v?.vehicleDocument?.regState || "-" },
+                                                    { label: "Under Finance", getValue: (v) => v?.vehicleDocument?.underFinance == null ? "-" : (v.vehicleDocument.underFinance ? "Yes" : "No") },
+                                                ],
+                                            },
+                                        ].map((section) => (
+                                            <div key={section.title} className="mb-4">
+                                                <h4 className="font-semibold text-primary/90 bg-primary/5 py-2 px-3 rounded-lg mb-2.5 text-center uppercase tracking-wider text-xs sm:text-sm">
+                                                    {section.title}
+                                                </h4>
+                                                <div className="overflow-x-auto custom-scrollbar">
+                                                    <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
+                                                        <tbody>
+                                                            {section.rows.map((row) => (
+                                                                <tr key={row.label} className="border-b border-primary/10">
+                                                                    <td className="py-2.5 px-3 md:sticky md:left-0 z-10 bg-secondary/95 text-primary/90 font-semibold whitespace-nowrap w-36 sm:w-44 border-r border-primary/10">
+                                                                        {row.label}
+                                                                    </td>
+                                                                    {compareVehicles.map((v, idx) => (
+                                                                        <td key={v.id || idx} className="py-2 px-3 font-medium text-primary">
+                                                                            {row.getValue(v)}
+                                                                        </td>
+                                                                    ))}
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>
         </div>
     );
 
-    if (!isOpen || !isLoggedIn) return null;
+    if (!isOpen) return null;
 
     return typeof document !== "undefined"
         ? createPortal(modalContent, document.body)
