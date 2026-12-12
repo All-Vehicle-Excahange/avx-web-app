@@ -297,30 +297,24 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
         onClose={() => setIsShareOpen(false)}
         url={currentUrl}
         title={[
-          [vehicleNameBase, vehicle?.yearOfMfg].filter(Boolean).join(" "),
-          (() => {
-            const owner = vehicle?.vehicleOwner;
-            const publisher =
-              owner?.consultationName ||
-              [owner?.firstname, owner?.lastname].filter(Boolean).join(" ").trim();
-            return publisher ? `Published by: ${publisher}` : null;
-          })(),
-          rawPrice ? `Price: ₹${rawPrice.toLocaleString("en-IN")}` : null,
+          `*${[vehicleNameBase, vehicle?.yearOfMfg].filter(Boolean).join(" ")}*`,
+          "",
+          rawPrice ? `*Price:* ₹${rawPrice.toLocaleString("en-IN")}` : null,
           vehicle?.fuelType
-            ? `Fuel Type: ${String(vehicle.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ")}`
+            ? `*Fuel Type:* ${String(vehicle.fuelType).replaceAll("_PLUS_", " + ").replaceAll("_", " ")}`
             : null,
-          vehicle?.transmissionType ? `Transmission: ${vehicle.transmissionType}` : null,
+          vehicle?.transmissionType ? `*Transmission:* ${vehicle.transmissionType}` : null,
           vehicle?.kmDriven != null
-            ? `KM Driven: ${Number(vehicle.kmDriven).toLocaleString("en-IN")} km`
+            ? `*KM Driven:* ${Number(vehicle.kmDriven).toLocaleString("en-IN")} km`
             : null,
           (() => {
             const addr = vehicle?.vehicleAddress;
             const loc = [addr?.city, addr?.state].filter(Boolean).join(", ");
-            return loc ? `Location: ${loc}` : null;
+            return loc ? `*Location:* ${loc}` : null;
           })(),
           "Listed on Reecomm Marketplace",
         ]
-          .filter(Boolean)
+          .filter((item) => item !== null)
           .join("\n")}
       />
     </header>
