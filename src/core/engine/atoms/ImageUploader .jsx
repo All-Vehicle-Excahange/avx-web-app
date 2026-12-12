@@ -23,6 +23,30 @@ export const ImageUploader = ({
   errorMsg = null,
 }) => {
   const [open, setOpen] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file && file.type.startsWith("image/")) {
+      const blobUrl = URL.createObjectURL(file);
+      onChange?.({ imageUrl: blobUrl, id: null, file });
+    }
+  };
 
   const type = imageType || detectType(fieldKey);
   return (
@@ -36,7 +60,14 @@ export const ImageUploader = ({
 
         <div
           onClick={() => setOpen(true)}
-          className="flex-1 min-h-32 border-2 border-dashed border-third/40 rounded-xl cursor-pointer hover:border-primary transition relative overflow-hidden group"
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`flex-1 min-h-32 border-2 border-dashed rounded-xl cursor-pointer transition relative overflow-hidden group ${
+            isDragging
+              ? "border-fourth bg-fourth/10"
+              : "border-third/40 hover:border-primary"
+          }`}
         >
           {src ? (
             <>
@@ -61,7 +92,7 @@ export const ImageUploader = ({
                 <LucideImage className="w-6 h-6" />
               </div>
               <p className="text-primary font-bold text-lg">{sizeText}</p>
-              <p className="text-third text-xs">Click to choose image</p>
+              <p className="text-third text-xs">Click or drag &amp; drop image</p>
             </div>
           )}
         </div>
