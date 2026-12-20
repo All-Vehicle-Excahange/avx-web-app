@@ -2,18 +2,278 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/shahautohub</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <loc>https://www.reecomm.com/auto-consultant/luckyautoconsult570100</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://image.reecomm.com/consultation/shah%20autohub%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>shah autohub</image:title>
+      <image:loc>https://image.reecomm.com/consultation/lucky%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Lucky Auto Consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/bhavyaautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/bhavya%20auto%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Bhavya Auto Consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/platinumwheels</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/platinum%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Platinum Wheels</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/navjivanautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/navjivan%20logo%20new.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Navjivan Auto Consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/jilaniautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/jilani%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>jilani auto consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/lalamotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/lala%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Lala Motors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/sunmotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/sun%20motors%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>SUN MOTORS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/newnkmotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/NEW%20NK%20logo%20new%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>NEW N K MOTORS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/bhagatmotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/bhagat%20motors%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>bhagat motors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/mughalcars</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/mogal%20cars%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>mughal cars</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/royalautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/royal%20motor%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Royal auto consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/carexchange</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/car%20exchange%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>car exchange</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/kanhaamotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/kanhaa%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>kanhaa motors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/parivarcarzone</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/parivar%20car%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>parivar car zone</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/jaybhramanicarmall</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/jay%20brahmani%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>jay bhramani car mall</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/vroomownedcars</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/vroom%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>vroom owned cars</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/kismatautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/kismat%20auto%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>kismat auto consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/asmotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/AS%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>AS MOTORS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/choudharaycarbazar</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/chaudhary%20car%20bazaar%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Choudharay car bazar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/aashi</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/aashi%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>aashi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/mahadev</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/Mahadev%20car%20center%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Mahadev</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/mahadevmotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/New%20mahadev%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>mahadev motors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/msshreeautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/1795429007800_image_picker_58329AA.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>MS shree auto consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/asautoconsult</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/AS%20Auto%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>AS auto consult</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/rajamotors</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/raja%20motor%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>raja motors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/bhramanikrupa</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/brahmanikrupa%20logo.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>bhramani krupa</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.reecomm.com/auto-consultant/reecomm</loc>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://image.reecomm.com/consultation/1795086337147_logoimages.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:title>Reecomm Online</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/carmilan</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -22,18 +282,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/radhemotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/radhe%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Radhe motors</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/ambicacarsandmotorbikes</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -42,78 +292,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/shivshaktimotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/shiv%20shakti%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Shiv shakti motors </image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/shiromanimotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/shiromani%20motor%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Shiromani Motors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/luckyautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/Lucky%20Auto%20Logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Luckyautoconsult</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/uniquemotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/unique%20motor%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Unique motors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/sikotarmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/sikotaar%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Sikotar Motors </image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/primemotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/prime%20motor%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Prime motors </image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/carexpo</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/car%20expo%20new%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Car expo </image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/skmotors336148</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -123,7 +303,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/westernmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -133,7 +313,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/samirmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -143,7 +323,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/saveraautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -152,78 +332,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/erammotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/1793010323447_1001179309.jpg?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Erammotors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/carspot</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/carspot%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>carspot</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/vidhyamotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/vidhya%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Vidhya Motors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/murlidhar</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/murlidhar%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Murlidhar</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/fizamotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/fiza%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Fiza motors</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/gujratautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/gujarat%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>gujrat auto consult</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/patelautocunsalt</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/patel%20auto%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>PATEL AUTO CUNSALT</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/jaygogacars</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -232,38 +342,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/sanurautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/sanur%20auto%20consult%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>SANUR AUTO CONSULT</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/newsidheshwari</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/new%20siddheswari%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>new Sidheshwari</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/shreejaycarmela</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/jay%20goga%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>shree Jay car mela</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/patidarautoconsultvisnagar</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -272,18 +352,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/jaygogaautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/jay%20goga%20logo%20new%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Jay goga Autoconsult </image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/shivcars</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -292,28 +362,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/dwarkadhishmotorsandautocunsalt</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/dhwarkadhish%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Dhwarkadhish Auto Consultant</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/skautocansalat</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/Glossy%20SK%20Auto%20Consultant%20Badge.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>SK Auto consultant </image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/rameshwarautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -322,18 +372,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/shivkrupaautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/Shivkrupa%20Auto%20Circular%20Showroom%20Badge.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Shiv Krupa Auto Consult</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/shreemotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -342,18 +382,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/gajanandautoconsultant</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/Gajanand%20logo%20.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>GAJANAND AUTO CONSULTANT </image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/kzautoconsultant</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -362,28 +392,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/mahesh</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/raj%20consultant%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>RajAutoconsult</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/superautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/super%20logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Super auto consult</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/jayhanumanautoconsultant</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -392,18 +402,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/sarhind</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/sir%20hind%20logo.jpg?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Sar Hind</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/shethmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -413,7 +413,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/elitemotor</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/safelineauto</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -432,18 +432,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/miraautoconsult</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/meera-logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Mira auto consult </image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/amanmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -452,48 +442,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.reecomm.com/auto-consultant/newprincemotor</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/newPrinceLogo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>New prince motor</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/yesauto</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/1788758270929_YES_AUTO-logo.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>yesAuto</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/safarcars</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/1788774773910_WhatsApp_Image_2026-.jpeg?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Safar cars</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.reecomm.com/auto-consultant/carbazar</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://image.reecomm.com/consultation/1788440269549_1000109484.png?tr=w-160,q-70,f-auto</image:loc>
-      <image:title>Car Bazar</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.reecomm.com/auto-consultant/aabadmotors</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -503,7 +453,7 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/fortuneauto683178</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -513,17 +463,17 @@
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/royalmotors373813</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://image.reecomm.com/consultation/01.png?tr=w-160,q-70,f-auto</image:loc>
+      <image:loc>https://image.reecomm.com/consultation/1796969776210_Royal_Motors_Gold_Em.png?tr=w-160,q-70,f-auto</image:loc>
       <image:title>Royal Motors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.reecomm.com/auto-consultant/dreammotors777018</loc>
-    <lastmod>2026-11-08T07:16:28.898Z</lastmod>
+    <lastmod>2026-12-20T07:41:36.976Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
