@@ -10,36 +10,6 @@ import { getDisplayImageQuery } from "@/queries/user.queries";
 import "swiper/css";
 import "swiper/css/pagination";
 
-/**
- * Fallback search promo banners if API has no active items or is loading.
- */
-const fallbackBanners = [
-  {
-    id: "fallback-1",
-    desktopImage: "/banner1.webp",
-    tabletImage: "/banner1.webp",
-    mobileImage: "/mobile-banner-1.png",
-    alt: "Search Promo Banner 1",
-    redirectUrl: null,
-  },
-  {
-    id: "fallback-2",
-    desktopImage: "/banner2.webp",
-    tabletImage: "/banner2.webp",
-    mobileImage: "/mobile-banner-2.png",
-    alt: "Search Promo Banner 2",
-    redirectUrl: null,
-  },
-  {
-    id: "fallback-3",
-    desktopImage: "/banner3.webp",
-    tabletImage: "/banner3.webp",
-    mobileImage: "/mobile-banner-3.png",
-    alt: "Search Promo Banner 3",
-    redirectUrl: null,
-  },
-];
-
 function BannerImage({
   desktopSrc,
   tabletSrc,
@@ -116,7 +86,7 @@ function BannerImage({
 
 function PromoBanners() {
   // Fetch dynamic display images for SEARCH_PAGE on WEB platform
-  const { data: displayImages = [] } = useQuery(
+  const { data: displayImages = [], isLoading } = useQuery(
     getDisplayImageQuery({ placement: "SEARCH_PAGE", platform: "WEB" })
   );
 
@@ -163,13 +133,25 @@ function PromoBanners() {
         })
         .filter(Boolean);
 
-      if (slides.length > 0) {
-        return slides;
-      }
+      return slides;
     }
 
-    return fallbackBanners;
+    return [];
   }, [displayImages]);
+
+  if (isLoading) {
+    return (
+      <div className="relative w-full h-[140px] sm:h-[200px] md:h-[240px] lg:h-[280px] rounded-xl sm:rounded-2xl overflow-hidden bg-secondary/80 border border-third/20 animate-pulse" />
+    );
+  }
+
+  if (slidesData.length === 0) {
+    return (
+      <div className="relative w-full h-[140px] sm:h-[200px] md:h-[240px] lg:h-[280px] rounded-xl sm:rounded-2xl overflow-hidden bg-secondary border border-third/20 flex items-center justify-center">
+        <p className="text-xl sm:text-2xl md:text-3xl text-third font-semibold">No banner</p>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-[140px] sm:h-[200px] md:h-[240px] lg:h-[280px] rounded-xl sm:rounded-2xl overflow-hidden shadow-md bg-transparent">

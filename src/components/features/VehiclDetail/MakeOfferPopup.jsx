@@ -37,12 +37,14 @@ export default function MakeOfferPopup({
   const [submitError, setSubmitError] = useState("");
   const [isClosing, setIsClosing] = useState(false);
   const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [isAutoSubmitting, setIsAutoSubmitting] = useState(false);
 
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   useEffect(() => {
     if (isLoggedIn && pendingSubmit) {
       setPendingSubmit(false);
+      setIsAutoSubmitting(true);
       handleSendOffer();
     }
   }, [isLoggedIn, pendingSubmit]);
@@ -103,8 +105,10 @@ export default function MakeOfferPopup({
       setIsLoading(false);
       setMessage("");
 
-      // Start with empty offer
-      setOfferPrice("");
+      // Start with empty offer (unless resuming a pending submit after login)
+      if (!pendingSubmit) {
+        setOfferPrice("");
+      }
 
       window.addEventListener("wheel", preventScroll, { passive: false });
       window.addEventListener("touchmove", preventScroll, { passive: false });
@@ -275,10 +279,11 @@ export default function MakeOfferPopup({
       );
     } finally {
       setIsLoading(false);
+      setIsAutoSubmitting(false);
     }
   };
 
-  if (!isOpen && !isClosing) return null;
+  if ((!isOpen && !isClosing) || isAutoSubmitting) return null;
 
   const modalContent = (
     <div

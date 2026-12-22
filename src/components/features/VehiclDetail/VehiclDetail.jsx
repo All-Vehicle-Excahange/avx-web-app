@@ -311,7 +311,7 @@ export default function VehicleDetails({
         <Navbar heroMode scrolled={true} />
       </div>
 
-      <main className=" text-secondary w-full">
+      <main className="text-secondary w-full overflow-x-clip">
         <div className="w-full py-6 pb-12 md:pb-12   lg:pb-6">
           {/* HEADER */}
           <section className="relative">

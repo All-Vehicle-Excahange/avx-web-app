@@ -74,7 +74,7 @@ export default function ReecommInventory() {
       <div className="shrink-0 flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
         <div className="flex flex-col items-start gap-2">
           <p className="mb-2 inline-block text-sm tracking-[0.4em] uppercase text-third font-semibold relative">
-            Reecomm Online
+            Reecomm Ownline
             <span className="absolute left-0 -bottom-2 h-0.5 w-16 bg-gradient-to-r from-fourth to-transparent" />
           </p>
 
@@ -82,7 +82,7 @@ export default function ReecommInventory() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-fourth to-blue-600">
               Reecomm
             </span>{" "}
-            Online
+            Ownline
           </h2>
 
           <p className="text-third">
