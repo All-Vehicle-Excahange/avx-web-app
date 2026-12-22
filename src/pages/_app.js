@@ -25,6 +25,7 @@ import CompleteProfilePopup from "@/components/auth/CompleteProfilePopup";
 import GlobalLoader from "@/components/ui/GlobalLoader";
 import SplashScreen from "@/components/ui/SplashScreen";
 import GlobalCompareButton from "@/components/ui/GlobalCompareButton";
+import { ChristmasGlobalEffects } from "@/components/festivals/christmas";
 
 import * as gtag from "@/lib/gtag";
 import { isAdSenseLoaderPath } from "@/lib/adsenseEligibility";
@@ -79,6 +80,48 @@ function pathHasPageOgImage(asPath = "") {
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
+
+  // Play Christmas bells once on first visit (with fallback to first user interaction if autoplay is blocked)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (sessionStorage.getItem("christmasBellsPlayed")) return;
+
+    let cancelled = false;
+    const audio = new Audio("/christmas-bells.mp3");
+    audio.volume = 0.5;
+
+    const markPlayed = () => {
+      if (!cancelled) {
+        sessionStorage.setItem("christmasBellsPlayed", "true");
+      }
+    };
+
+    const playOnInteraction = () => {
+      if (cancelled) return;
+      audio
+        .play()
+        .then(markPlayed)
+        .catch(() => {});
+      window.removeEventListener("pointerdown", playOnInteraction);
+      window.removeEventListener("keydown", playOnInteraction);
+    };
+
+    audio
+      .play()
+      .then(markPlayed)
+      .catch(() => {
+        if (!cancelled) {
+          window.addEventListener("pointerdown", playOnInteraction, { once: true });
+          window.addEventListener("keydown", playOnInteraction, { once: true });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pointerdown", playOnInteraction);
+      window.removeEventListener("keydown", playOnInteraction);
+    };
+  }, []);
   const hasFullWidth = Component.fullWidth;
 
   // Global Auth & Popup Store Actions
@@ -328,6 +371,9 @@ export default function App({ Component, pageProps }) {
               strategy="afterInteractive"
             />
           )}
+
+          {/* MERRY CHRISTMAS SNOWFALL */}
+          <ChristmasGlobalEffects />
 
           {/* GLOBAL LOADER */}
           {(loading || verifyingMagicToken) && <GlobalLoader />}

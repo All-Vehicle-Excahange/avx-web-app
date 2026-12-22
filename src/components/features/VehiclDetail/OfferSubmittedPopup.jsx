@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { useRouter } from "next/router";
+import Link from "next/link";
 import {
   X,
   CarFront,
@@ -13,12 +13,37 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { buildVehicleImageAlt } from "@/lib/vehicleImage";
+import { generateInspectionCoupon } from "@/services/inspection.service";
+import InspectionCouponPopup from "./InspectionCouponPopup";
 
 export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
-  const router = useRouter();
   const [isClosing, setIsClosing] = useState(false);
+  const [generatedCoupon, setGeneratedCoupon] = useState(null);
+  const [showCouponPopup, setShowCouponPopup] = useState(false);
 
-  const handleClose = useCallback(() => {
+  const handleClose = useCallback(async () => {
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      onClose?.();
+    }, 150);
+
+    try {
+      const res = await generateInspectionCoupon();
+      const couponData = res?.data || res;
+      if (couponData?.code) {
+        setGeneratedCoupon(couponData);
+        setShowCouponPopup(true);
+      }
+    } catch (err) {
+      console.error("Failed to generate inspection coupon:", err);
+    }
+  }, [onClose]);
+
+  const handleFindNextRide = useCallback(() => {
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("shouldGenerateInspectionCoupon", "true");
+    }
     setIsClosing(true);
     setTimeout(() => {
       setIsClosing(false);
@@ -35,7 +60,15 @@ export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
     };
   }, [isOpen]);
 
-  if (!isOpen && !isClosing) return null;
+  if (!isOpen && !isClosing) {
+    return (
+      <InspectionCouponPopup
+        isOpen={showCouponPopup}
+        onClose={() => setShowCouponPopup(false)}
+        coupon={generatedCoupon}
+      />
+    );
+  }
 
   const makeModel = [vehicle?.makerName, vehicle?.modelName]
     .filter(Boolean)
@@ -162,13 +195,10 @@ export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
           </div>
 
           {/* Primary Theme CTA -> My Activity / Send Inquiry tab */}
-          <button
-            type="button"
-            onClick={() => {
-              handleClose();
-              router.push("/user/details/sent-inquiries");
-            }}
-            className="w-full py-3.5 px-4 rounded-xl bg-fourth hover:bg-fourth/90 active:scale-[0.99] text-white text-center transition-all cursor-pointer shadow-lg border border-fourth/40"
+          <Link
+            href="/user/details/sent-inquiries"
+            onClick={handleFindNextRide}
+            className="block w-full py-3.5 px-4 rounded-xl bg-fourth hover:bg-fourth/90 active:scale-[0.99] text-white text-center transition-all cursor-pointer shadow-lg border border-fourth/40"
           >
             <span className="block text-sm sm:text-base font-bold">
               Let&apos;s find your next ride!
@@ -176,7 +206,7 @@ export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
             <span className="block text-[11px] text-white/85 mt-0.5">
               Buy smart. Sell fair. Move forward.
             </span>
-          </button>
+          </Link>
         </div>
       </div>
 

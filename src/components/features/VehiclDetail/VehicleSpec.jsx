@@ -16,15 +16,18 @@ import {
   Wrench,
   Shield,
   Lock,
+  Tag,
 } from "lucide-react";
 import Button from "@/components/ui/button";
 import Image from "next/image";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import CustomDatePicker from "@/components/ui/CustomDatePicker";
 import Select from "react-select";
 import {
   complateInspectionPayment,
   createInpection,
+  getInspectionPricForBuyer,
 } from "@/services/inspection.service";
 import toast from "react-hot-toast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,6 +59,42 @@ export default function VehicleSpec({
   const queryClient = useQueryClient();
   const router = useRouter();
   const [showModal, setShowModal] = useState(false);
+  const [showPromoInput, setShowPromoInput] = useState(false);
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedCouponCode, setAppliedCouponCode] = useState("");
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [isApplyingPromo, setIsApplyingPromo] = useState(false);
+  const [promoError, setPromoError] = useState("");
+  const [scheduleError, setScheduleError] = useState("");
+
+  const handleApplyPromo = async () => {
+    const code = promoCode.trim();
+    if (!code || !vehicle?.id) return;
+    setIsApplyingPromo(true);
+    setPromoError("");
+    try {
+      const res = await getInspectionPricForBuyer(vehicle.id, code);
+      const priceData = res?.data || res;
+      if (priceData?.couponApplied) {
+        setDiscountAmount(Number(priceData.couponDiscount || 0));
+        setAppliedCouponCode(code);
+        setShowPromoInput(false);
+        toast.success("Coupon applied!");
+      } else {
+        setDiscountAmount(0);
+        setAppliedCouponCode("");
+        setPromoError("Invalid or expired coupon code.");
+      }
+    } catch (err) {
+      setDiscountAmount(0);
+      setAppliedCouponCode("");
+      setPromoError(
+        err?.response?.data?.message || "Failed to apply coupon code."
+      );
+    } finally {
+      setIsApplyingPromo(false);
+    }
+  };
   const [animateModal, setAnimateModal] = useState(false);
   const [inspectionType, setInspectionType] = useState("report");
   const [inspectionDate, setInspectionDate] = useState(null);
@@ -179,6 +218,28 @@ export default function VehicleSpec({
     setTimeout(() => setAnimateModal(true), 10);
   };
 
+  const handleOpenModalRef = useRef(null);
+  useEffect(() => {
+    handleOpenModalRef.current = handleOpenModal;
+  });
+
+  useEffect(() => {
+    const onOpenInspection = (e) => {
+      const code = e?.detail?.code;
+      const discount = Number(e?.detail?.discountAmount || 0);
+      if (code && discount > 0) {
+        setAppliedCouponCode(code);
+        setPromoCode(code);
+        setDiscountAmount(discount);
+        setShowPromoInput(false);
+        setPromoError("");
+      }
+      handleOpenModalRef.current?.();
+    };
+    window.addEventListener("open-inspection-modal", onOpenInspection);
+    return () => window.removeEventListener("open-inspection-modal", onOpenInspection);
+  }, []);
+
   const handleOpenModal = async () => {
     if (!vehicle?.id) {
       toast.error("Vehicle information is not available.");
@@ -227,6 +288,33 @@ export default function VehicleSpec({
       handleOpenModal();
     }
   }, [isLoggedIn]);
+
+  const modalRef = useRef(null);
+
+  // Prevent background scroll without hiding the scrollbar (prevents layout shift glitch, same as LoginPopup)
+  useEffect(() => {
+    if (!showModal) return;
+
+    const preventBackgroundScroll = (e) => {
+      if (modalRef.current && !modalRef.current.contains(e.target)) {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
+      }
+    };
+
+    window.addEventListener("wheel", preventBackgroundScroll, { passive: false, capture: true });
+    window.addEventListener("touchmove", preventBackgroundScroll, { passive: false, capture: true });
+    document.addEventListener("wheel", preventBackgroundScroll, { passive: false, capture: true });
+    document.addEventListener("touchmove", preventBackgroundScroll, { passive: false, capture: true });
+
+    return () => {
+      window.removeEventListener("wheel", preventBackgroundScroll, { capture: true });
+      window.removeEventListener("touchmove", preventBackgroundScroll, { capture: true });
+      document.removeEventListener("wheel", preventBackgroundScroll, { capture: true });
+      document.removeEventListener("touchmove", preventBackgroundScroll, { capture: true });
+    };
+  }, [showModal]);
 
   const reportedAvailableRef = useRef(false);
   useEffect(() => {
@@ -297,13 +385,14 @@ export default function VehicleSpec({
         return;
       }
       if (!inspectionDate) {
-        toast.error("Please select a preferred date.");
+        setScheduleError("Please select a preferred date.");
         return;
       }
       if (!inspectionTime) {
-        toast.error("Please select a preferred time.");
+        setScheduleError("Please select a preferred time.");
         return;
       }
+      setScheduleError("");
     }
     setIsSubmitting(true);
     try {
@@ -395,7 +484,10 @@ export default function VehicleSpec({
         return;
       }
 
-      const response = await complateInspectionPayment(targetId);
+      const response = await complateInspectionPayment(
+        targetId,
+        appliedCouponCode || undefined
+      );
       if (response?.success && response?.data) {
         const orderData = response.data;
 
@@ -662,7 +754,7 @@ export default function VehicleSpec({
                             <p className="text-sm font-medium mt-1">
                               ₹{reportOnlyPrice.toLocaleString("en-IN")}{" "}
                               <span className="text-xs text-third font-normal">
-                                (+18% GST)
+                                (Include GST)
                               </span>
                             </p>
                           </div>
@@ -700,7 +792,7 @@ export default function VehicleSpec({
                               ₹
                               {videoCallWithReportPrice.toLocaleString("en-IN")}{" "}
                               <span className="text-xs text-third font-normal">
-                                (+18% GST)
+                                (Include GST)
                               </span>
                             </p>
                           </div>
@@ -812,10 +904,11 @@ export default function VehicleSpec({
 
           {/* Modal Card */}
           <div
+            ref={modalRef}
             className={`
         relative z-50 mx-3
         w-full md:w-[85%] lg:w-[70%] max-w-3xl
-        h-auto max-h-[80vh] md:max-h-[540px]
+        h-auto max-h-[85vh] md:max-h-[620px]
         flex flex-col md:flex-row items-stretch
         rounded-2xl
         bg-secondary overflow-hidden text-primary
@@ -829,12 +922,13 @@ export default function VehicleSpec({
       `}
           >
             {/* CLOSE */}
-            <div
-              className="absolute right-4 top-4 cursor-pointer border border-white/10 bg-zinc-900/50 hover:bg-zinc-900 text-zinc-400 hover:text-white w-9 h-9 rounded-full flex items-center justify-center transition-all z-10"
+            <button
+              type="button"
               onClick={closeModal}
+              className="absolute bg-white cursor-pointer top-4 right-4 z-20 p-1 rounded-full hover:opacity-70 text-secondary"
             >
-              <X size={18} />
-            </div>
+              <X size={20} />
+            </button>
 
             {/* IMAGE (LEFT SIDE) */}
             <div className="hidden md:block md:w-[40%] shrink-0">
@@ -848,7 +942,7 @@ export default function VehicleSpec({
             </div>
 
             {/* CONTENT (RIGHT SIDE) */}
-            <div className="p-5 sm:p-6 space-y-5 w-full md:w-[60%] overflow-y-auto custom-scrollbar">
+            <div className="p-5 sm:p-6 space-y-5 w-full md:w-[60%] overflow-y-auto overscroll-contain custom-scrollbar">
               {/* ---- STEP 0: Already Submitted ---- */}
               {step === 0 && existingInspection && (
                 <>
@@ -941,6 +1035,17 @@ export default function VehicleSpec({
                   </h2>
                   <div className="border-t border-third/40" />
 
+                  {appliedCouponCode && discountAmount > 0 && (
+                    <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm">
+                      <span>
+                        Coupon <strong className="font-mono">{appliedCouponCode}</strong> applied
+                      </span>
+                      <span className="font-bold">
+                        -₹{discountAmount.toLocaleString("en-IN")} OFF
+                      </span>
+                    </div>
+                  )}
+
                   <div className="text-sm space-y-2">
                     <p className="font-medium">A new inspection will:</p>
                     <ul className="list-disc list-inside space-y-1 text-third">
@@ -974,9 +1079,20 @@ export default function VehicleSpec({
                             Complete physical inspection with digital report
                           </p>
                           <p className="text-sm font-medium mt-1">
-                            ₹{reportOnlyPrice.toLocaleString("en-IN")}{" "}
+                            {discountAmount > 0 ? (
+                              <>
+                                <span className="text-emerald-400 font-bold">
+                                  ₹{Math.max(0, reportOnlyPrice - discountAmount).toLocaleString("en-IN")}
+                                </span>{" "}
+                                <span className="text-xs text-third line-through">
+                                  ₹{reportOnlyPrice.toLocaleString("en-IN")}
+                                </span>{" "}
+                              </>
+                            ) : (
+                              <>₹{reportOnlyPrice.toLocaleString("en-IN")} </>
+                            )}
                             <span className="text-xs text-third font-normal">
-                              (+18% GST)
+                              (Include GST)
                             </span>
                           </p>
                         </div>
@@ -1001,9 +1117,20 @@ export default function VehicleSpec({
                             digital report
                           </p>
                           <p className="text-sm font-medium mt-1">
-                            ₹{videoCallWithReportPrice.toLocaleString("en-IN")}{" "}
+                            {discountAmount > 0 ? (
+                              <>
+                                <span className="text-emerald-400 font-bold">
+                                  ₹{Math.max(0, videoCallWithReportPrice - discountAmount).toLocaleString("en-IN")}
+                                </span>{" "}
+                                <span className="text-xs text-third line-through">
+                                  ₹{videoCallWithReportPrice.toLocaleString("en-IN")}
+                                </span>{" "}
+                              </>
+                            ) : (
+                              <>₹{videoCallWithReportPrice.toLocaleString("en-IN")} </>
+                            )}
                             <span className="text-xs text-third font-normal">
-                              (+18% GST)
+                              (Include GST)
                             </span>
                           </p>
                         </div>
@@ -1043,43 +1170,30 @@ export default function VehicleSpec({
                             <label className="text-xs font-medium text-third">
                               Preferred Date
                             </label>
-                            <div
-                              className="flex items-center gap-2 px-3 py-2 rounded-lg border border-third/40 bg-secondary focus-within:border-primary cursor-pointer"
-                              onClick={(e) => {
-                                // Prevent bubbling from calendar clicks re-opening the picker
-                                if (
-                                  e.target.tagName !== "INPUT" &&
-                                  !e.target.closest(".react-datepicker")
-                                ) {
-                                  datePickerRef.current?.setOpen(true);
+                            <CustomDatePicker
+                              value={
+                                inspectionDate
+                                  ? `${inspectionDate.getFullYear()}-${String(inspectionDate.getMonth() + 1).padStart(2, "0")}-${String(inspectionDate.getDate()).padStart(2, "0")}`
+                                  : ""
+                              }
+                              min={
+                                minAllowedDate
+                                  ? `${minAllowedDate.getFullYear()}-${String(minAllowedDate.getMonth() + 1).padStart(2, "0")}-${String(minAllowedDate.getDate()).padStart(2, "0")}`
+                                  : undefined
+                              }
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setScheduleError("");
+                                if (!val) {
+                                  setInspectionDate(null);
+                                  return;
                                 }
+                                const [y, m, d] = val.split("-").map(Number);
+                                setInspectionDate(new Date(y, m - 1, d));
                               }}
-                            >
-                              <Calendar size={14} className="text-third" />
-                              <DatePicker
-                                ref={datePickerRef}
-                                selected={inspectionDate}
-                                onChange={(date) => {
-                                  setInspectionDate(date);
-                                  datePickerRef.current?.setOpen(false);
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter") {
-                                    e.preventDefault();
-                                    datePickerRef.current?.setOpen(false);
-                                  }
-                                }}
-                                shouldCloseOnSelect={true}
-                                dateFormat="MMMM d, yyyy"
-                                minDate={minAllowedDate}
-                                renderDayContents={renderDayContents}
-                                placeholderText="Select Date"
-                                className="w-full text-sm bg-transparent focus:outline-none text-primary cursor-pointer"
-                                wrapperClassName="w-full"
-                                calendarClassName="dark-datepicker"
-                                popperStrategy="fixed"
-                              />
-                            </div>
+                              placeholder="Select Date"
+                              className="w-full px-3 py-2 rounded-lg border border-third/40 bg-secondary text-sm focus:outline-none focus:border-primary"
+                            />
                           </div>
                           <div className="space-y-1.5">
                             <label className="text-xs font-medium text-third">
@@ -1174,6 +1288,9 @@ export default function VehicleSpec({
                             </div>
                           </div>
                         </div>
+                        {scheduleError && (
+                          <p className="text-xs text-red-400">{scheduleError}</p>
+                        )}
                         <p className="text-xs text-third leading-relaxed">
                           Our inspector will confirm the exact slot based on
                           availability.
@@ -1202,11 +1319,9 @@ export default function VehicleSpec({
                   inspectionType === "video"
                     ? videoCallWithReportPrice
                     : reportOnlyPrice;
-                const gstAmount = Number(
-                  (baseInspectionAmount * 0.18).toFixed(2)
-                );
-                const selectedTotalPrice = Number(
-                  (baseInspectionAmount + gstAmount).toFixed(2)
+                const selectedTotalPrice = Math.max(
+                  0,
+                  baseInspectionAmount - discountAmount
                 );
 
                 return (
@@ -1267,12 +1382,11 @@ export default function VehicleSpec({
                         </span>
                       </div>
                       <div className="flex justify-between items-center text-sm py-3">
-                        <span className="text-third">18% GST Amount</span>
+                        <span className="text-third">Discount Amount</span>
                         <span className="font-semibold text-white">
-                          ₹{gstAmount.toLocaleString("en-IN", {
-                            minimumFractionDigits: 0,
-                            maximumFractionDigits: 2,
-                          })}
+                          {discountAmount > 0
+                            ? `-₹${discountAmount.toLocaleString("en-IN")}`
+                            : "₹0"}
                         </span>
                       </div>
                       <div className="flex justify-between items-center pt-4 text-base font-bold">
@@ -1284,6 +1398,83 @@ export default function VehicleSpec({
                           })}
                         </span>
                       </div>
+                    </div>
+
+                    {/* Have a promo code? */}
+                    <div className="px-1">
+                      {appliedCouponCode && !showPromoInput ? (
+                        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-400">
+                          <span className="flex items-center gap-1.5 font-medium">
+                            <Tag size={13} />
+                            <span>
+                              Code <strong className="font-mono">{appliedCouponCode}</strong> applied (-₹{discountAmount.toLocaleString("en-IN")})
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedCouponCode("");
+                              setDiscountAmount(0);
+                              setPromoCode("");
+                              setPromoError("");
+                            }}
+                            className="text-third hover:text-white cursor-pointer"
+                            aria-label="Remove promo code"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ) : !showPromoInput ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowPromoInput(true);
+                            setPromoError("");
+                          }}
+                          className="inline-flex items-center gap-1.5 text-sm text-blue-500 hover:text-blue-400 underline underline-offset-4 cursor-pointer transition-colors"
+                        >
+                          <Tag size={14} />
+                          <span>Have a promo code?</span>
+                        </button>
+                      ) : (
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              value={promoCode}
+                              onChange={(e) => {
+                                setPromoCode(e.target.value.toUpperCase());
+                                if (promoError) setPromoError("");
+                              }}
+                              placeholder="Enter promo code"
+                              className="flex-1 px-3 py-2 text-sm rounded-lg border border-third/40 bg-secondary text-white placeholder:text-third focus:outline-none focus:border-primary"
+                            />
+                            <button
+                              type="button"
+                              onClick={handleApplyPromo}
+                              disabled={!promoCode.trim() || isApplyingPromo}
+                              className="px-4 py-2 text-sm font-semibold rounded-lg bg-primary text-secondary hover:opacity-90 disabled:opacity-50 cursor-pointer transition-all"
+                            >
+                              {isApplyingPromo ? "Applying..." : "Apply"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setShowPromoInput(false);
+                                setPromoCode("");
+                                setPromoError("");
+                              }}
+                              className="p-2 text-third hover:text-white cursor-pointer"
+                              aria-label="Cancel promo code"
+                            >
+                              <X size={16} />
+                            </button>
+                          </div>
+                          {promoError && (
+                            <p className="text-xs text-red-400">{promoError}</p>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {/* Agree Text with Lock Icon */}

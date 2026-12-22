@@ -81,6 +81,7 @@ function Index({ seo, initialOverview = null, canonicalSlug = null }) {
   const { data: vehicleOverview } = useQuery({
     ...getVehicleOverviewQuery(id),
     initialData: initialOverview || undefined,
+    initialDataUpdatedAt: 0,
     enabled: !!id,
   });
 

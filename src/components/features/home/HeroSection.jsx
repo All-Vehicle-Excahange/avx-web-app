@@ -13,43 +13,33 @@ import "swiper/css/effect-fade";
 const slidesData = [
   {
     id: 1,
-    isDark: false,
-    line1: "Yahaan gaadiyaan",
-    line2: "milti hain,",
-    line3: "Verified wali!",
+    isDark: true,
+    line1: "WISH EK GAADI KI.",
+    line2: "CHOICES DHER",
+    line3: "SAARI!",
     highlightLine: 3,
     subtitle:
-      "Every car listing and consultant is verified. Explore with confidence.",
+      "Is Christmas, explore karo apni next pre-owned car. Hatchbacks, Sedans aur SUVs – find the one that feels right.",
   },
   {
     id: 2,
-    isDark: false,
-    line1: "Upar se chamakdaar,",
-    line2: "andar se bhi",
-    line3: "Damdaar?",
+    isDark: true,
+    line1: "YOUR FAVOURITE RIDE.",
+    line2: "AB AUR BHI",
+    line3: "BETTER DEAL!",
     highlightLine: 3,
     subtitle:
-      "Get your chosen car professionally inspected before you buy.",
+      "Selected pre-owned vehicles par paao up to 5–15% savings. Your year-end deal is waiting!",
   },
   {
     id: 3,
-    isDark: false,
-    line1: "Pasand aa gayi?",
-    line2: "Ab apni",
-    line3: "keemat lagao!",
+    isDark: true,
+    line1: "MAKE AN OFFER",
+    line2: "& GET YOUR",
+    line3: "GIFT!",
     highlightLine: 3,
     subtitle:
-      "Make your own offer and tell the seller what you're willing to pay.",
-  },
-  {
-    id: 4,
-    isDark: false,
-    line1: "Gaadi ki baat,",
-    line2: "seedhe seller",
-    line3: "ke saath!",
-    highlightLine: 2,
-    subtitle:
-      "Connect directly with sellers. Discuss your deal and pay zero buyer-side commission.",
+      "A little something extra is waiting for you this festive season.",
   },
 ];
 
@@ -80,20 +70,24 @@ export default function HeroSection() {
               {/* Responsive Hero Banner Image: Mobile (< sm) uses new-mobile-*.webp, Desktop (>= sm) uses new*.webp */}
               <div className="block sm:hidden w-full h-full relative">
                 <Image
-                  src={`/new-mobile-${slide.id}.webp`}
+                  src={`/images/christmas/banner-mobile${slide.id}.webp`}
                   fill
-                  className="w-full h-full object-cover object-top transition-opacity duration-1000"
+                  className="w-full h-full object-cover object-top"
                   alt={`Hero mobile background ${slide.id}`}
                   priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                 />
               </div>
               <div className="hidden sm:block w-full h-full relative">
                 <Image
-                  src={`/new${slide.id}.webp`}
+                  src={`/images/christmas/banner${slide.id}.webp`}
                   fill
-                  className="w-full h-full object-cover object-left-top transition-opacity duration-1000"
+                  className="w-full h-full object-cover object-left-top"
                   alt={`Hero background ${slide.id}`}
                   priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                 />
               </div>
             </SwiperSlide>
@@ -117,25 +111,25 @@ export default function HeroSection() {
               className="flex flex-col items-center text-center sm:items-start sm:text-left w-full max-w-[1400px] mx-auto px-2 sm:px-0 lg:px-4 mt-7 sm:mt-auto mb-auto py-4 lg:py-6 sm:[@media(max-height:780px)]:py-1.5 select-none animate-fade-in"
             >
               <h1
-                className={`text-[26px] sm:text-3xl md:text-4xl lg:text-[52px] xl:text-[62px] sm:[@media(max-height:780px)]:text-[36px] lg:[@media(max-height:780px)]:text-[42px] font-bold tracking-tight leading-[1.1] sm:[@media(max-height:780px)]:leading-[1.06] font-primary max-w-sm sm:max-w-3xl ${isDark ? "text-white" : "text-[#0f172a]"
+                className={`italic text-[26px] sm:text-3xl md:text-4xl lg:text-[52px] xl:text-[62px] sm:[@media(max-height:780px)]:text-[36px] lg:[@media(max-height:780px)]:text-[42px] font-bold tracking-tight leading-[1.1] sm:[@media(max-height:780px)]:leading-[1.06] font-primary max-w-sm sm:max-w-3xl ${isDark ? "text-[#FCF0DC]" : "text-[#0f172a]"
                   }`}
               >
-                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 1 ? "text-fourth" : ""}`}>
+                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 1 ? "bg-[linear-gradient(90deg,#E08B14_0%,#FFCE89_47%,#E08B14_93%)] bg-clip-text text-transparent" : ""}`}>
                   {currentSlide.line1}
                 </span>
                 <br />
-                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 2 ? "text-fourth" : ""}`}>
+                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 2 ? "bg-[linear-gradient(90deg,#E08B14_0%,#FFCE89_47%,#E08B14_93%)] bg-clip-text text-transparent" : ""}`}>
                   {currentSlide.line2}
                 </span>
                 <br />
-                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 3 ? "text-fourth" : ""}`}>
+                <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 3 ? "bg-[linear-gradient(90deg,#E08B14_0%,#FFCE89_47%,#E08B14_93%)] bg-clip-text text-transparent" : ""}`}>
                   {currentSlide.line3}
                 </span>
               </h1>
 
               <p
-                className={`mt-4 sm:mt-5 lg:mt-6 sm:[@media(max-height:780px)]:mt-3 sm:pl-4 sm:border-l-2 sm:border-fourth text-xs md:text-sm lg:text-base xl:text-[17px] sm:[@media(max-height:780px)]:text-[13px] font-medium max-w-xs sm:max-w-lg leading-relaxed sm:[@media(max-height:780px)]:leading-snug ${isDark
-                  ? "text-white/90"
+                className={`italic mt-4 sm:mt-5 lg:mt-6 sm:[@media(max-height:780px)]:mt-3 sm:pl-4 sm:border-l-2 sm:border-[#E08B14] text-xs md:text-sm lg:text-base xl:text-[17px] sm:[@media(max-height:780px)]:text-[13px] font-medium max-w-xs sm:max-w-lg leading-relaxed sm:[@media(max-height:780px)]:leading-snug ${isDark
+                  ? "text-[#FCF0DC]/90"
                   : "text-slate-800"
                   }`}
               >

@@ -95,6 +95,7 @@ export default function AdSenseAd({
       });
 
       try {
+        if (ins.offsetWidth <= 0) return;
         window.adsbygoogle = window.adsbygoogle || [];
         if (!pushedRef.current && !ins.getAttribute("data-adsbygoogle-status")) {
           window.adsbygoogle.push({});

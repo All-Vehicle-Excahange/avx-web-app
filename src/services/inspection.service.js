@@ -23,6 +23,7 @@ const ENDPOINT = {
   getInspectionPricForBuyer: "/tier/buyer/inspction-price",
   getInspectionRefundStatus: "/vehicle/inspection",
   payByWallet: "/vehicle/inspection/inspection-payments/pay-with-wallet",
+  generateInspectionCoupon: "/vehicle/inspection/coupon/generate",
 };
 
 export const getInspectionByVehicleId = async (vehicleId) => {
@@ -48,10 +49,12 @@ export const createInpection = async (vehicleId, data) => {
   }
 };
 
-export const complateInspectionPayment = async (requestId) => {
+export const complateInspectionPayment = async (requestId, couponCode) => {
   try {
     const res = await axiosInstance.post(
       `${ENDPOINT.complateInspectionPayment}/${requestId}`,
+      null,
+      couponCode ? { params: { couponCode } } : undefined
     );
     return handleResponse(res);
   } catch (error) {
@@ -223,10 +226,11 @@ export const getInspectionPriceAndCount = async (vehicleId) => {
   }
 };
 
-export const getInspectionPricForBuyer = async (vehicleId) => {
+export const getInspectionPricForBuyer = async (vehicleId, couponCode) => {
   try {
     const res = await axiosInstance.get(
       `${ENDPOINT.getInspectionPricForBuyer}/${vehicleId}`,
+      couponCode ? { params: { couponCode } } : undefined
     );
     return handleResponse(res);
   } catch (error) {
@@ -250,6 +254,15 @@ export const payByWallet = async (requestId) => {
     const res = await axiosInstance.post(
       `${ENDPOINT.payByWallet}/${requestId}`,
     );
+    return handleResponse(res);
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const generateInspectionCoupon = async () => {
+  try {
+    const res = await axiosInstance.post(ENDPOINT.generateInspectionCoupon);
     return handleResponse(res);
   } catch (error) {
     throw error;

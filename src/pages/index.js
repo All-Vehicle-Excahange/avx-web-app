@@ -5,6 +5,7 @@ import CategoriesSections from "@/components/features/home/CategoriesSections";
 import ConsultBanner from "@/components/features/home/ConsultBanner";
 import DownloadAppSection from "@/components/features/home/DownloadAppSection";
 import HeroSection from "@/components/features/home/HeroSection";
+import { ChristmasDealsSection } from "@/components/festivals/christmas";
 import RecentrlySold from "@/components/features/home/RecentrlySold";
 import SayHello from "@/components/features/home/SayHello";
 // import RecentlyVisitedSection from "@/components/features/home/RecentlyVisitedSection";
@@ -164,6 +165,7 @@ function Home() {
         />
       </Head>
       <HeroSection fullWidth />
+      <ChristmasDealsSection />
       {/* <RecentlyVisitedSection /> */}
 
       <Layout>
