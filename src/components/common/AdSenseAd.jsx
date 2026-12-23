@@ -167,19 +167,10 @@ export default function AdSenseAd({
     );
   }
 
-  const pendingClassName = /\bw-/.test(className)
-    ? `${className.replace(/\bmin-h-\S+/g, "").trim()} h-0 min-h-0 max-h-0 overflow-hidden opacity-0 pointer-events-none border-0 p-0 m-0`
-    : "relative w-full h-0 min-h-0 max-h-0 overflow-hidden opacity-0 pointer-events-none border-0 p-0 m-0";
-
   return (
     <div
-      className={
-        showAd
-          ? `relative max-w-full overflow-hidden z-0 ${className || "w-full"}`.trim()
-          : pendingClassName
-      }
-      style={showAd ? style : undefined}
-      aria-hidden={!showAd}
+      className={`relative max-w-full overflow-hidden z-0 ${className || "w-full"}`.trim()}
+      style={style}
       aria-label={showAd ? ariaLabel : undefined}
     >
       <ins
