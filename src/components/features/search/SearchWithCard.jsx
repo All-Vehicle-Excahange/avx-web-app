@@ -3744,14 +3744,16 @@ export default function SearchWithCard({
         </div>
       </main>
 
-      {/* Desktop-only AdSense rail — right side on extra large screens (1536px+); null when no ad / not eligible */}
-      <AdSenseAd
-        enabled={adsEnabled}
-        slot={process.env.NEXT_PUBLIC_ADSENSE_SEARCH_RAIL_SLOT}
-        format="vertical"
-        fullWidthResponsive={false}
-        className="hidden 2xl:block w-[160px] shrink-0 sticky top-[84px] self-start z-0 min-h-[600px]"
-      />
+      {/* Desktop-only AdSense rail — sits in the right gutter outside the content container on wide screens */}
+      <div className="hidden min-[1850px]:block absolute left-[calc(100%+16px)] top-0 bottom-0 w-[160px] z-0">
+        <AdSenseAd
+          enabled={adsEnabled}
+          slot={process.env.NEXT_PUBLIC_ADSENSE_SEARCH_RAIL_SLOT}
+          format="vertical"
+          fullWidthResponsive={false}
+          className="w-[160px] sticky top-[84px] min-h-[600px]"
+        />
+      </div>
 
       {/* MOBILE FILTER DRAWER */}
       <div
