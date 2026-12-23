@@ -54,7 +54,15 @@ function getLocationPart(data) {
 
 function getKind(data) {
   const type = String(data?.vehicleType || data?.bodyType || "").toUpperCase();
-  if (type.includes("TWO") || type === "BIKE") return "two-wheelers";
+  const sub = String(data?.vehicleSubType || "").toUpperCase();
+  if (
+    type.includes("TWO") ||
+    type === "BIKE" ||
+    /BIKE|SCOOTER/.test(sub) ||
+    sub === "CRUISER_AND_RETRO"
+  ) {
+    return "two-wheelers";
+  }
   return "cars";
 }
 

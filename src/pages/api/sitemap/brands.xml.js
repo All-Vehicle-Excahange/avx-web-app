@@ -1,3 +1,6 @@
+import { isOwnedBy, OWNERS } from "@/lib/seoHubOwnership";
+import { isListedHub } from "@/lib/seoHubAllowlist";
+import { vehicleKindOf } from "@/lib/vehicleKind";
 import { MAKER_NAME_MAPPING } from "@/data/makers";
 import { getSeoVehicles, getSeoVehicleCount } from "@/services/seo.service";
 
@@ -70,6 +73,8 @@ export default async function handler(req, res) {
     const added = new Set();
     function addUrl(locPath, priority = 0.8, changefreq = "daily") {
       if (!locPath || added.has(locPath)) return;
+      if (!isOwnedBy(OWNERS.BRANDS, locPath)) return;
+      if (!isListedHub(locPath, req)) return;
       added.add(locPath);
       xml += `  <url>\n`;
       xml += `    <loc>${BASE_URL}${escapeXml(locPath)}</loc>\n`;
@@ -79,18 +84,7 @@ export default async function handler(req, res) {
       xml += `  </url>\n`;
     }
 
-    const carBrands = Object.values(MAKER_NAME_MAPPING).map((b) => slugify(b));
-    const volumeBrands = carBrands.filter((s) => VOLUME_BRAND_SLUGS.has(s));
-
-    // National brand hubs (always) — "Used Hyundai Cars"
-    volumeBrands.forEach((b) => {
-      addUrl(`/search/buy-used-${b}-cars`, 0.9, "daily");
-    });
-    TWO_WHEELER_BRANDS.forEach((b) => {
-      addUrl(`/search/buy-used-${b}-two-wheelers`, 0.85, "daily");
-    });
-
-    // Inventory-backed brand × city / state (avoid empty thin GEO pages)
+    // Inventory-backed brand, brand × city, and brand × state (>= 1 active vehicle)
     const liveBrandCity = new Set();
     const liveBrandState = new Set();
     const liveBrands = new Set();
@@ -110,11 +104,7 @@ export default async function handler(req, res) {
           const stateSlug = slugify(
             vehicle.stateName || vehicle.address?.state || ""
           );
-          const kind = String(vehicle.vehicleType || "")
-            .toUpperCase()
-            .includes("TWO")
-            ? "two-wheelers"
-            : "cars";
+          const kind = vehicleKindOf(vehicle);
 
           liveBrands.add(`${brandSlug}|${kind}`);
           addUrl(`/search/buy-used-${brandSlug}-${kind}`, 0.9, "daily");

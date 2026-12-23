@@ -226,17 +226,19 @@ export default async function handler(req, res) {
         const stateSlug = slugify(
           vehicle.stateName || vehicle.address?.state || ""
         );
-        const kindSlug = String(vehicle.vehicleType || "")
-          .toUpperCase()
-          .includes("TWO")
-          ? "two-wheelers"
-          : "cars";
+        const subType = String(vehicle.vehicleSubType || "").toUpperCase();
+        const kindSlug =
+          String(vehicle.vehicleType || "").toUpperCase().includes("TWO") ||
+          /BIKE|SCOOTER/.test(subType) ||
+          subType === "CRUISER_AND_RETRO"
+            ? "two-wheelers"
+            : "cars";
 
         if (brandSlug) dynamicSlugs.add(`buy-used-${brandSlug}-${kindSlug}`);
         if (brandSlug && modelSlug) {
           dynamicSlugs.add(`buy-used-${brandSlug}-${modelSlug}-${kindSlug}`);
         }
-        if (citySlug) dynamicSlugs.add(`buy-used-cars-${citySlug}`);
+        if (citySlug) dynamicSlugs.add(`buy-used-${kindSlug}-${citySlug}`);
         if (brandSlug && citySlug) {
           dynamicSlugs.add(`buy-used-${brandSlug}-${kindSlug}-${citySlug}`);
         }

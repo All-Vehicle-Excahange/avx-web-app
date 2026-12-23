@@ -1,3 +1,6 @@
+import { isOwnedBy, OWNERS } from "@/lib/seoHubOwnership";
+import { isListedHub } from "@/lib/seoHubAllowlist";
+import { vehicleKindOf } from "@/lib/vehicleKind";
 import { getSeoVehicles, getSeoVehicleCount } from "@/services/seo.service";
 
 /**
@@ -68,6 +71,8 @@ export default async function handler(req, res) {
     const added = new Set();
     function addUrl(locPath, priority = 0.8, changefreq = "daily") {
       if (!locPath || added.has(locPath)) return;
+      if (!isOwnedBy(OWNERS.MODELS, locPath)) return;
+      if (!isListedHub(locPath, req)) return;
       added.add(locPath);
       xml += `  <url>\n`;
       xml += `    <loc>${BASE_URL}${escapeXml(locPath)}</loc>\n`;
@@ -77,12 +82,7 @@ export default async function handler(req, res) {
       xml += `  </url>\n`;
     }
 
-    // Curated national model hubs — "Used Hyundai Creta"
-    POPULAR_CAR_MODELS.forEach(({ brand, model }) => {
-      addUrl(`/search/buy-used-${brand}-${model}-cars`, 0.9, "daily");
-    });
-
-    // Live inventory: every brand+model (+ city/state when stock exists)
+    // Live inventory: every brand+model (+ city/state) with >= 1 active vehicle
     try {
       const total = await getSeoVehicleCount();
       const pageSize = 100;
@@ -100,11 +100,7 @@ export default async function handler(req, res) {
           const stateSlug = slugify(
             vehicle.stateName || vehicle.address?.state || ""
           );
-          const kind = String(vehicle.vehicleType || "")
-            .toUpperCase()
-            .includes("TWO")
-            ? "two-wheelers"
-            : "cars";
+          const kind = vehicleKindOf(vehicle);
 
           addUrl(
             `/search/buy-used-${brandSlug}-${modelSlug}-${kind}`,

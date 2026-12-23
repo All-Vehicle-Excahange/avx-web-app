@@ -45,9 +45,10 @@ export default function SeoInternalLinkHub({ vehicleOverview, vehicleSummary }) 
     ""
   );
 
-  const isTwoWheeler = String(vehicleOverview.vehicleType || "")
-    .toUpperCase()
-    .includes("TWO");
+  const isTwoWheeler =
+    String(vehicleOverview.vehicleType || "").toUpperCase().includes("TWO") ||
+    /BIKE|SCOOTER/.test(String(vehicleOverview.vehicleSubType || "").toUpperCase()) ||
+    String(vehicleOverview.vehicleSubType || "").toUpperCase() === "CRUISER_AND_RETRO";
   const kindSlug = isTwoWheeler ? "two-wheelers" : "cars";
   const kindLabel = isTwoWheeler ? "Two Wheelers" : "Cars";
 

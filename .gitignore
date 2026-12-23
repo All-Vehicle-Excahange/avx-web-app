@@ -50,3 +50,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# SEO skills (installed per-project via npx skills)
+/.agents/skills/
+/skills-lock.json
+/.cursor/mcp.json

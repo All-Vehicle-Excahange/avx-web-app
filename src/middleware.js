@@ -55,9 +55,12 @@ function buildVehicleSlug(v) {
   );
   const location =
     town && city && town !== city ? `${town}-${city}` : city || town || "";
-  const kind = (v.vehicleType || "").toUpperCase().includes("TWO")
-    ? "two-wheelers"
-    : "cars";
+  const sub = String(v.vehicleSubType || "").toUpperCase();
+  const isTwo =
+    String(v.vehicleType || "").toUpperCase().includes("TWO") ||
+    /BIKE|SCOOTER/.test(sub) ||
+    sub === "CRUISER_AND_RETRO";
+  const kind = isTwo ? "two-wheelers" : "cars";
 
   return `buy-used-${brand}-${model}-${year}-${kind}-${location}`
     .replace(/-+/g, "-")

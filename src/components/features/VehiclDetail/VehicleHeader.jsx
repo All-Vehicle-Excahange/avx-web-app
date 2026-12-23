@@ -62,9 +62,10 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
     return Math.round(((max - min) / max) * 100);
   })();
 
-  const isTwoWheeler = String(vehicle?.vehicleType || "")
-    .toUpperCase()
-    .includes("TWO");
+  const isTwoWheeler =
+    String(vehicle?.vehicleType || "").toUpperCase().includes("TWO") ||
+    /BIKE|SCOOTER/.test(String(vehicle?.vehicleSubType || "").toUpperCase()) ||
+    String(vehicle?.vehicleSubType || "").toUpperCase() === "CRUISER_AND_RETRO";
   const kindSlug = isTwoWheeler ? "two-wheelers" : "cars";
   const kindLabel = isTwoWheeler ? "Two Wheelers" : "Cars";
   const brandSlug = String(vehicle?.makerName || "")

@@ -1,3 +1,6 @@
+import { isOwnedBy, OWNERS } from "@/lib/seoHubOwnership";
+import { isListedHub } from "@/lib/seoHubAllowlist";
+import { vehicleKindOf } from "@/lib/vehicleKind";
 import fs from "fs";
 import path from "path";
 import { MAKER_NAME_MAPPING } from "@/data/makers";
@@ -135,6 +138,8 @@ export default async function handler(req, res) {
     const urlEntries = new Map();
 
     function addUrl(locPath, priority = 0.7, changefreq = "weekly") {
+      if (!isOwnedBy(OWNERS.GEO, locPath)) return;
+      if (!isListedHub(locPath, req)) return;
       if (!urlEntries.has(locPath)) {
         urlEntries.set(locPath, { priority, changefreq, image: null, imageTitle: "" });
         return;
@@ -153,149 +158,35 @@ export default async function handler(req, res) {
       entry.imageTitle = imageTitle || "";
     }
 
-    // 1. Brand-only URLs (hubs — stay indexable even if thin)
-    carBrands.forEach((b) => {
-      addUrl(`/search/buy-used-${b.slug}-cars`, 0.8, "daily");
-    });
-
-    // 2. Brand + City — only when allowlisted / stocked (crawl budget)
-    volumeCarBrands.forEach((b) => {
-      cities.forEach((city) => {
-        const slug = `buy-used-${b.slug}-cars-${city}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.7, "weekly");
-        }
-      });
-    });
-
-    // 3. Brand + State — allowlisted only
-    volumeCarBrands.forEach((b) => {
-      states.forEach((state) => {
-        const slug = `buy-used-${b.slug}-cars-${state}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.6, "weekly");
-        }
-      });
-    });
-
-    // 4. Two-wheeler brand hubs always; GEO only when allowlisted
-    const twoWheelerBrands = [
-      "hero",
-      "tvs",
-      "bajaj",
-      "royal-enfield",
-      "yamaha",
-      "ola",
-      "honda",
-      "suzuki",
-      "ktm",
-      "ather",
-    ];
-    twoWheelerBrands.forEach((b) => {
-      addUrl(`/search/buy-used-${b}-two-wheelers`, 0.8, "daily");
-      cities.forEach((city) => {
-        const slug = `buy-used-${b}-two-wheelers-${city}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.7, "weekly");
-        }
-      });
-      states.forEach((state) => {
-        const slug = `buy-used-${b}-two-wheelers-${state}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.6, "weekly");
-        }
-      });
-    });
-
-    cities.forEach((city) => {
-      const slug = `buy-used-two-wheelers-${city}`;
-      if (slugAllowed(slug)) {
-        addUrl(`/search/${slug}`, 0.75, "weekly");
-      }
-    });
-
-    // 5. Popular brand + model (+ city/state)
-    const popularCarModels = [
-      { brand: "hyundai", model: "grand-i10" },
-      { brand: "hyundai", model: "creta" },
-      { brand: "hyundai", model: "i20" },
-      { brand: "hyundai", model: "verna" },
-      { brand: "hyundai", model: "santro-xing" },
-      { brand: "maruti-suzuki", model: "swift" },
-      { brand: "maruti-suzuki", model: "baleno" },
-      { brand: "maruti-suzuki", model: "wagon-r" },
-      { brand: "maruti-suzuki", model: "brezza" },
-      { brand: "mahindra", model: "thar" },
-      { brand: "mahindra", model: "xuv700" },
-      { brand: "mahindra", model: "scorpio" },
-      { brand: "tata", model: "nexon" },
-      { brand: "tata", model: "punch" },
-      { brand: "tata", model: "harrier" },
-      { brand: "toyota", model: "fortuner" },
-      { brand: "toyota", model: "innova" },
-      { brand: "ford", model: "ecosport" },
-      { brand: "honda", model: "city" },
-      { brand: "honda", model: "amaze" },
-      { brand: "kia", model: "seltos" },
-      { brand: "kia", model: "sonet" },
-    ];
-
-    popularCarModels.forEach(({ brand, model }) => {
-      addUrl(`/search/buy-used-${brand}-${model}-cars`, 0.8, "daily");
-      cities.forEach((city) => {
-        const slug = `buy-used-${brand}-${model}-cars-${city}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.7, "weekly");
-        }
-      });
-      states.forEach((state) => {
-        const slug = `buy-used-${brand}-${model}-cars-${state}`;
-        if (slugAllowed(slug)) {
-          addUrl(`/search/${slug}`, 0.6, "weekly");
-        }
-      });
-    });
-
-    searchSuggestions.forEach((item) => {
-      if (item.link) {
-        addUrl(item.link, 0.7, "weekly");
-      }
-    });
-
-    // 6. Static category landings
-    const staticSeoUrls = [
+    // 1. National car category hubs (indexable without local stock).
+    // Two-wheeler hubs live in /api/sitemap/two-wheelers.xml.
+    // Price bands above 50 lakh and two-wheeler hubs are excluded here (noindex / other sitemap).
+    const nationalCarHubs = [
       "/search/buy-used-cars",
-      "/search/buy-used-two-wheelers",
       "/search/buy-used-suv-cars",
       "/search/buy-used-sedan-cars",
       "/search/buy-used-hatchback-cars",
-      "/search/buy-used-luxury-cars",
-      "/search/buy-used-electric-cars",
       "/search/buy-used-petrol-cars",
       "/search/buy-used-diesel-cars",
       "/search/buy-used-cng-cars",
+      "/search/buy-used-cars-under-2-lakhs",
       "/search/buy-used-cars-under-3-lakhs",
       "/search/buy-used-cars-under-5-lakhs",
       "/search/buy-used-cars-under-10-lakhs",
       "/search/buy-used-cars-under-15-lakhs",
-      "/search/buy-used-electric-two-wheelers",
-      "/search/buy-used-scooter-two-wheelers",
-      "/search/buy-used-sports-bikes-two-wheelers",
-      "/search/buy-used-two-wheelers-under-50k",
-      "/search/buy-used-two-wheelers-under-1-lakh",
-      "/search/buy-used-two-wheelers-under-2-lakh",
+      "/search/buy-used-cars-under-20-lakhs",
+      "/search/buy-used-cars-under-25-lakhs",
+      "/search/buy-used-cars-under-30-lakhs",
+      "/search/buy-used-cars-under-50-lakhs",
     ];
-    staticSeoUrls.forEach((url) => addUrl(url, 0.8, "daily"));
+    nationalCarHubs.forEach((url) => addUrl(url, 0.8, "daily"));
 
-    // 7. Live inventory + consultant places → GEO brand×city / model×city hubs
+    // 2. Live inventory → brand, model, city, state, brand×city, model×city (>= 1 active vehicle)
     const stockedCities = new Set();
     const stockedStates = new Set();
 
-    // GEO city/state: allowlisted when file present; else volume brands / two-wheelers only
-    const canEmitGeo = (slug, brandSlug, kind) => {
-      if (allowlist) return slugAllowed(slug);
-      return volumeBrandSlugs.has(brandSlug) || kind === "two-wheelers";
-    };
+    // Every live active vehicle (>= 1 listing) is eligible for GEO city/state hubs
+    const canEmitGeo = () => true;
 
     try {
       const consultationCount = await getSeoConsultationCount();
@@ -331,11 +222,7 @@ export default async function handler(req, res) {
             String(vehicle.cityName || vehicle.address?.city || "").split(",")[0]
           );
           const stateSlug = slugify(vehicle.stateName || vehicle.address?.state || "");
-          const kind = String(vehicle.vehicleType || "")
-            .toUpperCase()
-            .includes("TWO")
-            ? "two-wheelers"
-            : "cars";
+          const kind = vehicleKindOf(vehicle);
           if (!brandSlug) continue;
 
           if (citySlug) stockedCities.add(citySlug);

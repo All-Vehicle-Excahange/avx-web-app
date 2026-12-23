@@ -1,3 +1,6 @@
+import { isOwnedBy, OWNERS } from "@/lib/seoHubOwnership";
+import { isListedHub } from "@/lib/seoHubAllowlist";
+import { vehicleKindOf } from "@/lib/vehicleKind";
 import {
   loadSearchPageUrls,
   URLS_PER_SITEMAP,
@@ -49,11 +52,7 @@ async function buildLandingImageMap(neededPaths) {
         const citySlug = slugify(
           String(vehicle.cityName || vehicle.address?.city || "").split(",")[0]
         );
-        const kind = String(vehicle.vehicleType || "")
-          .toUpperCase()
-          .includes("TWO")
-          ? "two-wheelers"
-          : "cars";
+        const kind = vehicleKindOf(vehicle);
         if (!brandSlug) continue;
 
         const rawImg =
@@ -121,7 +120,10 @@ export default async function handler(req, res) {
       return;
     }
 
-    const allUrls = loadSearchPageUrls();
+    // Only leftovers that no other sitemap owns (no duplicate hub URLs)
+    const allUrls = loadSearchPageUrls().filter(
+      (u) => isOwnedBy(OWNERS.SEARCH_PAGES, u) && isListedHub(u, req)
+    );
     const start = (page - 1) * URLS_PER_SITEMAP;
     const slice = allUrls.slice(start, start + URLS_PER_SITEMAP);
     const now = new Date().toISOString();

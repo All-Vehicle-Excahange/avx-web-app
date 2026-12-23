@@ -113,9 +113,10 @@ function Index({
         name: "Verified Individual Owner",
       };
 
-  const isTwoWheeler = (vehicle.vehicleType || "")
-    .toUpperCase()
-    .includes("TWO");
+  const isTwoWheeler =
+    (vehicle.vehicleType || "").toUpperCase().includes("TWO") ||
+    /BIKE|SCOOTER/.test(String(vehicle.vehicleSubType || "").toUpperCase()) ||
+    String(vehicle.vehicleSubType || "").toUpperCase() === "CRUISER_AND_RETRO";
   const vehicleSchemaType = isTwoWheeler ? "Motorcycle" : "Car";
   const kindSlug = isTwoWheeler ? "two-wheelers" : "cars";
   const kindLabel = isTwoWheeler ? "Two Wheelers" : "Cars";
