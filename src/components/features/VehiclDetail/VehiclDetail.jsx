@@ -15,6 +15,10 @@ import VehicleCondition from "./VehicleCondition";
 
 // RIGHT
 import VehicleSummaryRight from "./VehicleSummaryRight";
+import Testimonials from "./Testimonials";
+import SimulerVehicle from "./SimulerVehicle";
+import ReletedConsualt from "./ReletedConsualt";
+import SpecialOffer from "./SpecialOffer";
 import AdSenseAd from "@/components/common/AdSenseAd";
 import { isVehicleDetailAdEligible } from "@/lib/adsenseEligibility";
 import Navbar from "@/components/layout/Navbar";
@@ -35,11 +39,6 @@ import { event } from "@/lib/fpixel";
 import { trackViewVehicle } from "@/lib/gtag";
 import { trackVehicleDetailViewed } from "@/lib/amplitude";
 
-// Below-the-fold sections & modals lazy-loaded to keep VDP LCP fast
-const Testimonials = dynamic(() => import("./Testimonials"), { ssr: false });
-const SimulerVehicle = dynamic(() => import("./SimulerVehicle"), { ssr: false });
-const ReletedConsualt = dynamic(() => import("./ReletedConsualt"), { ssr: false });
-const SpecialOffer = dynamic(() => import("./SpecialOffer"), { ssr: false });
 const InspectionTrackingModal = dynamic(
   () => import("@/components/features/user/InspectionTrackingModal"),
   { ssr: false },
