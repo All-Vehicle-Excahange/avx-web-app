@@ -36,19 +36,24 @@ export default function VehicleToolsHubPage() {
   return (
     <>
       <Head>
-        <title>Vehicle Tools — RC Check, Online Challan, Insurance & More | Reecomm</title>
+        <title>Free Vehicle Tools — RC, Challan &amp; Valuation | Reecomm</title>
         <meta
           name="description"
-          content="Free vehicle tools on Reecomm: check RC online, online challan for car and bike, finance hypothecation, insurance validity, and PUC fitness status."
+          content="Free vehicle tools on Reecomm: check RC online, e-challan for car and bike, used car valuation, finance hypothecation, insurance, and PUC status."
         />
         <link
           rel="canonical"
           href="https://www.reecomm.com/vehicle-tools"
         />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Reecomm" />
         <meta
           property="og:title"
-          content="Vehicle Tools — RC Check & Online Challan | Reecomm"
+          content="Free Vehicle Tools — RC, Challan & Valuation | Reecomm"
+        />
+        <meta
+          property="og:description"
+          content="Free vehicle tools on Reecomm: check RC online, e-challan for car and bike, used car valuation, finance hypothecation, insurance, and PUC status."
         />
         <meta
           property="og:url"
@@ -57,6 +62,15 @@ export default function VehicleToolsHubPage() {
         <meta
           property="og:image"
           content="https://www.reecomm.com/logo/logo1.webp"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Free Vehicle Tools — RC, Challan & Valuation | Reecomm"
+        />
+        <meta
+          name="twitter:description"
+          content="Free vehicle tools on Reecomm: check RC online, e-challan for car and bike, used car valuation, finance hypothecation, insurance, and PUC status."
         />
       </Head>
 

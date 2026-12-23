@@ -20,16 +20,16 @@ function index() {
   return (
     <>
       <Head>
-        <title>How Reecomm Works | Verified Used Vehicle Consultants & Buyer Protection in India</title>
+        <title>How Reecomm Works — Inspections &amp; Verified Dealers</title>
         <meta
           name="description"
-          content="Reecomm connects buyers with verified used vehicle consultants through independent inspections, transparent storefronts, and platform-backed accountability. Buy with confidence. Grow your business."
+          content="See how Reecomm connects buyers with verified used car and bike dealers through 200-point inspections, transparent storefronts, and accountability."
         />
         <link key="canonical" rel="canonical" href="https://www.reecomm.com/reecomm-works" />
 
         {/* Open Graph / Social Meta Tags */}
-        <meta property="og:title" content="How Reecomm Works | Verified Used Vehicle Platform India" />
-        <meta property="og:description" content="Reecomm is built on verification, not just listings. Discover how we connect buyers and consultants through inspections, accountability, and trust." />
+        <meta property="og:title" content="How Reecomm Works — Inspections & Verified Dealers" />
+        <meta property="og:description" content="See how Reecomm connects buyers with verified used car and bike dealers through 200-point inspections, transparent storefronts, and accountability." />
         <meta property="og:image" content="https://www.reecomm.com/assets/og-how-it-works.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -38,7 +38,7 @@ function index() {
         <meta property="og:site_name" content="Reecomm" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="How Reecomm Works | Verified Used Vehicle Platform India" />
+        <meta name="twitter:title" content="How Reecomm Works — Inspections & Verified Dealers" />
         <meta name="twitter:description" content="Buy used vehicles with confidence. Grow your consultant business. See how Reecomm's verification and inspection process works." />
         <meta name="twitter:image" content="https://www.reecomm.com/assets/og-how-it-works.jpg" />
 

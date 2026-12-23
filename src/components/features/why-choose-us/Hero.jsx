@@ -23,13 +23,7 @@ export default function AvxHero() {
           {/* ================= LEFT ================= */}
 
           <div className="max-w-xl">
-            <p className="text-sm tracking-[0.4em] uppercase text-third font-semibold mb-6">
-              Reecomm Marketplace
-            </p>
-
-
-
-            <h2
+            <h1
               className="
               text-4xl sm:text-5xl xl:text-5xl
               font-semibold
@@ -38,10 +32,13 @@ export default function AvxHero() {
               font-[Montserrat]
             "
             >
+              <span className="block text-sm tracking-[0.4em] uppercase text-third font-semibold mb-6 font-secondary">
+                Reecomm Marketplace
+              </span>
               A Structured Marketplace
               <br />
-              <span className="text-fourth/80">  for Serious Vehicle Buyers</span>
-            </h2>
+              <span className="text-fourth/80"> for Serious Vehicle Buyers</span>
+            </h1>
 
             <p className="mt-6 text-[16px] leading-relaxed text-third max-w-lg">
               Reecomm is built for clarity, accountability, and performance

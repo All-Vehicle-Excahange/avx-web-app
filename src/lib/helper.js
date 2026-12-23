@@ -121,19 +121,70 @@ export const generateDynamicPageTitle = (vehicle) => {
     .trim();
 
   const locationPart = city ? ` in ${city}` : "";
-  return `Used ${baseName}${locationPart} | Reecomm`;
+  return `Used ${baseName} for Sale${locationPart} | Reecomm`;
 };
+
+function normalizeVariantCase(text) {
+  const keepUpper = new Set([
+    "AT",
+    "MT",
+    "AMT",
+    "CVT",
+    "DCT",
+    "DSG",
+    "CNG",
+    "LPG",
+    "EV",
+    "ABS",
+    "AWD",
+    "FWD",
+    "RWD",
+    "BS6",
+    "BS4",
+    "VDI",
+    "ZDI",
+    "LDI",
+    "VXI",
+    "ZXI",
+    "LXI",
+    "SX",
+    "SXO",
+    "EX",
+    "VX",
+    "ZX",
+    "RX",
+    "GT",
+    "RS",
+    "SUV",
+  ]);
+  return String(text || "")
+    .split(/\s+/)
+    .map((word) => {
+      const upper = word.toUpperCase();
+      if (keepUpper.has(upper)) return upper;
+      if (/^\d+X\d+$/i.test(word)) return word.toLowerCase();
+      if (/^[A-Z]{2,}$/.test(word)) {
+        return word.charAt(0) + word.slice(1).toLowerCase();
+      }
+      return word;
+    })
+    .join(" ");
+}
 
 export const generateDynamicMetaDescription = (vehicle, summary = {}) => {
   if (!vehicle) {
-    return "Reecomm | Buy verified used vehicles. View detailed specs, photos, price, and contact information.";
+    return "Buy verified used cars and bikes on Reecomm. View detailed specs, photos, price, and inspection report.";
   }
 
   const year = vehicle.yearOfMfg || "";
   const make = vehicle.makerName || vehicle.makeName || "";
   const model = vehicle.modelName || "";
-  const variant = vehicle.variantName || "";
+  const variant = normalizeVariantCase(vehicle.variantName || "");
   const fuel = vehicle.fuelType || "";
+  const shortName = collapseDuplicateFuelToken(
+    [year, make, model].filter(Boolean).join(" "),
+    fuel
+  );
   const baseName = collapseDuplicateFuelToken(
     [year, make, model, variant].filter(Boolean).join(" "),
     fuel
@@ -193,10 +244,26 @@ export const generateDynamicMetaDescription = (vehicle, summary = {}) => {
     .filter(Boolean)
     .join(", ");
   const locationText = city ? ` in ${city}` : "";
-  const priceText = formattedPrice ? ` for ${formattedPrice}` : "";
-  const sellerText = sellerName ? `. Listed by ${sellerName}` : "";
+  const priceText = formattedPrice ? ` for ₹${formattedPrice.replace(/^₹/, "")}` : "";
+  const compactSpecs = [
+    km,
+    nameHasFuel ? "" : fuel ? fuel.toLowerCase() : "",
+    transmission ? transmission.toLowerCase() : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
-  let description = `Reecomm | Buy certified used ${baseName}${locationText}${priceText} — second hand. ${specsList ? `${specsList}. ` : ""}${rating} with verified report${sellerText}. Inquire on Reecomm.`;
+  const lead = `Buy used ${baseName}${locationText}${priceText}.`;
+  const shortLead = `Buy used ${shortName}${locationText}${priceText}.`;
+  const tail = "Inspection report on Reecomm.";
+  let description = compactSpecs
+    ? `${lead} ${compactSpecs}. ${tail}`
+    : `${lead} ${tail}`;
+  if (description.length > 155) {
+    description = compactSpecs
+      ? `${shortLead} ${compactSpecs}. ${tail}`
+      : `${shortLead} ${tail}`;
+  }
   if (description.length > 160) {
     description = `${description.slice(0, 157).trim()}...`;
   }

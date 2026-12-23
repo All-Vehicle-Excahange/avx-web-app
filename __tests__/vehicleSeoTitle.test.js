@@ -12,7 +12,7 @@ describe("vehicle SEO title / description fuel dedupe", () => {
       fuelType: "DIESEL",
       cityName: "Palanpur",
     });
-    expect(title).toBe("Used 2016 Hyundai Creta SX 1.6 DIESEL in Palanpur | Reecomm");
+    expect(title).toBe("Used 2016 Hyundai Creta SX 1.6 DIESEL for Sale in Palanpur | Reecomm");
     expect(title.match(/DIESEL/gi) || []).toHaveLength(1);
   });
 

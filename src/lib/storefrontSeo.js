@@ -182,7 +182,7 @@ export function buildStorefrontSeo({
       : "";
 
   const stockBit =
-    availableVehicles > 0 ? ` Browse ${availableVehicles}+ verified listings.` : "";
+    availableVehicles > 0 ? ` ${availableVehicles}+ verified listings.` : "";
 
   const description = location
     ? `${primary} on Reecomm — second hand used ${vw} auto consultant in ${location}.${stockBit} Compare photos, prices, and reviews, then inquire securely.${priceBit}${altBit}`

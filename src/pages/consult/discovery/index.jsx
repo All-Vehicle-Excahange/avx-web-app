@@ -55,7 +55,7 @@ function SearchContent({
     }
 
     if (!serviceParam && !location) {
-      return "Auto Consultants on Reecomm";
+      return "Verified Auto Consultants & Used Car Dealers | Reecomm";
     }
 
     let title = `${serviceText}Expert Car Consultants`;
@@ -68,7 +68,7 @@ function SearchContent({
   const dynamicTitle = getDynamicTitle();
   const dynamicDescription =
     !serviceParam && !location
-      ? "Browse verified auto consultants on Reecomm — digital storefronts, used cars and bikes, and secure inquiries across India."
+      ? "Find verified auto consultants and used car dealers in India on Reecomm. Browse digital storefronts, inspected used cars and bikes, and inquire directly."
       : `Find the best ${serviceParam || "expert car consultants"}${location ? ` in ${location}` : ""} on Reecomm. Personalized and expert assistance with verified listings.`;
 
   return (
@@ -80,6 +80,15 @@ function SearchContent({
           rel="canonical"
           href="https://www.reecomm.com/consult/discovery"
         />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Reecomm" />
+        <meta property="og:url" content="https://www.reecomm.com/consult/discovery" />
+        <meta property="og:title" content={dynamicTitle} />
+        <meta property="og:description" content={dynamicDescription} />
+        <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={dynamicTitle} />
+        <meta name="twitter:description" content={dynamicDescription} />
       </Head>
       <SearchWithHeader
         activeFilters={activeFilters}

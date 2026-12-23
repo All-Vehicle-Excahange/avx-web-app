@@ -13,11 +13,30 @@ import Footer from "@/components/layout/Footer";
 import FooterLink from "@/components/layout/FooterLink";
 import Layout from "@/components/layout/Layout";
 import Navbar from "@/components/layout/Navbar";
+import Head from "next/head";
 import React from "react";
 
 function index() {
   return (
     <>
+      <Head>
+        <title>Safe Used Car Buying — Verified Sellers | Reecomm</title>
+        <meta
+          name="description"
+          content="How Reecomm keeps used car and bike buying safe: seller verification, inspection reports, fraud prevention, dispute reporting, and data privacy."
+        />
+        <meta property="og:url" content="https://www.reecomm.com/safety-transparency" />
+        <meta property="og:title" content="Safe Used Car Buying — Verified Sellers | Reecomm" />
+        <meta
+          property="og:description"
+          content="Seller verification, inspection reports, fraud prevention, and dispute reporting that make buying used cars and bikes on Reecomm safer."
+        />
+        <meta name="twitter:title" content="Safe Used Car Buying — Verified Sellers | Reecomm" />
+        <meta
+          name="twitter:description"
+          content="Seller verification, inspection reports, fraud prevention, and dispute reporting that make buying used cars and bikes on Reecomm safer."
+        />
+      </Head>
       <Navbar />
 
       <SafetyHero />

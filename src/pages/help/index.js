@@ -14,12 +14,27 @@ function index() {
   return (
     <>
       <Head>
-        <title>Help Center | Reecomm</title>
+        <title>Reecomm Help Center — Used Car &amp; Dealer Support</title>
         <meta
           name="description"
-          content="Get help with Reecomm – solutions for vehicle inspections, consultant earnings, and business growth tools."
+          content="Get help with buying or selling used cars and bikes on Reecomm, 200-point vehicle inspections, dealer storefronts, and account support."
         />
         <link rel="canonical" href="https://www.reecomm.com/help" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Reecomm" />
+        <meta property="og:url" content="https://www.reecomm.com/help" />
+        <meta property="og:title" content="Reecomm Help Center — Used Car & Dealer Support" />
+        <meta
+          property="og:description"
+          content="Get help with buying or selling used cars and bikes on Reecomm, 200-point vehicle inspections, dealer storefronts, and account support."
+        />
+        <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Reecomm Help Center — Used Car & Dealer Support" />
+        <meta
+          name="twitter:description"
+          content="Get help with buying or selling used cars and bikes on Reecomm, 200-point vehicle inspections, dealer storefronts, and account support."
+        />
       </Head>
       <Navbar />
       <HelpHero />

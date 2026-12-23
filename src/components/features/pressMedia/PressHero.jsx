@@ -59,13 +59,16 @@ export default function PressHero() {
               </span>
             </div>
 
-            {/* H1 Heading */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-primary leading-[1.15] mb-3 font-[Montserrat]">
+            {/* H1 Heading (query-aligned); slogan kept as visual subtitle */}
+            <h1 className="text-sm sm:text-base uppercase tracking-[0.25em] font-semibold text-third mb-3 font-[Montserrat]">
+              Reecomm Press &amp; Media
+            </h1>
+            <p className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-primary leading-[1.15] mb-3 font-[Montserrat]">
               The stories shaping the future of{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">
                 vehicle commerce.
               </span>
-            </h1>
+            </p>
 
             {/* Description */}
             <p className="text-sm sm:text-base text-third leading-relaxed font-normal max-w-xl mb-5">

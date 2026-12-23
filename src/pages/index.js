@@ -34,14 +34,14 @@ function Home() {
   return (
     <>
       <Head>
-        <title>Reecomm — Used Cars & Bikes in Gujarat | Buy & Sell</title>
+        <title>Buy Used Cars &amp; Bikes in India | Reecomm</title>
         <meta
           name="description"
-          content="Buy and sell used cars and bikes in Gujarat on Reecomm. Compare verified consultant listings in Ahmedabad, Palanpur, Surat and more — with photos, prices, and optional 200-point inspections."
+          content="Buy & sell used cars and used bikes in India on Reecomm. Compare verified dealer listings with photos, prices, and 200-point inspections."
         />
         <meta
           name="keywords"
-          content="Reecomm, used cars Gujarat, used bikes Ahmedabad, second hand cars Ahmedabad, used cars Palanpur, sell used cars, auto consultant, buy used cars Gujarat"
+          content="Reecomm, used cars India, used bikes India, buy used cars, sell used cars, verified auto consultants"
         />
         <link rel="canonical" href="https://www.reecomm.com/" />
 
@@ -50,11 +50,11 @@ function Home() {
         <meta property="og:url" content="https://www.reecomm.com/" />
         <meta
           property="og:title"
-          content="Reecomm — Used Cars & Bikes in Gujarat | Buy & Sell"
+          content="Buy Used Cars & Bikes in India | Reecomm"
         />
         <meta
           property="og:description"
-          content="Buy and sell used cars and bikes in Gujarat on Reecomm. Compare verified consultant listings with photos, prices, and optional 200-point inspections."
+          content="Buy & sell used cars and used bikes in India on Reecomm. Compare verified dealer listings with photos, prices, and 200-point inspections."
         />
         <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
         <meta property="og:image:type" content="image/webp" />
@@ -64,11 +64,11 @@ function Home() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Reecomm — Used Cars & Bikes in Gujarat | Buy & Sell"
+          content="Buy Used Cars & Bikes in India | Reecomm"
         />
         <meta
           name="twitter:description"
-          content="Buy and sell used cars and bikes in Gujarat on Reecomm. Compare verified consultant listings with photos, prices, and optional 200-point inspections."
+          content="Buy & sell used cars and used bikes in India on Reecomm. Compare verified dealer listings with photos, prices, and 200-point inspections."
         />
         <meta name="twitter:image" content="https://www.reecomm.com/logo/logo1.webp" />
 

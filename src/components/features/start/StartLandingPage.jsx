@@ -134,14 +134,17 @@ export default function StartLandingPage() {
       <main className="container pb-16 relative z-10">
         {/* HERO TITLE & SUBTITLE */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <motion.h1
+          <h1 className="text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold text-third mb-3">
+            Buy &amp; Sell Used Cars or Become a Dealer
+          </h1>
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold font-primary tracking-tight text-primary leading-tight"
           >
             What would you like to do today?
-          </motion.h1>
+          </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

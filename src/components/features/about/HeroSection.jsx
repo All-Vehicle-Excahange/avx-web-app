@@ -13,7 +13,7 @@ export default function HeroSection() {
               About Reecomm
             </p>
 
-            <h2
+            <h1
               className="
                 text-3xl sm:text-4xl lg:text-5xl
                 font-semibold
@@ -22,10 +22,11 @@ export default function HeroSection() {
                 font-[Montserrat]
               "
             >
+              <span className="sr-only">About Reecomm: </span>
               We didn&apos;t build
               <br />
               <span className="text-fourth/80">another listing site.</span>
-            </h2>
+            </h1>
 
             <p className="mt-5 sm:mt-8 text-base sm:text-lg text-third max-w-xl leading-relaxed">
               The used vehicle market in India is one of the largest in the

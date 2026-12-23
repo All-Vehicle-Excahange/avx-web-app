@@ -20,10 +20,10 @@ function index() {
   return (
     <>
       <Head>
-        <title>Reecomm Inspection Process — Standardized Used Vehicle Evaluations</title>
+        <title>200-Point Used Vehicle Inspection Process | Reecomm</title>
         <meta
           name="description"
-          content="Explore Reecomm's transparent and structured inspection process. Certified inspectors run multi-point checks on engine, body panels, tyres, and OBD diagnostics."
+          content="Explore Reecomm's 200-point used car and bike inspection process. Certified inspectors check engine, body panels, tyres, and OBD diagnostics."
         />
         <meta
           name="keywords"
@@ -32,11 +32,11 @@ function index() {
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://reecomm.com/inspection-process" />
-        <meta property="og:title" content="Reecomm Inspection Process — Standardized Used Vehicle Evaluations" />
+        <meta property="og:url" content="https://www.reecomm.com/inspection-process" />
+        <meta property="og:title" content="200-Point Used Vehicle Inspection Process | Reecomm" />
         <meta
           property="og:description"
-          content="Every Reecomm vehicle inspection runs through a strict, transparent multi-point evaluation by independent certified inspectors. Read the full review protocols and what is covered."
+          content="Explore Reecomm's 200-point used car and bike inspection process. Certified inspectors check engine, body panels, tyres, and OBD diagnostics."
         />
         <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
         <meta
@@ -47,7 +47,7 @@ function index() {
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@reecomm" />
-        <meta name="twitter:title" content="Reecomm Inspection Process — Standardized Used Vehicle Evaluations" />
+        <meta name="twitter:title" content="200-Point Used Vehicle Inspection Process | Reecomm" />
         <meta
           name="twitter:description"
           content="No guesswork, no bias. Learn about our structured on-site inspection protocol that evaluates engine, powertrain, body panels, mechanics, and modifications."

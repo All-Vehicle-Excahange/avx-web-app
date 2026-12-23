@@ -446,7 +446,8 @@ async function fetchSearchPromoBanners(apiUrl, clientType) {
 }
 
 async function fetchLandingListings(apiUrl, filterPath, body, clientType, sortParams = {}) {
-  let url = `${apiUrl}/vehicle/filter/${filterPath}?pageNo=1&size=10`;
+  const size = sortParams?.size || 10;
+  let url = `${apiUrl}/vehicle/filter/${filterPath}?pageNo=1&size=${size}`;
   if (sortParams?.sortBy) {
     url += `&sortBy=${encodeURIComponent(sortParams.sortBy)}&direction=${encodeURIComponent(sortParams.direction || "desc")}`;
   }
@@ -1026,6 +1027,7 @@ export async function getServerSideProps(context) {
   // related rails — never used for title / intro / FAQ / ItemList counts.
   let totalCount = 0;
   let initialVehicles = [];
+  let inventoryMinPrice = null;
   let seoPlaceName = initialFilters.cityName || initialFilters.location || "";
   try {
     const isTwo = vehicleTypeParam === "two-wheelers";
@@ -1052,6 +1054,12 @@ export async function getServerSideProps(context) {
     if (transmissionFilter) {
       body.transmissionTypes = [String(transmissionFilter).toUpperCase()];
     }
+    if (bodyTypeFilter) {
+      body.vehicleSubTypes = String(bodyTypeFilter)
+        .split(",")
+        .map((b) => b.trim().toUpperCase())
+        .filter(Boolean);
+    }
     if (budgetFilter) {
       const [minLakh, maxLakh] = budgetFilter.split("-").map(Number);
       if (!Number.isNaN(minLakh) && minLakh > 0) {
@@ -1070,9 +1078,20 @@ export async function getServerSideProps(context) {
     }
 
     const sortParams = query?.sortBy ? { sortBy: query.sortBy, direction: query.direction } : {};
-    const listed = await fetchLandingListings(apiUrl, filterPath, body, clientType, sortParams);
+    const [listed, cheapest] = await Promise.all([
+      fetchLandingListings(apiUrl, filterPath, body, clientType, sortParams),
+      fetchLandingListings(apiUrl, filterPath, body, clientType, {
+        sortBy: "price",
+        direction: "asc",
+        size: 1,
+      }).catch(() => ({ initialVehicles: [] })),
+    ]);
     totalCount = listed.totalCount;
     initialVehicles = listed.initialVehicles;
+    const cheapestPrice = Number(cheapest?.initialVehicles?.[0]?.price);
+    if (Number.isFinite(cheapestPrice) && cheapestPrice > 0) {
+      inventoryMinPrice = cheapestPrice;
+    }
 
     // Do NOT replace SEO inventory with state-widened listings when the city
     // is empty. SearchWithCard still shows similar/related rails for UX.
@@ -1082,10 +1101,15 @@ export async function getServerSideProps(context) {
 
   const vehicleWord =
     initialFilters.vehicleType === "two-wheelers" ? "Two Wheelers" : "Cars";
-  const typePart =
-    fuelTypeFilter || transmissionFilter
-      ? `${fuelTypeFilter || transmissionFilter} `
-      : "";
+  const formattedBodyType = bodyTypeFilter
+    ? String(bodyTypeFilter)
+        .split(",")[0]
+        .trim()
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+    : "";
+  const typePart = [fuelTypeFilter, transmissionFilter, formattedBodyType]
+    .filter(Boolean)
+    .join(" ");
 
   const isHub =
     !details &&
@@ -1112,7 +1136,8 @@ export async function getServerSideProps(context) {
   const prices = (initialVehicles || [])
     .map((v) => Number(v?.price))
     .filter((n) => Number.isFinite(n) && n > 0);
-  const minPrice = prices.length ? Math.min(...prices) : null;
+  const minPrice =
+    inventoryMinPrice ?? (prices.length ? Math.min(...prices) : null);
 
   const seoBuilt = buildSearchLandingSeo({
     brand: brandName,

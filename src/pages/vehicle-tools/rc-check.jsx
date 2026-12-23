@@ -407,8 +407,8 @@ Hypothecation: ${rcData.finance.financier_name}`;
     <VehicleToolLayout
       activeToolId="rc-check"
       title="RC Check Online"
-      metaTitle="Check RC Online Free — Vehicle Registration, Owner, RTO & Insurance | Reecomm"
-      metaDescription="Check vehicle RC online for cars and bikes across Indian RTOs. Verify owner name, registration date, fitness, specs, insurance validity and hypothecation instantly on Reecomm."
+      metaTitle="RC Check Online Free — Vehicle RC Details | Reecomm"
+      metaDescription="Do an RC check online free by vehicle number on Reecomm. Verify car and bike RC details, owner name, RTO status, registration date, and expiry."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/rc-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
@@ -445,8 +445,8 @@ Hypothecation: ${rcData.finance.financier_name}`;
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check RC Online From <br className="hidden sm:inline" />
-                Vehicle Registration No.
+                RC Check Online Free — <br className="hidden sm:inline" />
+                Vehicle RC Details
               </h1>
 
               {/* Accent Underline */}

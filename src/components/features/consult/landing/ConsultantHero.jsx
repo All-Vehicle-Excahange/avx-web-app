@@ -158,14 +158,14 @@ export default function ConsultantHeroSection() {
             <span className="inline-block text-sm tracking-[0.4em] uppercase text-third font-semibold">
               Consultant Program
             </span>
-            <div className="space-y-3">
-              <h1 className=" text-3xl sm:text-4xl lg:text-5xl text-primary font-semibold leading-[1.05]">
-                Digitilize Your Vehicle Business in Under
-              </h1>
-              <h1 className="font-[Montserrat] text-3xl sm:text-4xl lg:text-5xl text-fourth/80 font-semibold leading-[1.05]">
-                10 Minutes.
-              </h1>
-            </div>
+            <h1 className="flex flex-col gap-3 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.05]">
+              <span className="text-primary">
+                Become an Auto Consultant.
+              </span>{" "}
+              <span className="font-[Montserrat] text-fourth/80">
+                Digitize Your Dealership in 10 Minutes.
+              </span>
+            </h1>
             <p className="text-[15px] text-third leading-relaxed max-w-lg">
               No developers. No designers. No marketing team to hire. Set up
               your storefront, list your inventory, and start looking

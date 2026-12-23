@@ -505,8 +505,8 @@ export default function UsedVehicleValuationPage() {
     <VehicleToolLayout
       activeToolId="valuation"
       title="Used Vehicle Valuation"
-      metaTitle="Used Car & Bike Valuation Online — Estimate Resale Price | Reecomm"
-      metaDescription="Check the fair market resale value of your used car online by registration number and kilometres driven on Reecomm."
+      metaTitle="Car Valuation Online Free — Resale Value | Reecomm"
+      metaDescription="Check car and bike valuation online for free on Reecomm. Estimate used car resale value and fair market price by make, model, year, and kilometres."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/used-vehicle-valuation"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
@@ -539,8 +539,8 @@ export default function UsedVehicleValuationPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check Used Vehicle <br className="hidden sm:inline" />
-                Valuation Online
+                Car Valuation Online — <br className="hidden sm:inline" />
+                Free Resale Value Calculator
               </h1>
 
               <div className="w-20 h-1 bg-gradient-to-r from-fourth to-fourth/30 rounded-full my-4" />

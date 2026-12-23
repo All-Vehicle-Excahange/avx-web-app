@@ -38,12 +38,12 @@ export default function MarketplaceModel() {
               Marketplace Transparency
             </span>
 
-            <h2 className="text-[34px] sm:text-[42px] md:text-[50px] font-bold leading-[1.08] text-primary mt-4">
+            <h1 className="text-[34px] sm:text-[42px] md:text-[50px] font-bold leading-[1.08] text-primary mt-4">
               Reecomm{" "}
               <span className="bg-linear-to-r text-fourth/80 bg-clip-text">
                 Marketplace Model
               </span>
-            </h2>
+            </h1>
 
             <p className="mt-5 text-third text-[15px] leading-relaxed">
               Reecomm is a discovery and interaction platform. Vehicle pricing,

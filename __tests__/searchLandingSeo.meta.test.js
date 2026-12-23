@@ -102,8 +102,8 @@ describe("buildSearchLandingSeo brand-only and hub", () => {
 });
 
 describe("index and city notes", () => {
-  test("MIN_INDEXABLE_LISTINGS is 3", () => {
-    expect(MIN_INDEXABLE_LISTINGS).toBe(3);
+  test("MIN_INDEXABLE_LISTINGS is 1", () => {
+    expect(MIN_INDEXABLE_LISTINGS).toBe(1);
   });
 
   test("Ahmedabad notes are distinct from Palanpur", () => {
@@ -230,15 +230,15 @@ describe("place-landing noindex (geo-honest hubs)", () => {
     ).toBe(true);
   });
 
-  test("noindexes thin 1–2 car city×brand pages", () => {
+  test("indexes city×brand pages with at least 1 car", () => {
     expect(
       shouldNoindexPlaceLanding({
         isHub: false,
-        totalCount: 2,
+        totalCount: 1,
         hasPlaceIntent: true,
         hasBrandOrModelIntent: true,
       })
-    ).toBe(true);
+    ).toBe(false);
   });
 
   test("national hub stays indexable even when not place intent", () => {

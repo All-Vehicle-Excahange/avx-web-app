@@ -33,24 +33,24 @@ function BecomeConsultantPage() {
   return (
     <>
       <Head>
-        <title>Become a Consultant on Reecomm</title>
+        <title>Become an Auto Consultant — Dealer Storefront | Reecomm</title>
         <meta
           name="description"
-          content="Grow your dealership on Reecomm — digital storefront, inquiries, and verified listings."
+          content="Become a verified auto consultant on Reecomm. Launch your used car dealer storefront in 10 minutes, list inventory, and get direct buyer inquiries."
         />
         <meta
           name="keywords"
-          content="become car consultant Reecomm, automotive consultant tools, professional vehicle storefront, digital dealership tools"
+          content="become auto consultant India, used car dealer storefront, automotive consultant platform, grow used car dealership online, Reecomm consultant program"
         />
         <link rel="canonical" href="https://www.reecomm.com/become-consultant" />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.reecomm.com/become-consultant" />
-        <meta property="og:title" content="Become a Consultant on Reecomm" />
+        <meta property="og:title" content="Become an Auto Consultant — Dealer Storefront | Reecomm" />
         <meta
           property="og:description"
-          content="Grow your dealership on Reecomm — digital storefront, inquiries, and verified listings."
+          content="Launch your used car dealer storefront in 10 minutes, list verified inventory, and get direct buyer inquiries on Reecomm."
         />
         <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
         <meta
@@ -61,10 +61,10 @@ function BecomeConsultantPage() {
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@reecomm" />
-        <meta name="twitter:title" content="Become a Consultant on Reecomm" />
+        <meta name="twitter:title" content="Become an Auto Consultant — Dealer Storefront | Reecomm" />
         <meta
           name="twitter:description"
-          content="Grow your dealership on Reecomm — digital storefront, inquiries, and verified listings."
+          content="Launch your used car dealer storefront in 10 minutes, list verified inventory, and get direct buyer inquiries on Reecomm."
         />
         <meta name="twitter:image" content="https://www.reecomm.com/logo/logo1.webp" />
         <meta name="twitter:image:alt" content="Reecomm — India's trusted used vehicle marketplace" />

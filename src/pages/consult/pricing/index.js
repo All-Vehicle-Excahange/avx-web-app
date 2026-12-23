@@ -20,10 +20,26 @@ function index() {
   return (
     <>
       <Head>
-        <title>Pricing Plans | Reecomm</title>
+        <title>Auto Consultant Pricing Plans &amp; Storefront | Reecomm</title>
         <meta
           name="description"
-          content="Join Reecomm as a consultant and earn through vehicle inspections while growing your business with our advanced tools."
+          content="Explore Reecomm auto consultant pricing plans with zero commission. Launch your used car dealer storefront, list inventory, and get direct buyer leads."
+        />
+        <link rel="canonical" href="https://www.reecomm.com/consult/pricing" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Reecomm" />
+        <meta property="og:url" content="https://www.reecomm.com/consult/pricing" />
+        <meta property="og:title" content="Auto Consultant Pricing Plans & Storefront | Reecomm" />
+        <meta
+          property="og:description"
+          content="Explore Reecomm auto consultant pricing plans with zero commission. Launch your used car dealer storefront, list inventory, and get direct buyer leads."
+        />
+        <meta property="og:image" content="https://www.reecomm.com/logo/logo1.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Auto Consultant Pricing Plans & Storefront | Reecomm" />
+        <meta
+          name="twitter:description"
+          content="Explore Reecomm auto consultant pricing plans with zero commission. Launch your used car dealer storefront, list inventory, and get direct buyer leads."
         />
       </Head>
       <MetaPixelTracker eventName="PricingPlan" params={PRICING_PLAN_PARAMS} />

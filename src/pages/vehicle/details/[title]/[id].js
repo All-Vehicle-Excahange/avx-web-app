@@ -359,7 +359,7 @@ export async function getStaticProps(context) {
 
   let finalTitle = "Vehicle Details | Reecomm";
   let finalDescription =
-    "Reecomm | Buy used vehicles. View detailed specs, photos, price, and contact information.";
+    "Buy verified used cars and bikes on Reecomm. View detailed specs, photos, price, and inspection report.";
   let finalImageUrl = `${protocol}://${host}/logo/logo1.webp`;
   let canonicalSlug = title || "vehicle";
   let initialOverview = null;
@@ -380,13 +380,13 @@ export async function getStaticProps(context) {
         .replace(/\b\w/g, (c) => c.toUpperCase());
 
       finalTitle = `Used ${year} ${brandModel} for Sale in ${city} | Reecomm`;
-      finalDescription = `Reecomm | Buy used ${year} ${brandModel} in ${city}. View detailed specs, inspection report, photos, and price details.`;
+      finalDescription = `Buy used ${year} ${brandModel} in ${city} on Reecomm. View specs, photos, price & inspection report.`;
     } else {
       const cleanTitle = title
         .replace(/-/g, " ")
         .replace(/\b\w/g, (c) => c.toUpperCase());
       finalTitle = `${cleanTitle} | Reecomm`;
-      finalDescription = `Reecomm | Buy ${cleanTitle}. View specs, photos, price, and contact details.`;
+      finalDescription = `Buy ${cleanTitle} on Reecomm. View specs, photos, price & inspection report.`;
     }
   }
 

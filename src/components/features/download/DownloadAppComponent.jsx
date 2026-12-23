@@ -100,12 +100,15 @@ function DownloadAppComponent() {
 
             {/* Right Column: Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-primary ">
+              <h1 className="text-sm uppercase tracking-[0.25em] font-semibold text-third">
+                Download the Reecomm App
+              </h1>
+              <p className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-primary ">
                 Chat. Track. Manage. <br />
                 <span className="text-fourth drop-shadow-[0_2px_10px_rgba(0,123,255,0.15)]">
                   Everything happens here.
                 </span>
-              </h1>
+              </p>
               <p className="text-base sm:text-lg text-third max-w-xl leading-relaxed">
                 The Reecomm app is where buyers connect with sellers,
                 consultants manage their inventory, and inspection reports land

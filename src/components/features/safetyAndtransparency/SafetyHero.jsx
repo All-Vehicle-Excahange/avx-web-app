@@ -32,16 +32,14 @@ export default function SafetyHero() {
           </motion.p>
 
           {/* Heading block */}
-          <div className="overflow-visible pb-2">
-            <h2 className="font-[Montserrat] text-3xl sm:text-4xl lg:text-5xl text-primary font-semibold leading-[1.05]">
+          <h2 className="font-[Montserrat] text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.05]">
+            <span className="block overflow-visible pb-2 text-primary">
               Built on
-            </h2>
-          </div>
-          <div className="overflow-visible pb-2">
-            <h2 className="font-[Montserrat] text-3xl sm:text-4xl lg:text-5xl text-fourth/80 font-semibold leading-[1.05]">
+            </span>
+            <span className="block overflow-visible pb-2 text-fourth/80">
               Visibility & Trust
-            </h2>
-          </div>
+            </span>
+          </h2>
         </div>
 
         {/* BOTTOM ROW */}

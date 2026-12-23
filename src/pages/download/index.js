@@ -10,18 +10,18 @@ function index() {
   return (
     <>
       <Head>
-        <title>Download the Reecomm App</title>
+        <title>Download Reecomm App — Used Cars &amp; Bikes | Android &amp; iOS</title>
         <meta
           name="description"
-          content="Download Reecomm — buy and sell verified used cars and bikes on India's trusted marketplace."
+          content="Download the free Reecomm app for Android and iOS. Buy and sell used cars and bikes, chat with verified sellers, and track inspection reports."
         />
         <link rel="canonical" href="https://www.reecomm.com/download" />
 
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Download the Reecomm App" />
+        <meta property="og:title" content="Download Reecomm App — Used Cars & Bikes | Android & iOS" />
         <meta
           property="og:description"
-          content="Download Reecomm — buy and sell verified used cars and bikes on India's trusted marketplace."
+          content="Download the free Reecomm app for Android and iOS. Buy and sell used cars and bikes, chat with verified sellers, and track inspection reports."
         />
         <meta property="og:image" content="https://www.reecomm.com/assets/og-download.jpg" />
         <meta property="og:url" content="https://www.reecomm.com/download" />
@@ -30,10 +30,10 @@ function index() {
 
         {/* Twitter Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Download the Reecomm App" />
+        <meta name="twitter:title" content="Download Reecomm App — Used Cars & Bikes | Android & iOS" />
         <meta
           name="twitter:description"
-          content="Download Reecomm — buy and sell verified used cars and bikes on India's trusted marketplace."
+          content="Download the free Reecomm app for Android and iOS. Buy and sell used cars and bikes, chat with verified sellers, and track inspection reports."
         />
         <meta name="twitter:image" content="https://www.reecomm.com/assets/og-download.jpg" />
 

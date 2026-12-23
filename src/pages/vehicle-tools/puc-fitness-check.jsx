@@ -214,8 +214,8 @@ export default function PucFitnessCheckPage() {
     <VehicleToolLayout
       activeToolId="puc-fitness"
       title="PUC & Fitness Certificate Check"
-      metaTitle="Check Vehicle PUC & Fitness Certificate Online | Reecomm"
-      metaDescription="Check available vehicle PUC and fitness certificate details online. Find certificate validity, expiry information and renewal guidance with Reecomm."
+      metaTitle="PUC Check Online Free — Certificate Validity | Reecomm"
+      metaDescription="Check PUC certificate online free by vehicle number on Reecomm. Verify car and bike PUC validity, expiry date, and pollution certificate status instantly."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/puc-fitness-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
@@ -252,8 +252,8 @@ export default function PucFitnessCheckPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check Vehicle PUC &amp; Fitness <br className="hidden sm:inline" />
-                Certificate Status Online
+                PUC Check Online — <br className="hidden sm:inline" />
+                Certificate Validity
               </h1>
 
               {/* Accent Underline */}

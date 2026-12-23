@@ -230,8 +230,8 @@ export default function EChallanCheckPage() {
     <VehicleToolLayout
       activeToolId="e-challan"
       title="E-Challan Check"
-      metaTitle="Check Online Challan for Car & Bike by Number | Reecomm"
-      metaDescription="Check online challan for car and bike using your registration number. View traffic violations, challan amount, date, location and payment status on Reecomm."
+      metaTitle="E-Challan Check by Vehicle Number Online | Reecomm"
+      metaDescription="Check e-challan online by vehicle number for cars and bikes across India. View pending traffic fines, challan status, and RTO records on Reecomm."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/e-challan-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
@@ -268,8 +268,8 @@ export default function EChallanCheckPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check Online Challan for <br className="hidden sm:inline" />
-                Car &amp; Bike by Number
+                E-Challan Check Online <br className="hidden sm:inline" />
+                by Vehicle Number
               </h1>
 
               {/* Accent Underline */}

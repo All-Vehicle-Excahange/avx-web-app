@@ -21,10 +21,10 @@ function index() {
   return (
     <>
       <Head>
-        <title>About Reecomm — India&apos;s Trusted Used Vehicle Marketplace</title>
+        <title>About Reecomm — Used Vehicle Marketplace India</title>
         <meta
           name="description"
-          content="Reecomm is building India&apos;s most trusted used vehicle marketplace — connecting verified consultants with confident buyers through transparency, inspections, and professional digital storefronts."
+          content="Reecomm connects used car and bike buyers with verified auto consultants across India through 200-point inspections and digital storefronts."
         />
         <meta
           name="keywords"
@@ -33,8 +33,8 @@ function index() {
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://reecomm.com/aboutus" />
-        <meta property="og:title" content="About Reecomm — We didn&apos;t build another listing site" />
+        <meta property="og:url" content="https://www.reecomm.com/aboutus" />
+        <meta property="og:title" content="About Reecomm — Used Vehicle Marketplace India" />
         <meta
           property="og:description"
           content="India&apos;s used vehicle market is massive and unstructured. Reecomm is the trust infrastructure that organizes it — verified consultants, inspection-backed listings, and professional growth tools."

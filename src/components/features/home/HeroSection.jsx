@@ -136,6 +136,14 @@ export default function HeroSection() {
               className="flex flex-col items-center text-center sm:items-start sm:text-left w-full max-w-[1400px] mx-auto px-2 sm:px-0 lg:px-4 mt-7 sm:mt-auto mb-auto py-4 lg:py-6 sm:[@media(max-height:780px)]:py-1.5 select-none animate-fade-in"
             >
               <h1
+                className={`text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold mb-2 sm:mb-3 ${
+                  isDark ? "text-[#FFCE89]" : "text-slate-700"
+                }`}
+              >
+                Buy Used Cars &amp; Used Bikes in India
+              </h1>
+
+              <p
                 className={`italic text-[26px] sm:text-3xl md:text-4xl lg:text-[52px] xl:text-[62px] sm:[@media(max-height:780px)]:text-[36px] lg:[@media(max-height:780px)]:text-[42px] font-bold tracking-tight leading-[1.1] sm:[@media(max-height:780px)]:leading-[1.06] font-primary max-w-sm sm:max-w-3xl ${isDark ? "text-[#FCF0DC]" : "text-[#0f172a]"
                   }`}
               >
@@ -150,7 +158,7 @@ export default function HeroSection() {
                 <span className={`sm:whitespace-nowrap ${currentSlide.highlightLine === 3 ? "bg-[linear-gradient(90deg,#E08B14_0%,#FFCE89_47%,#E08B14_93%)] bg-clip-text text-transparent" : ""}`}>
                   {currentSlide.line3}
                 </span>
-              </h1>
+              </p>
 
               <p
                 className={`italic mt-4 sm:mt-5 lg:mt-6 sm:[@media(max-height:780px)]:mt-3 sm:pl-4 sm:border-l-2 sm:border-[#E08B14] text-xs md:text-sm lg:text-base xl:text-[17px] sm:[@media(max-height:780px)]:text-[13px] font-medium max-w-xs sm:max-w-lg leading-relaxed sm:[@media(max-height:780px)]:leading-snug ${isDark

@@ -191,8 +191,8 @@ export default function FinanceCheckPage() {
     <VehicleToolLayout
       activeToolId="finance-check"
       title="Vehicle Finance & Loan Check"
-      metaTitle="Check Vehicle Finance & Hypothecation Online | Reecomm"
-      metaDescription="Check available vehicle finance and hypothecation details online. Find registered financier information and understand loan closure and NOC requirements with Reecomm."
+      metaTitle="Vehicle Finance & Hypothecation Check Online | Reecomm"
+      metaDescription="Check vehicle finance and bank hypothecation status online by vehicle number. Verify active car or bike loans on RC before buying a used vehicle."
       canonicalUrl="https://www.reecomm.com/vehicle-tools/finance-check"
       hideHero={true}
       maxWidth="w-full max-w-none px-0"
@@ -229,8 +229,8 @@ export default function FinanceCheckPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] font-primary drop-shadow-md">
-                Check Vehicle Finance &amp; <br className="hidden sm:inline" />
-                Hypothecation Details Online
+                Vehicle Finance &amp; Bank <br className="hidden sm:inline" />
+                Hypothecation Check Online
               </h1>
 
               {/* Accent Underline */}

@@ -76,10 +76,10 @@ export default function PressMediaPage() {
   return (
     <>
       <Head>
-        <title>Press &amp; Media | Reecomm</title>
+        <title>Reecomm Press &amp; Media — News, Coverage &amp; Newsroom</title>
         <meta
           name="description"
-          content="Explore Reecomm's media coverage, founder stories, press releases and company updates. Discover our journey towards building a more connected used-vehicle marketplace in India."
+          content="Explore Reecomm press releases, media coverage, founder stories, and company updates on India's verified used car & bike marketplace."
         />
         <meta
           name="keywords"
@@ -98,7 +98,7 @@ export default function PressMediaPage() {
         <meta property="og:title" content="Press &amp; Media | Reecomm" />
         <meta
           property="og:description"
-          content="Explore Reecomm's media coverage, founder stories, press releases and company updates. Discover our journey towards building a more connected used-vehicle marketplace in India."
+          content="Explore Reecomm press releases, media coverage, founder stories, and company updates on India's verified used car & bike marketplace."
         />
         <meta
           property="og:image"

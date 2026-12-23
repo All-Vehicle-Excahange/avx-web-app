@@ -296,7 +296,7 @@ export const TIER1_CITIES = [
  * Empty / thin non-hubs get noindex,follow — intentional (AdSense + GSC thin crawl).
  * Hubs stay indexable; AdSense uses a higher bar (MIN_ADSENSE_LISTINGS).
  */
-export const MIN_INDEXABLE_LISTINGS = 3;
+export const MIN_INDEXABLE_LISTINGS = 1;
 
 function placeKey(city = "") {
   return String(city || "")
@@ -864,15 +864,15 @@ export function buildSearchLandingSeo({
 
   if (isHub && !brandT && !modelT && !cityT && !typeT && !budgetT) {
     const hubTitle = isTwoWheeler
-      ? count > 0
-        ? withOnReecomm(`${count} Used Bikes for Sale`)
-        : "Buy Used Bikes on Reecomm"
+      ? "Buy Used Bikes in India | Reecomm"
       : count > 0
         ? withOnReecomm(`${count} Used Cars for Sale`)
         : "Buy Used Cars on Reecomm";
-    const hubH1 = isTwoWheeler ? "Buy Used Bikes" : "Buy Used Cars";
+    const hubH1 = isTwoWheeler
+      ? "Buy Used Bikes in India"
+      : "Buy Used Cars";
     const hubDescription = isTwoWheeler
-      ? `Browse ${countBit}used bikes on Reecomm. Compare verified two-wheelers with prices, photos, and inspection reports before you buy.`
+      ? "Buy used bikes and used two-wheelers in India on Reecomm. Compare verified two-wheeler listings with prices, photos, and inspection reports before you buy."
       : `Browse ${countBit}used cars across India on Reecomm. Compare verified listings with prices, photos, and inspection reports before you buy.`;
     return {
       title: hubTitle,
@@ -889,20 +889,17 @@ export function buildSearchLandingSeo({
       brand: brandT,
       isTwoWheeler,
     });
-    const samples = formatSampleClause(sampleVehicles);
-    const description = lead
-      ? samples
-        ? `Browse ${countExact}used ${brandT} ${vwLower} on Reecomm. Includes ${samples}. Compare photos, prices & inspection.`
-        : `Browse ${countExact}used ${brandT} ${vwLower} on Reecomm. Compare photos, prices, fuel type & inspection reports.`
-      : `Browse verified used ${brandT} ${vwLower} for sale on Reecomm. Compare prices, photos, ownership, fuel type, and inspection reports.`;
+    const modelBit = topModels.slice(0, 2).join(", ");
+    const brandLead = count > 0 ? `${count} used` : "Used";
+    const description =
+      hasMinPrice || modelBit
+        ? `${brandLead} ${brandT} ${vwLower} on Reecomm${startingFromBit}${
+            modelBit ? ` — ${modelBit} & more` : ""
+          }. Photos & inspection reports.`
+        : `${brandLead} ${brandT} ${vwLower} on Reecomm. Compare photos, prices, fuel type & inspection reports.`;
     return {
       title: withOnReecomm(lead || `Used ${brandT} ${vw}`),
-      h1: formatOfficialHeading({
-        count,
-        brand: brandT,
-        vehicleWord: vw,
-        isTwoWheeler,
-      }),
+      h1: `Buy Used ${brandT} ${vw}`,
       description: truncateMeta(description),
       totalCount: count,
     };
@@ -938,17 +935,12 @@ export function buildSearchLandingSeo({
         ? `${count} Used ${vw} in ${cityT}`
         : `Used ${vw} in ${cityT}`;
   } else if (brandT && modelT && !cityT) {
-    h1 = `Used ${brandT} ${modelT}`;
-    titleCore = formatInventoryLead({
-      count,
-      brand: brandT,
-      model: modelT,
-      isTwoWheeler,
-    });
-    useOnReecomm = true;
+    h1 = `Buy Used ${brandT} ${modelT} ${vw}`;
+    titleCore = `Used ${brandT} ${modelT} ${vw} for Sale`;
+    useOnReecomm = false;
   } else {
     h1 = cleanJoin([
-      "Used",
+      "Buy Used",
       typeT,
       brandT,
       modelT,
@@ -973,15 +965,17 @@ export function buildSearchLandingSeo({
     : withBrand(titleCore || h1);
 
   const subject = cleanJoin([
+    typeT.toLowerCase(),
     brandT.toLowerCase(),
     modelT.toLowerCase(),
     vwLower,
     cityT ? `in ${cityT}` : "",
   ]);
 
+  const fallbackLead = count > 0 ? `${count} used` : "Used";
   let description = cityT
-    ? `Browse ${countBit}used ${subject} near you in ${cityT} on Reecomm. Compare prices, photos, ownership & inspection reports before you buy.`
-    : `Browse ${countBit}used ${subject} on Reecomm. Compare prices, photos, ownership & inspection reports before you buy.`;
+    ? `${fallbackLead} ${subject} near you in ${cityT} on Reecomm${startingFromBit}. Compare prices, photos & inspection reports.`
+    : `${fallbackLead} ${subject} on Reecomm${startingFromBit}. Compare prices, photos & inspection reports.`;
 
   if (count > 0 && (brandT || modelT) && !typeT && !budgetT) {
     const lead = formatInventoryLead({
@@ -992,26 +986,48 @@ export function buildSearchLandingSeo({
       isTwoWheeler,
     });
     if (lead) {
-      title = cityT ? withBrand(lead) : withOnReecomm(lead);
+      if (!(brandT && modelT && !cityT)) {
+        title = cityT ? withBrand(lead) : withOnReecomm(lead);
+      }
       // Do not overwrite h1 — visible heading stays unchanged
-      const samples = formatSampleClause(sampleVehicles);
+      const shortSamples = (sampleVehicles || [])
+        .slice(0, 2)
+        .map((v) =>
+          [v?.yearOfMfg || v?.year || "", formatFuelLabel(v?.fuelType)]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase(),
+        )
+        .filter(Boolean);
+      const uniqueShortSamples = [...new Set(shortSamples)];
+      const sampleBit = uniqueShortSamples.length
+        ? count > uniqueShortSamples.length
+          ? `${uniqueShortSamples.join(", ")} & more`
+          : uniqueShortSamples.join(", ")
+        : "";
+      const vwSingularOrPlural =
+        count === 1
+          ? isTwoWheeler
+            ? "two-wheeler"
+            : "car"
+          : vwLower;
       // Count hub + starting price when inventory has a real min
       const priceClause = startingFromBit
         ? `${count} used ${cleanJoin([
             brandT,
             modelT,
-            vwLower,
-          ])}${cityT ? ` in ${cityT}` : ""} for sale${startingFromBit}`
+            vwSingularOrPlural,
+          ])}${cityT ? ` in ${cityT}` : ""} on Reecomm${startingFromBit}`
         : "";
       const nearBit = cityT ? " near you" : "";
-      if (priceClause && samples) {
-        description = `${priceClause}${nearBit} on Reecomm — includes ${samples}. Photos & inspection.`;
+      if (priceClause && sampleBit) {
+        description = `${priceClause} — ${sampleBit}. Photos & inspection reports.`;
       } else if (priceClause) {
-        description = `${priceClause}${nearBit} on Reecomm — verified listings with photos & inspection.`;
-      } else if (samples) {
-        description = `Browse ${lead.toLowerCase()}${nearBit} on Reecomm. Includes ${samples}. Compare photos, prices & inspection.`;
+        description = `${priceClause} — verified listings with photos & inspection reports.`;
+      } else if (sampleBit) {
+        description = `${count} used ${cleanJoin([brandT, modelT, vwLower])}${cityT ? ` in ${cityT}` : ""}${nearBit} on Reecomm — ${sampleBit}. Photos & inspection reports.`;
       } else {
-        description = `Browse ${lead.toLowerCase()}${nearBit} on Reecomm. Compare photos, prices, fuel & inspection reports.`;
+        description = `${count} used ${cleanJoin([brandT, modelT, vwLower])}${cityT ? ` in ${cityT}` : ""}${nearBit} on Reecomm. Compare photos, prices & inspection reports.`;
       }
     }
   }
@@ -1019,7 +1035,13 @@ export function buildSearchLandingSeo({
   const samples = (sampleVehicles || []).slice(0, 3);
   const usedInventoryLead =
     count > 0 && (brandT || modelT) && !typeT && !budgetT;
-  if (!usedInventoryLead && samples.length) {
+  if (!usedInventoryLead && (hasMinPrice || topModels.length)) {
+    const sampleLead = count > 0 ? `${count} used` : "Used";
+    const modelBit = topModels.slice(0, 2).join(", ");
+    description = `${sampleLead} ${subject} on Reecomm${startingFromBit}${
+      modelBit ? ` — ${modelBit} & more` : ""
+    }. Photos & inspection reports.`;
+  } else if (!usedInventoryLead && samples.length) {
     const bits = samples.map((v) => {
       const year = v.yearOfMfg || v.year || "";
       const modelName = v.modelName || "";
@@ -1028,13 +1050,14 @@ export function buildSearchLandingSeo({
       const price = formatShortPrice(v.price);
       return [year, modelName, fuel, owner, price].filter(Boolean).join(", ");
     });
-    description = `Browse ${countBit}used ${subject} on Reecomm — ${bits[0]}${bits[1] ? `; ${bits[1]}` : ""}. Compare photos, fuel, ownership & inspection.`;
+    const sampleLead = count > 0 ? `${count} used` : "Used";
+    description = `${sampleLead} ${subject} on Reecomm — ${bits[0]}. Compare photos, fuel, ownership & inspection.`;
   } else if (!usedInventoryLead) {
-    const modelSnippet = formatModelList(topModels);
+    const modelSnippet = topModels.slice(0, 2).join(", ");
     if (cityT && modelSnippet) {
-      description = `Browse ${countBit}used ${vwLower} in ${cityT} on Reecomm — ${modelSnippet} and more. Compare prices, photos & inspection reports.`;
+      description = `${fallbackLead} ${vwLower} in ${cityT} on Reecomm${startingFromBit} — ${modelSnippet} & more. Photos & inspection reports.`;
     } else if (cityT) {
-      description = `Browse ${countBit}used ${vwLower} in ${cityT} on Reecomm. Compare prices, photos, fuel, ownership & inspection before you buy.`;
+      description = `${fallbackLead} ${vwLower} in ${cityT} on Reecomm${startingFromBit}. Compare prices, photos & inspection reports.`;
     }
   }
 

@@ -151,7 +151,7 @@ function Hero() {
 
           {/* Main Headline */}
 
-          <h2
+          <h1
             className="
              text-3xl sm:text-4xl lg:text-5xl
               font-semibold
@@ -160,10 +160,10 @@ function Hero() {
               font-[Montserrat]
             "
           >
-            The Market For Serious
+            Sell Your Used Car on Reecomm?
             <br />
-            <span className="text-fourth/80"> Sellers.</span>
-          </h2>
+            <span className="text-fourth/80"> Built for Serious Sellers.</span>
+          </h1>
 
           {/* Descriptor */}
           <p

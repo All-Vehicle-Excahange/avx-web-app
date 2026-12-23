@@ -156,7 +156,7 @@ export default function HelpHero() {
 
                 {/* Headline */}
                 <div className="space-y-2">
-                  <h2
+                  <h1
                     className="
              text-3xl sm:text-4xl lg:text-5xl
               font-semibold
@@ -165,11 +165,11 @@ export default function HelpHero() {
               font-[Montserrat]
             "
                   >
-                    How Can We Help
+                    Reecomm Help Center
                     <br />
-                    <span className="text-fourth/80"> You Today?
+                    <span className="text-fourth/80">How Can We Help You Today?
                     </span>
-                  </h2>
+                  </h1>
                 </div>
 
                 {/* Sub */}

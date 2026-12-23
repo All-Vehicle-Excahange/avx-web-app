@@ -59,14 +59,10 @@ export default function HeroSection() {
               For Buyers & Consultants
             </span>
 
-            <div className="space-y-2 sm:space-y-3">
-              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.1] text-[#f8fafc] tracking-tight">
-                How Reecomm
-              </h1>
-              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.1] tracking-tight text-fourth">
-                Works
-              </h1>
-            </div>
+            <h1 className="flex flex-col gap-2 sm:gap-3 text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.1] tracking-tight">
+              <span className="text-[#f8fafc]">How Reecomm</span>{" "}
+              <span className="text-fourth">Works</span>
+            </h1>
 
             <p className="text-sm sm:text-[15px] text-third leading-relaxed max-w-lg">
               We connect verified vehicle consultants with serious buyers

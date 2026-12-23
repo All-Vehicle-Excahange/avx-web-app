@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
             Legal · Privacy
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.05] text-primary font-[Montserrat] mb-4">
-            Privacy <spam className="text-fourth/80">Policy</spam>
+            Privacy <span className="text-fourth/80">Policy</span>
           </h1>
           <p className="text-lg font-light text-primary/50 leading-[1.85] max-w-[480px] mb-7">
            {"Reecomm is a product of Quba Infotech, a sole proprietorship founded and operated by Loriya Anas. The mobile applications of Reecomm on the Apple App Store and Google Play Store are published under the individual developer account name Loriya Anas. This policy describes how Reecomm, Quba Infotech, and Loriya Anas (collectively 'we', 'our', or 'us') collect, use, and protect your information."}
