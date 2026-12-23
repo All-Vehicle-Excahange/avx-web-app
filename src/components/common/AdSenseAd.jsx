@@ -79,7 +79,7 @@ export default function AdSenseAd({
               }
             }, 300);
           }
-        } else if (adStatus === "unfilled") {
+        } else if (adStatus && adStatus.startsWith("unfill")) {
           notify("unfilled");
         }
       };
