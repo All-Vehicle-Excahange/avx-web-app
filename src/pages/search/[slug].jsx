@@ -46,7 +46,7 @@ import {
   findModelFamilyBySlugSegment,
 } from "@/data/modelFamilies";
 
-function SlugSearchPage({ seo, initialFilters }) {
+function SlugSearchPage({ seo, initialFilters, initialPromoBanners = [] }) {
   const [pageResponse, setPageResponse] = useState({
     totalElements: seo?.totalCount ?? 0,
     totalPages: 0,
@@ -215,6 +215,7 @@ function SlugSearchPage({ seo, initialFilters }) {
         <SearchContent
           seo={seo}
           initialFilters={initialFilters}
+          initialPromoBanners={initialPromoBanners}
           pageResponse={pageResponse}
           setPageResponse={setPageResponse}
           activeFilters={activeFilters}
@@ -234,6 +235,7 @@ function SlugSearchPage({ seo, initialFilters }) {
 function SearchContent({
   seo,
   initialFilters,
+  initialPromoBanners,
   pageResponse,
   setPageResponse,
   activeFilters,
@@ -269,6 +271,7 @@ function SearchContent({
       <Layout>
         <SearchWithCard
           initialFilters={initialFilters}
+          initialPromoBanners={initialPromoBanners}
           onPageResponseChange={setPageResponse}
           onFilterChange={setActiveFilters}
           onRemoveFilterHandlerChange={setRemoveFilterHandler}
@@ -395,6 +398,31 @@ function loadRelatedBlogLinks(slug, placeSlug) {
     }).slice(0, 4);
   } catch {
     return [];
+  }
+}
+
+async function fetchSearchPromoBanners(apiUrl, clientType) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2000);
+  try {
+    const res = await fetch(
+      `${apiUrl}/users/profile/display-image?placement=SEARCH_PAGE&platform=WEB`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "X-Client-Type": clientType || getClientType(),
+        },
+        signal: controller.signal,
+      },
+    );
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json?.data) ? json.data : [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -1156,6 +1184,8 @@ export async function getServerSideProps(context) {
     max: 12,
   });
 
+  const initialPromoBanners = await fetchSearchPromoBanners(apiUrl, clientType);
+
   return {
     props: {
       seo: {
@@ -1184,6 +1214,7 @@ export async function getServerSideProps(context) {
         }),
       },
       initialFilters,
+      initialPromoBanners,
     },
   };
 }

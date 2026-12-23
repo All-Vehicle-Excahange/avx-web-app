@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import SnowfallWithPile from "./SnowfallWithPile";
-import ChristmasCornerDecor from "./ChristmasCornerDecor";
+import dynamic from "next/dynamic";
+const SnowfallWithPile = dynamic(() => import("./SnowfallWithPile"), { ssr: false });
+const ChristmasCornerDecor = dynamic(() => import("./ChristmasCornerDecor"), { ssr: false });
 
 /**
  * Master toggle for the Christmas festival UI.
@@ -9,14 +10,15 @@ import ChristmasCornerDecor from "./ChristmasCornerDecor";
 export const ENABLE_CHRISTMAS_THEME = true;
 
 export function ChristmasGlobalEffects() {
-  const [showSnow, setShowSnow] = useState(false);
+  const [showEffects, setShowEffects] = useState(false);
 
-  // The snow canvas runs a rAF loop; start it after load so it doesn't add to TBT/LCP
+  // Snow canvas runs a rAF loop and the corner decor loads images; reveal both
+  // after load so they don't add to TBT/LCP
   useEffect(() => {
     if (!ENABLE_CHRISTMAS_THEME) return;
     let idleId;
     let timeoutId;
-    const reveal = () => setShowSnow(true);
+    const reveal = () => setShowEffects(true);
     const schedule = () => {
       if ("requestIdleCallback" in window) {
         idleId = window.requestIdleCallback(reveal, { timeout: 2000 });
@@ -36,17 +38,16 @@ export function ChristmasGlobalEffects() {
     };
   }, []);
 
-  if (!ENABLE_CHRISTMAS_THEME) return null;
+  if (!ENABLE_CHRISTMAS_THEME || !showEffects) return null;
 
   return (
     <>
-      {showSnow && <SnowfallWithPile snowflakeCount={60} zIndex={50} />}
+      <SnowfallWithPile snowflakeCount={60} zIndex={50} />
       <ChristmasCornerDecor zIndex={49} />
     </>
   );
 }
 
-export { default as SnowfallWithPile } from "./SnowfallWithPile";
 export { default as ChristmasCornerDecor } from "./ChristmasCornerDecor";
 export { default as ChristmasDealsSection } from "./ChristmasDealsSection";
 export { default as ChristmasVehicleCard } from "./ChristmasVehicleCard";

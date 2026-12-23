@@ -124,6 +124,7 @@ export default function SearchWithCard({
   onConsultPayloadChange,
   onLoadingChange,
   initialFilters = {},
+  initialPromoBanners = [],
   /** When false, no AdSense rail (empty/noindex/low-inventory landings). Default off. */
   adsEnabled = false,
 }) {
@@ -3374,7 +3375,7 @@ export default function SearchWithCard({
       <main className="flex-1">
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-4 auto-rows-max py-4 sm:py-5 lg:py-0">
           <div className="col-span-full mb-4 sm:mb-6 lg:mb-10">
-            <PromoCardRow />
+            <PromoCardRow initialBanners={initialPromoBanners} />
           </div>
 
           {/* MOBILE FILTER BAR */}

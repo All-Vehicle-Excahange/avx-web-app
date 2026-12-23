@@ -19,13 +19,16 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import useGuestSetup from "@/hooks/useGuestSetup";
 import useMagicTokenVerification from "@/hooks/useMagicTokenVerification";
 import useSplash from "@/hooks/useSplash";
-import LoginPopup from "@/components/auth/LoginPopup";
+import dynamic from "next/dynamic";
 
-import CompleteProfilePopup from "@/components/auth/CompleteProfilePopup";
+const LoginPopup = dynamic(() => import("@/components/auth/LoginPopup"), { ssr: false });
+const CompleteProfilePopup = dynamic(() => import("@/components/auth/CompleteProfilePopup"), { ssr: false });
 import GlobalLoader from "@/components/ui/GlobalLoader";
 import SplashScreen from "@/components/ui/SplashScreen";
-import GlobalCompareButton from "@/components/ui/GlobalCompareButton";
+import { useCompareStore } from "@/stores/useCompareStore";
 import { ChristmasGlobalEffects } from "@/components/festivals/christmas";
+
+const GlobalCompareButton = dynamic(() => import("@/components/ui/GlobalCompareButton"), { ssr: false });
 
 import * as gtag from "@/lib/gtag";
 import { isAdSenseLoaderPath } from "@/lib/adsenseEligibility";
@@ -143,6 +146,10 @@ export default function App({ Component, pageProps }) {
   );
   const closeCompleteProfilePopup = useAuthStore(
     (state) => state.closeCompleteProfilePopup,
+  );
+
+  const hasCompareActivity = useCompareStore(
+    (state) => state.isOpen || state.compareVehicles.length > 0,
   );
 
   // Global Loader State
@@ -316,12 +323,14 @@ export default function App({ Component, pageProps }) {
 
             {/* Google Tag (gtag.js) */}
             <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID || "G-F3BG6WGRJK"}`}
-            />
-            <script
               dangerouslySetInnerHTML={{
                 __html: `
+                  window.__reecommDeferScript=window.__reecommDeferScript||function(src){
+                    var go=function(){var t=document.createElement("script");t.async=true;t.src=src;document.head.appendChild(t);};
+                    var idle=function(){"requestIdleCallback" in window?window.requestIdleCallback(go,{timeout:4000}):setTimeout(go,1);};
+                    document.readyState==="complete"?idle():window.addEventListener("load",idle,{once:true});
+                  };
+                  window.__reecommDeferScript("https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID || "G-F3BG6WGRJK"}");
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
@@ -374,7 +383,7 @@ export default function App({ Component, pageProps }) {
                 "ca-pub-1185685643057405"
                 }`}
               crossOrigin="anonymous"
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
           )}
 
@@ -445,6 +454,7 @@ export default function App({ Component, pageProps }) {
 
           {/* GLOBAL COMPARE BUTTON */}
           {!showSplash &&
+            hasCompareActivity &&
             !router.asPath.includes("link-expired") &&
             !router.asPath.startsWith("/consult/dashboard/") &&
             !router.asPath.startsWith("/consult/kyc") && (

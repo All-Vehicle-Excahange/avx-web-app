@@ -321,7 +321,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
           <div className="relative w-full px-2.5 sm:px-4 md:px-6 lg:px-8 mx-auto h-full flex items-center justify-between">
             {/* LEFT */}
             <div className="flex items-center">
-              <Link
+              <Link prefetch={false}
                 href="/"
                 onClick={insideDrawer ? onClose : (menuOpen ? () => setMenuOpen(false) : undefined)}
                 className={`flex items-center px-2.5 sm:px-4 md:px-5 gap-2 sm:gap-3 transition-all duration-500 ease-in-out ${menuOpen
@@ -525,7 +525,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                             className={`absolute top-[calc(100%+8px)] right-0 min-w-[320px] bg-secondary text-primary shadow-[0_20px_40px_rgba(0,0,0,0.45)] border border-white/10 rounded-xl overflow-hidden z-[9999] flex flex-col transition-all duration-300 origin-top-right ${sellDropdownOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
                               }`}
                           >
-                            <Link
+                            <Link prefetch={false}
                               href="/become-seller"
                               onClick={() => setSellDropdownOpen(false)}
                               className="px-4 py-4 flex items-center justify-between gap-4 group hover:bg-white/5 transition-colors"
@@ -540,7 +540,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                               <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:text-third transition-all shrink-0" />
                             </Link>
 
-                            <Link
+                            <Link prefetch={false}
                               href="/become-consultant"
                               onClick={() => setSellDropdownOpen(false)}
                               className="px-4 py-4 flex items-center justify-between gap-4 group hover:bg-white/5 transition-colors"
@@ -582,7 +582,7 @@ export default function Navbar({ heroMode = false, scrolled = false, insideDrawe
                               </button>
                             )}
 
-                            <Link
+                            <Link prefetch={false}
                               href="/download"
                               onClick={() => setSellDropdownOpen(false)}
                               className="px-4 py-3 flex items-center justify-between gap-4 group bg-fourth hover:bg-fourth/90 transition-colors mt-1"

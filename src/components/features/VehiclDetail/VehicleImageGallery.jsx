@@ -6,13 +6,19 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { addWishList, removeWishList } from "@/services/user.service";
 import { useAuthStore } from "@/stores/useAuthStore";
-import LoginPopup from "@/components/auth/LoginPopup";
+import dynamic from "next/dynamic";
 import { useDebouncedCallback } from "@/hooks/useDebounce";
 import { useQueryClient } from "@tanstack/react-query";
 import { event as metaEvent } from "@/lib/fpixel";
 import { trackWishlistLoginRequired } from "@/lib/amplitude";
 import { isCleanImageUrl, buildVehicleImageAlt } from "@/lib/vehicleImage";
-import VehicleGalleryModal from "./VehicleGalleryModal";
+
+const LoginPopup = dynamic(() => import("@/components/auth/LoginPopup"), {
+  ssr: false,
+});
+const VehicleGalleryModal = dynamic(() => import("./VehicleGalleryModal"), {
+  ssr: false,
+});
 
 const optimizeVideoUrl = (src) => {
   if (!src) return "";
@@ -323,7 +329,8 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
                     fill
                     sizes="(max-width: 768px) 100vw, 800px"
                     className="object-cover pointer-events-none select-none"
-                    priority
+                    priority={activeIndex === 0}
+                    fetchPriority={activeIndex === 0 ? "high" : undefined}
                     onError={() => markFailed(currentItem.src)}
                   />
                 )
@@ -407,6 +414,7 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
                         width={100}
                         height={100}
                         sizes="96px"
+                        loading="lazy"
                         alt={buildVehicleImageAlt(vehicle, { photoIndex: idx })}
                         className="w-full h-full object-cover pointer-events-none select-none"
                         onError={() => markFailed(item.thumbnail)}
@@ -433,18 +441,22 @@ export default function VehicleImageGallery({ vehicle, isTierActive = true }) {
       </div>
 
       {/* Popups */}
-      <LoginPopup
-        isOpen={isLoginOpen}
-        onClose={() => setIsLoginOpen(false)}
-        onSuccess={handleAuthSuccess}
-      />
-      <VehicleGalleryModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        media={media}
-        initialSlide={activeIndex}
-        imageAltBase={imageAltBase}
-      />
+      {isLoginOpen && (
+        <LoginPopup
+          isOpen={isLoginOpen}
+          onClose={() => setIsLoginOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      )}
+      {isModalOpen && (
+        <VehicleGalleryModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          media={media}
+          initialSlide={activeIndex}
+          imageAltBase={imageAltBase}
+        />
+      )}
     </section>
   );
 }

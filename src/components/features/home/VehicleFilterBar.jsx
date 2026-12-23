@@ -56,6 +56,7 @@ import { event as metaEvent } from "@/lib/fpixel";
 import { trackSearchResults } from "@/lib/gtag";
 import { setPreferredLocation, trackSearchSubmitted } from "@/lib/amplitude";
 import { generateSeoSlug } from "@/lib/seo";
+import { getCdnImageUrl, IMAGE_PRESETS } from "@/lib/cdnImage";
 import { formatSearchBadge, formatSearchSubtitle } from "@/components/layout/NavbarSearch";
 
 const trackProductSearch = (searchString, searchType = "filter_bar", locationProps = {}) => {
@@ -2413,8 +2414,10 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                               >
                                 {b.logo && (
                                   <img
-                                    src={b.logo}
+                                    src={getCdnImageUrl(b.logo, IMAGE_PRESETS.thumb)}
                                     alt={b.makeDisplay}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-5 h-5 object-contain rounded bg-white p-0.5 shrink-0"
                                   />
                                 )}
@@ -3024,8 +3027,10 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                           {brand.logo ? (
                             <div className="h-8 w-11 flex items-center justify-center p-0.5 bg-white rounded-lg">
                               <img
-                                src={brand.logo}
+                                src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
                                 alt={brand.makeDisplay}
+                                loading="lazy"
+                                decoding="async"
                                 className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform"
                               />
                             </div>

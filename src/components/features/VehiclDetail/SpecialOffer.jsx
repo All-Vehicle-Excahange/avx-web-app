@@ -47,7 +47,6 @@ function BuyWithConfidenceBanner() {
           src="/vdp-banner.webp"
           alt="Special Offer"
           fill
-          priority
           className="object-cover"
         />
 

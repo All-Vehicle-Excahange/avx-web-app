@@ -56,7 +56,12 @@ function slugifyPart(value) {
     .replace(/[^\w-]/g, "");
 }
 
-function Index({ seo, initialOverview = null, canonicalSlug = null }) {
+function Index({
+  seo,
+  initialOverview = null,
+  initialSummary = null,
+  canonicalSlug = null,
+}) {
   const router = useRouter();
   const { id, title } = router.query || {};
 
@@ -320,7 +325,7 @@ function Index({ seo, initialOverview = null, canonicalSlug = null }) {
       <Layout>
         <VehiclDetail
           initialOverview={initialOverview}
-          initialSummary={null}
+          initialSummary={initialSummary}
         />
       </Layout>
       <DownloadAppSection fullWidth />
@@ -358,6 +363,7 @@ export async function getStaticProps(context) {
   let finalImageUrl = `${protocol}://${host}/logo/logo1.webp`;
   let canonicalSlug = title || "vehicle";
   let initialOverview = null;
+  let initialSummary = null;
 
   if (title) {
     const pattern =
@@ -429,6 +435,33 @@ export async function getStaticProps(context) {
 
           initialOverview = JSON.parse(JSON.stringify(vehicleForSeo));
 
+          // Consultant VDPs block render on the summary query; prefetch it so the
+          // gallery (LCP image) is in the static HTML.
+          if (v.vehicleOwner?.userRole === "CONSULTATION") {
+            try {
+              const summaryRes = await fetch(
+                `${backendUrl}/api/v1/website/vehicle/detail-page/consultation/meta/${id}`,
+                {
+                  headers: {
+                    Accept: "application/json",
+                    "X-Client-Type": getClientType(
+                      context?.req?.headers?.["user-agent"]
+                    ),
+                  },
+                  signal: AbortSignal.timeout(3000),
+                }
+              );
+              if (summaryRes.ok) {
+                const summaryJson = await summaryRes.json();
+                if (summaryJson?.data) {
+                  initialSummary = JSON.parse(JSON.stringify(summaryJson.data));
+                }
+              }
+            } catch {
+              // Client query fetches the summary if this fails
+            }
+          }
+
           const thumbnail =
             v.thumbnailUrl ||
             v.imageUrls?.[0] ||
@@ -468,6 +501,7 @@ export async function getStaticProps(context) {
         canonical: canonicalUrl,
       },
       initialOverview,
+      initialSummary,
       canonicalSlug,
     },
     revalidate: 60,

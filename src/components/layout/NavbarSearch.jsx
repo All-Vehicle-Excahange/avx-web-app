@@ -467,12 +467,21 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
     staleTime: 1000 * 60 * 5,
   });
 
+  // Dropdown panel data (consultants + top picks) is fetched only once the user
+  // hovers or opens the search, keeping these requests off the initial page load.
+  const [isPanelDataRequested, setIsPanelDataRequested] = useState(false);
+  const requestPanelData = useCallback(() => setIsPanelDataRequested(true), []);
+  useEffect(() => {
+    if (showDropdown || isMobileSearchOpen) setIsPanelDataRequested(true);
+  }, [showDropdown, isMobileSearchOpen]);
+
   // ── HomeFeed Consultants Query (Dynamically recognize real active consultants from API) ──
   const { data: homeConsultantsData, isLoading: isHomeConsultantsLoading } = useQuery({
     queryKey: ["homeFeedConsultantsNavbar"],
     queryFn: () => getHomeFeedConsult({ pageNo: 1, size: 100 }),
     staleTime: 1000 * 60 * 10,
     retry: false,
+    enabled: isPanelDataRequested,
   });
 
   // ── Top Picks: Cars & Bikes Queries (reusing homepage query & cache) ──
@@ -487,13 +496,15 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
     [cityId, stateId]
   );
 
-  const { data: topCarsData = [], isLoading: isTopCarsLoading } = useQuery(
-    getTopPicsQuery("4-Wheeler", topPicsPayload)
-  );
+  const { data: topCarsData = [], isLoading: isTopCarsLoading } = useQuery({
+    ...getTopPicsQuery("4-Wheeler", topPicsPayload),
+    enabled: isPanelDataRequested,
+  });
 
-  const { data: topBikesData = [], isLoading: isTopBikesLoading } = useQuery(
-    getTopPicsQuery("2-Wheeler", topPicsPayload)
-  );
+  const { data: topBikesData = [], isLoading: isTopBikesLoading } = useQuery({
+    ...getTopPicsQuery("2-Wheeler", topPicsPayload),
+    enabled: isPanelDataRequested,
+  });
 
   const topCars = useMemo(() => {
     return Array.isArray(topCarsData) ? topCarsData : [];
@@ -1478,6 +1489,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
       {/* Exact Search Bar Container as original root element (Desktop only) */}
       <div
         ref={searchContainerRef}
+        onPointerEnter={requestPanelData}
         className={`hidden lg:flex relative items-center h-[44px] md:h-[46px] w-[340px] lg:w-[440px] xl:w-[530px] 2xl:w-[580px] rounded-full transition-all duration-300 group pointer-events-auto ${heroMode && !scrolled
           ? "bg-white/30 backdrop-blur-xl backdrop-saturate-170 border border-white/55 shadow-[0_8px_24px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.70),inset_0_-1px_1px_rgba(255,255,255,0.20)] text-slate-900"
           : "bg-gray-100 border border-gray-200/80 focus-within:border-gray-300 focus-within:shadow-sm"
@@ -1650,7 +1662,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Car className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Picks — Cars</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/search?vehicleType=FOUR_WHEELER"
                         onClick={() => closeDropdown()}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors"
@@ -1777,7 +1789,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Bike className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Picks — Bikes</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/search?vehicleType=TWO_WHEELER"
                         onClick={() => closeDropdown()}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors"
@@ -1975,7 +1987,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Users className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Auto Consultants</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/consult/discovery"
                         onClick={() => closeDropdown()}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors"
@@ -2367,7 +2379,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Car className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Picks — Cars</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/search?vehicleType=FOUR_WHEELER"
                         onClick={closeMobileSearch}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors shrink-0 whitespace-nowrap ml-2 font-secondary"
@@ -2486,7 +2498,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Bike className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Picks — Bikes</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/search?vehicleType=TWO_WHEELER"
                         onClick={closeMobileSearch}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors shrink-0 whitespace-nowrap ml-2 font-secondary"
@@ -2605,7 +2617,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                         <Users className="w-4 h-4 text-fourth" />
                         <span className="text-[12px]">Top Auto Consultants</span>
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href="/consult/discovery"
                         onClick={closeMobileSearch}
                         className="text-[11px] font-semibold text-fourth hover:text-fourth/80 flex items-center gap-0.5 cursor-pointer transition-colors shrink-0 whitespace-nowrap ml-2 font-secondary"

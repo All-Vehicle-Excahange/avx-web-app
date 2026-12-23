@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import StickyHeroNavbar from "./StickyHeroNavbar";
 import VehicleFilterBar from "./VehicleFilterBar";
 import { Car, ShieldCheck, CheckCircle2, Headphones } from "lucide-react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 
@@ -43,10 +43,51 @@ const slidesData = [
   },
 ];
 
+function HeroBannerPicture({ slide, isFirst }) {
+  // <picture> so each breakpoint downloads only its own banner
+  const common = {
+    alt: `Hero background ${slide.id}`,
+    fill: true,
+    sizes: "100vw",
+    priority: isFirst,
+    loading: isFirst ? "eager" : "lazy",
+  };
+  const desktop = getImageProps({ ...common, src: `/images/christmas/banner${slide.id}.webp` }).props;
+  const { srcSet: mobileSrcSet, ...mobile } = getImageProps({
+    ...common,
+    src: `/images/christmas/banner-mobile${slide.id}.webp`,
+  }).props;
+
+  return (
+    <div className="w-full h-full relative">
+      <picture>
+        <source media="(min-width: 640px)" srcSet={desktop.srcSet || desktop.src} sizes="100vw" />
+        <img
+          {...mobile}
+          srcSet={mobileSrcSet}
+          className="w-full h-full object-cover object-top sm:object-left-top"
+        />
+      </picture>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const [collapsed, setCollapsed] = useState(false);
   const [activeTab, setActiveTab] = useState("vehicles");
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [otherSlidesReady, setOtherSlidesReady] = useState(false);
+
+  // Slides 2–3 are hidden until autoplay, so keep their banners off the LCP critical path
+  useEffect(() => {
+    const ready = () => setOtherSlidesReady(true);
+    if (document.readyState === "complete") {
+      ready();
+      return;
+    }
+    window.addEventListener("load", ready, { once: true });
+    return () => window.removeEventListener("load", ready);
+  }, []);
 
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-x-clip overflow-y-visible bg-linear-to-b from-[#15161a] via-[#101114] to-[#0b0c0e]">
@@ -63,33 +104,17 @@ export default function HeroSection() {
           loop={true}
           allowTouchMove={false}
           className="w-full h-full"
-          onSlideChange={(swiper) => setActiveSlideIndex(swiper.realIndex)}
+          onSlideChange={(swiper) => {
+            setActiveSlideIndex(swiper.realIndex);
+            setOtherSlidesReady(true);
+          }}
         >
           {slidesData.map((slide, index) => (
             <SwiperSlide key={slide.id}>
-              {/* Responsive Hero Banner Image: Mobile (< sm) uses new-mobile-*.webp, Desktop (>= sm) uses new*.webp */}
-              <div className="block sm:hidden w-full h-full relative">
-                <Image
-                  src={`/images/christmas/banner-mobile${slide.id}.webp`}
-                  fill
-                  className="w-full h-full object-cover object-top"
-                  alt={`Hero mobile background ${slide.id}`}
-                  priority={index === 0}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                />
-              </div>
-              <div className="hidden sm:block w-full h-full relative">
-                <Image
-                  src={`/images/christmas/banner${slide.id}.webp`}
-                  fill
-                  className="w-full h-full object-cover object-left-top"
-                  alt={`Hero background ${slide.id}`}
-                  priority={index === 0}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                />
-              </div>
+              {/* Responsive Hero Banner Image: Mobile (< sm) uses banner-mobile*.webp, Desktop (>= sm) uses banner*.webp */}
+              {(index === 0 || otherSlidesReady) && (
+                <HeroBannerPicture slide={slide} isFirst={index === 0} />
+              )}
             </SwiperSlide>
           ))}
         </Swiper>

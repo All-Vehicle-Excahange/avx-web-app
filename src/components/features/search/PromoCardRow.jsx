@@ -46,6 +46,8 @@ function BannerImage({
           <img
             {...mobile}
             srcSet={mobileSrcSet}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority ? "eager" : "lazy"}
             className="w-full h-full object-cover object-center"
           />
         </picture>
@@ -61,6 +63,8 @@ function BannerImage({
           sizes="100vw"
           className="w-full h-full object-cover object-center"
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
+          loading={priority ? "eager" : "lazy"}
         />
       </div>
     );
@@ -82,11 +86,15 @@ function BannerImage({
   return content;
 }
 
-function PromoBanners() {
+function PromoBanners({ initialBanners = [] }) {
   // Fetch dynamic display images for SEARCH_PAGE on WEB platform
-  const { data: displayImages = [], isLoading } = useQuery(
-    getDisplayImageQuery({ placement: "SEARCH_PAGE", platform: "WEB" })
-  );
+  // Seeded with SSR initialData when provided so the LCP banner starts downloading immediately.
+  const { data: displayImages = [], isLoading } = useQuery({
+    ...getDisplayImageQuery({ placement: "SEARCH_PAGE", platform: "WEB" }),
+    ...(Array.isArray(initialBanners) && initialBanners.length > 0
+      ? { initialData: initialBanners }
+      : {}),
+  });
 
   const slidesData = useMemo(() => {
     if (Array.isArray(displayImages) && displayImages.length > 0) {
@@ -189,6 +197,6 @@ function PromoBanners() {
   );
 }
 
-export default function PromoBanner() {
-  return <PromoBanners />;
+export default function PromoBanner({ initialBanners = [] } = {}) {
+  return <PromoBanners initialBanners={initialBanners} />;
 }

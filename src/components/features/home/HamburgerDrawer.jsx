@@ -590,7 +590,7 @@ export default function HamburgerDrawer({ open, onClose }) {
                         <span className="text-xs uppercase font-bold tracking-wider text-primary">
                           Buy Used Cars
                         </span>
-                        <Link
+                        <Link prefetch={false}
                           href="/search/buy-used-cars"
                           onClick={onClose}
                           className="text-[11px] text-third hover:text-primary transition-colors flex items-center gap-1 font-medium"
@@ -632,7 +632,7 @@ export default function HamburgerDrawer({ open, onClose }) {
                         <span className="text-xs uppercase font-bold tracking-wider text-primary">
                           Buy Used Bikes
                         </span>
-                        <Link
+                        <Link prefetch={false}
                           href="/search/buy-used-two-wheelers"
                           onClick={onClose}
                           className="text-[11px] text-third hover:text-primary transition-colors flex items-center gap-1 font-medium"
@@ -1041,7 +1041,7 @@ export default function HamburgerDrawer({ open, onClose }) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {EXPLORE_CITIES.map((city, idx) => (
                 <div key={idx} className="flex items-center">
-                  <Link
+                  <Link prefetch={false}
                     href={city.href}
                     onClick={onClose}
                     className="text-xs text-third hover:text-primary transition-colors font-medium flex items-center gap-1.5 group"
@@ -1066,7 +1066,7 @@ export default function HamburgerDrawer({ open, onClose }) {
 
 const MenuLink = ({ href, children, onClick, compact }) => {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       onClick={onClick}
       className={`block text-left text-third hover:text-primary transition-all duration-200 transform hover:translate-x-1 ${compact ? "text-xs py-0.5" : "text-sm py-1"
@@ -1079,7 +1079,7 @@ const MenuLink = ({ href, children, onClick, compact }) => {
 
 const TabItem = ({ id, label, hoveredTab, setHoveredTab, href, onClose }) => {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       onClick={onClose}
       onMouseEnter={() => setHoveredTab(id)}
@@ -1095,7 +1095,7 @@ const TabItem = ({ id, label, hoveredTab, setHoveredTab, href, onClose }) => {
 
 const ValuePropItem = ({ text, href, onClick }) => {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       onClick={onClick}
       className="flex items-center gap-2 group cursor-pointer"

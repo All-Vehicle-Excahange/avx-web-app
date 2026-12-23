@@ -22,14 +22,32 @@ import {
   trackMobileVerificationCompleted,
   trackMobileVerificationFailed,
 } from "@/lib/amplitude";
-import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider } from "@/config/firebase";
 import { FcGoogle } from "react-icons/fc";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import useEscapeKey from "@/hooks/useEscapeKey";
+
+let firebaseAuthPromise = null;
+function loadFirebaseAuth() {
+  if (!firebaseAuthPromise) {
+    firebaseAuthPromise = Promise.all([
+      import("firebase/auth"),
+      import("@/config/firebase"),
+    ])
+      .then(([firebaseAuth, config]) => ({
+        signInWithPopup: firebaseAuth.signInWithPopup,
+        auth: config.auth,
+        googleProvider: config.googleProvider,
+      }))
+      .catch((err) => {
+        firebaseAuthPromise = null;
+        throw err;
+      });
+  }
+  return firebaseAuthPromise;
+}
 
 function LoginPopup({
   isOpen,
@@ -183,6 +201,11 @@ function LoginPopup({
     return () => abortWebOTP();
   }, [abortWebOTP]);
 
+  // Warm the Firebase chunk while the popup is open so the Google popup still opens inside the click gesture
+  useEffect(() => {
+    if (isOpen) loadFirebaseAuth().catch(() => { });
+  }, [isOpen]);
+
   const triggerClose = useCallback(() => {
     setIsClosing(true);
     setTimeout(() => {
@@ -269,6 +292,7 @@ function LoginPopup({
   const handleGoogleSignIn = async () => {
     try {
       setIsGoogleLoading(true);
+      const { signInWithPopup, auth, googleProvider } = await loadFirebaseAuth();
       const result = await signInWithPopup(auth, googleProvider);
       const idToken = await result.user.getIdToken();
 

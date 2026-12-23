@@ -158,7 +158,7 @@ const Footer = () => {
           {/* Brand & Description Column */}
           <div className="lg:w-[25%] flex flex-col gap-6">
             <div>
-              <Link href="/" className="flex items-center gap-2">
+              <Link prefetch={false} href="/" className="flex items-center gap-2">
                 <div className="pb-2">
                   <Image
                     src="/logo/logo.webp"
@@ -188,7 +188,7 @@ const Footer = () => {
 
             <div className="flex flex-row items-center gap-2.5 sm:gap-3 mt-2 flex-wrap">
               {/* Google Play */}
-              <Link
+              <Link prefetch={false}
                 href="#"
                 onClick={handlePlayStoreClick}
                 className="flex items-center gap-2 px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors rounded-lg w-fit min-w-[130px] h-10 justify-center"
@@ -222,7 +222,7 @@ const Footer = () => {
               </Link>
 
               {/* App Store */}
-              <Link
+              <Link prefetch={false}
                 href="#"
                 onClick={handleAppStoreClick}
                 className="flex items-center gap-2 px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors rounded-lg w-fit min-w-[130px] h-10 justify-center"
@@ -252,7 +252,7 @@ const Footer = () => {
               </h2>
               <div className="flex flex-col gap-2">
                 {buyLinks.map((item) => (
-                  <Link
+                  <Link prefetch={false}
                     key={item.href + item.label}
                     href={item.href}
                     className="text-[12px] text-white/60 hover:text-white transition-all"
@@ -271,7 +271,7 @@ const Footer = () => {
               </h2>
               <div className="flex flex-col gap-2">
                 {footerLinks.sell.map((item) => (
-                  <Link
+                  <Link prefetch={false}
                     key={item.label}
                     href={item.href}
                     className="text-[12px] text-white/60 hover:text-white transition-all"
@@ -292,7 +292,7 @@ const Footer = () => {
               </h2>
               <div className="flex flex-col gap-2">
                 {footerLinks.consultants.map((item) => (
-                  <Link
+                  <Link prefetch={false}
                     key={item.label}
                     href={item.href}
                     className="text-[12px] text-white/60 hover:text-white transition-all"
@@ -311,7 +311,7 @@ const Footer = () => {
               </h2>
               <div className="flex flex-col gap-2">
                 {footerLinks.company.map((item) => (
-                  <Link
+                  <Link prefetch={false}
                     key={item.label}
                     href={item.href}
                     className="text-[12px] text-white/60 hover:text-white transition-all"
@@ -328,7 +328,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#ffffff20] text-[13px] text-primary/60">
           <div className="flex-1 flex gap-6 mb-4 md:mb-0 justify-center md:justify-start">
             {footerLinks.legal.map((item) => (
-              <Link
+              <Link prefetch={false}
                 key={item.label}
                 href={item.href}
                 className="hover:text-white transition-colors hover:underline"
@@ -342,7 +342,7 @@ const Footer = () => {
             <p> Reecomm &copy; {new Date().getFullYear()} All Rights Reserved.</p>
             <p>
               Reecomm is a product owned and operated by{" "}
-              <Link
+              <Link prefetch={false}
                 href="https://www.qubainfotech.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -356,7 +356,7 @@ const Footer = () => {
 
           <div className="flex-1 flex items-center gap-6 justify-center md:justify-end">
             <div className="flex gap-4">
-              <Link
+              <Link prefetch={false}
                 href="https://www.linkedin.com/company/reecomm"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -364,7 +364,7 @@ const Footer = () => {
               >
                 <FaLinkedinIn size={18} />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="https://www.instagram.com/reecommindia"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -372,7 +372,7 @@ const Footer = () => {
               >
                 <FaInstagram size={18} />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="https://www.facebook.com/reecommindia"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -380,7 +380,7 @@ const Footer = () => {
               >
                 <FaFacebookF size={18} />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="https://www.x.com/Reecommindia"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -389,7 +389,7 @@ const Footer = () => {
                 {/* <X size={18} /> */}
                 <FaXTwitter size={18} />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="#"
                 className="text-primary/60 hover:text-white transition-colors"
               >

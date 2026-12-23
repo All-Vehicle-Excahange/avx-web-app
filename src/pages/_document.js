@@ -16,10 +16,6 @@ export default function Document() {
                 var idle=function(){"requestIdleCallback" in window?window.requestIdleCallback(go,{timeout:4000}):setTimeout(go,1);};
                 document.readyState==="complete"?idle():window.addEventListener("load",idle,{once:true});
               };
-              (function(c,a,i){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                c.__reecommDeferScript("https://www.clarity.ms/tag/"+i);
-              })(window, "clarity", "ykp225s01b");
             `,
           }}
         />

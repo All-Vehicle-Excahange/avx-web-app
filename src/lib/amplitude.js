@@ -1,4 +1,3 @@
-import * as amplitude from "@amplitude/unified";
 import { enqueueFunnelEvent } from "@/lib/funnelTracker";
 import {
   enrichAttributionFields,
@@ -7,14 +6,9 @@ import {
 
 const SESSION_STARTED_KEY = "amp_session_started";
 
-let didInit = false;
-
-function ensureInit() {
-  if (typeof window === "undefined") return false;
-  if (didInit) return true;
-  return initAmplitude();
-}
-
+/**
+ * Captures first-touch UTMs once in localStorage (read by funnel attribution).
+ */
 function captureFirstTouchUtms() {
   if (typeof window === "undefined") return;
 
@@ -35,112 +29,43 @@ function captureFirstTouchUtms() {
     });
 
     localStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(utms));
-
-    const identifyObj = new amplitude.Identify();
-    Object.entries(utms).forEach(([key, value]) => {
-      if (value) identifyObj.setOnce(`first_${key}`, value);
-    });
-    amplitude.identify(identifyObj);
   } catch {
     // ignore storage errors
   }
 }
 
 /**
- * Initialize Amplitude once on the client (analytics + session replay).
+ * Client init for event tracking. Third-party analytics SDK removed; events are
+ * written to the internal funnel DB via `track()`. Kept as a named export so
+ * existing call sites keep working.
  */
 export function initAmplitude() {
-  if (typeof window === "undefined" || didInit) return false;
-
-  const apiKey = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
-  if (!apiKey) {
-    console.warn(
-      "[Amplitude] NEXT_PUBLIC_AMPLITUDE_API_KEY is missing — skipping init",
-    );
-    return false;
-  }
-
-  amplitude.initAll(apiKey, {
-    analytics: {
-      autocapture: true,
-    },
-    sessionReplay: {
-      sampleRate: 1,
-    },
-  });
-
-  didInit = true;
+  if (typeof window === "undefined") return false;
   captureFirstTouchUtms();
   return true;
 }
 
-/** Generic track — no-ops if SDK not ready. Never send PII. Never throws into UI. */
+/**
+ * Internal funnel event. Never send PII. Never throws into UI.
+ */
 export function track(eventName, properties = {}) {
   try {
-    // DB funnel dual-write is independent of Amplitude init / API key.
     enqueueFunnelEvent(eventName, properties);
-  } catch {
-    // fail-soft
-  }
-
-  try {
-    if (!ensureInit()) return;
-    amplitude.track(eventName, properties);
   } catch {
     // fail-soft: analytics must never break product flows
   }
 }
 
 /**
- * Identify logged-in user. One person = one Amplitude user.
- * Safe props only: id, role/account type — never phone/email/OTP.
+ * Identity hooks. Kept as no-ops since the third-party SDK was removed.
  */
-export function identifyUser(user) {
-  try {
-    if (!ensureInit() || !user?.id) return;
+export function identifyUser(_user) {}
 
-    const userId = String(user.id);
-    amplitude.setUserId(userId);
+/** Reset identity on logout. No-op (SDK removed). */
+export function resetUser() {}
 
-    const identifyObj = new amplitude.Identify();
-    if (user.userRole || user.role) {
-      identifyObj.set("user_role", user.userRole || user.role);
-    }
-    if (user.accountType) {
-      identifyObj.set("account_type", user.accountType);
-    }
-    amplitude.identify(identifyObj);
-  } catch {
-    // fail-soft
-  }
-}
-
-/** Reset identity on logout. */
-export function resetUser() {
-  try {
-    if (!ensureInit()) return;
-    amplitude.reset();
-  } catch {
-    // fail-soft
-  }
-}
-
-/**
- * Preferred market from search filters (Identify only — no UX/API side effects).
- */
-export function setPreferredLocation({ city, state } = {}) {
-  try {
-    if (!ensureInit()) return;
-    if (!city && !state) return;
-
-    const identifyObj = new amplitude.Identify();
-    if (city) identifyObj.set("preferred_city", String(city));
-    if (state) identifyObj.set("preferred_state", String(state));
-    amplitude.identify(identifyObj);
-  } catch {
-    // fail-soft
-  }
-}
+/** Preferred market from search filters. No-op (SDK removed). */
+export function setPreferredLocation(_location = {}) {}
 
 const PAGE_LEFT_MIN_MS = 1000;
 const PAGE_LEFT_MAX_MS = 30 * 60 * 1000;
