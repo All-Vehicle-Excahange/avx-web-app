@@ -388,7 +388,7 @@ export default function App({ Component, pageProps }) {
                 "ca-pub-1185685643057405"
                 }`}
               crossOrigin="anonymous"
-              strategy="lazyOnload"
+              strategy="afterInteractive"
             />
           )}
 
