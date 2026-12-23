@@ -6,8 +6,8 @@ import SearchWithCard from "@/components/features/search/SearchWithCard";
 import DownloadAppSection from "@/components/features/home/DownloadAppSection";
 import Footer from "@/components/layout/Footer";
 import FooterLink from "@/components/layout/FooterLink";
-import ReletedToSearch from "@/components/features/search/ReletedToSearch";
-import AutoConsualt from "@/components/features/search/AutoConsualt";
+import dynamic from "next/dynamic";
+import LazyMount from "@/components/ui/LazyMount";
 import ScrollDownArrow from "@/components/ui/ScrollDownArrow";
 import { MAKER_NAME_MAPPING } from "@/data/makers";
 import { TWO_WHEELER_MAKERS } from "@/lib/searchIntent";
@@ -46,7 +46,19 @@ import {
   findModelFamilyBySlugSegment,
 } from "@/data/modelFamilies";
 
-function SlugSearchPage({ seo, initialFilters, initialPromoBanners = [] }) {
+const ReletedToSearch = dynamic(() =>
+  import("@/components/features/search/ReletedToSearch"),
+);
+const AutoConsualt = dynamic(() =>
+  import("@/components/features/search/AutoConsualt"),
+);
+
+function SlugSearchPage({
+  seo,
+  initialFilters,
+  initialPromoBanners = [],
+  initialIsPhone = false,
+}) {
   const [pageResponse, setPageResponse] = useState({
     totalElements: seo?.totalCount ?? 0,
     totalPages: 0,
@@ -216,6 +228,7 @@ function SlugSearchPage({ seo, initialFilters, initialPromoBanners = [] }) {
           seo={seo}
           initialFilters={initialFilters}
           initialPromoBanners={initialPromoBanners}
+          initialIsPhone={initialIsPhone}
           pageResponse={pageResponse}
           setPageResponse={setPageResponse}
           activeFilters={activeFilters}
@@ -236,6 +249,7 @@ function SearchContent({
   seo,
   initialFilters,
   initialPromoBanners,
+  initialIsPhone,
   pageResponse,
   setPageResponse,
   activeFilters,
@@ -272,6 +286,7 @@ function SearchContent({
         <SearchWithCard
           initialFilters={initialFilters}
           initialPromoBanners={initialPromoBanners}
+          initialIsPhone={initialIsPhone}
           onPageResponseChange={setPageResponse}
           onFilterChange={setActiveFilters}
           onRemoveFilterHandlerChange={setRemoveFilterHandler}
@@ -287,20 +302,24 @@ function SearchContent({
 
       {pageResponse?.hasDirectVehicles && (
         <Layout>
-          <ReletedToSearch
-            data={relatedVehicles}
-            loading={isLoading}
-            gridCols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          />
+          <LazyMount>
+            <ReletedToSearch
+              data={relatedVehicles}
+              loading={isLoading}
+              gridCols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            />
+          </LazyMount>
         </Layout>
       )}
       <Layout>
-        <AutoConsualt
-          limit={4}
-          data={consultants}
-          filterPayload={consultPayload}
-          loading={isLoading}
-        />
+        <LazyMount>
+          <AutoConsualt
+            limit={4}
+            data={consultants}
+            filterPayload={consultPayload}
+            loading={isLoading}
+          />
+        </LazyMount>
       </Layout>
 
       <AdSenseAd
@@ -500,6 +519,9 @@ async function fetchLandingListings(apiUrl, filterPath, body, clientType, sortPa
     : [];
   return { totalCount, initialVehicles };
 }
+
+// Phones only (tablets render the desktop sidebar at lg+).
+const PHONE_UA_RE = /iPhone|iPod|Android.+Mobile|Windows Phone|IEMobile|Opera Mini/i;
 
 export async function getServerSideProps(context) {
   const { params, query } = context;
@@ -1215,6 +1237,9 @@ export async function getServerSideProps(context) {
       },
       initialFilters,
       initialPromoBanners,
+      initialIsPhone: PHONE_UA_RE.test(
+        context?.req?.headers?.["user-agent"] || "",
+      ),
     },
   };
 }

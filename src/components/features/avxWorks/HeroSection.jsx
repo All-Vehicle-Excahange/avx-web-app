@@ -4,7 +4,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Button from "@/components/ui/button";
-import HeroGraph from "./HeroGraph";
+import dynamic from "next/dynamic";
+
+const HeroGraph = dynamic(() => import("./HeroGraph"), {
+  ssr: false,
+  loading: () => <div className="h-40 w-full" />,
+});
 
 function CountUp({ end, suffix = "" }) {
   const [count, setCount] = useState(0);

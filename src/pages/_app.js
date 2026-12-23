@@ -42,7 +42,7 @@ import {
 import { sendDeviceInfo } from "@/lib/device.util";
 
 import { montserrat, poppins, poppinsItalic, geist } from "@/lib/fonts";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { checkIsMetaExist } from "@/services/user.service";
 import { queryClient } from "@/lib/queryClient";
@@ -73,6 +73,11 @@ function pathHasPageOgImage(asPath = "") {
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
+  // Server renders must not share a cache across requests, or `initialData`
+  // seeded by one request would stick for every later one.
+  const [activeQueryClient] = useState(() =>
+    typeof window === "undefined" ? new QueryClient() : queryClient,
+  );
 
   // Play Christmas bells once on first visit (with fallback to first user interaction if autoplay is blocked)
   useEffect(() => {
@@ -266,7 +271,7 @@ export default function App({ Component, pageProps }) {
 
   return (
     <>
-      <QueryClientProvider client={queryClient}>
+      <QueryClientProvider client={activeQueryClient}>
         <div
           className={`${montserrat.variable} ${poppins.variable} ${poppinsItalic.variable} ${geist.variable} font-secondary`}
         >

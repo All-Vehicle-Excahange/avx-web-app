@@ -74,13 +74,16 @@ async function fetchStorefrontInventoryServer(username) {
   }
 }
 
-function StoreFrontPage({ seo }) {
+function StoreFrontPage({ seo, initialStore }) {
   const router = useRouter();
   const { id } = router.query || {};
 
   const { data: storeDetails } = useQuery({
     ...getStoreFrontByUsernameQuery(id),
     enabled: !!id && !router.isFallback,
+    initialData: initialStore || undefined,
+    // Paint from the ISR copy, but refetch so viewer-specific fields (isFollower) are fresh.
+    initialDataUpdatedAt: 0,
   });
 
   if (router.isFallback) {
@@ -438,6 +441,7 @@ export async function getStaticProps(context) {
 
   return {
     props: {
+      initialStore: store,
       seo: {
         title: seoBuilt.title,
         description: seoBuilt.description,

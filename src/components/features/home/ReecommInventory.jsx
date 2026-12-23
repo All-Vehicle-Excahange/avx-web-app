@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import ReecommInventoryCard from "@/components/ui/const/ReecommInventoryCard";
 import Button from "@/components/ui/button";
 import { Bike, Car } from "lucide-react";
@@ -55,6 +54,28 @@ export default function ReecommInventory() {
     return "4-Wheeler";
   }, [userSelectedType, fourWheelerVehicles.length, twoWheelerVehicles.length]);
 
+  const showTypeToggle =
+    fourLoading || twoLoading || (fourWheelerVehicles.length > 0 && twoWheelerVehicles.length > 0);
+
+  // Sliding tab background: measured CSS transition (keeps framer-motion out of the homepage bundle).
+  const fourTabRef = useRef(null);
+  const twoTabRef = useRef(null);
+  const [pill, setPill] = useState(null);
+  useEffect(() => {
+    const el = activeType === "2-Wheeler" ? twoTabRef.current : fourTabRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      setPill({
+        left: el.offsetLeft,
+        top: el.offsetTop,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      });
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activeType, showTypeToggle]);
+
   const displayVehicles = useMemo(() => {
     const list = activeType === "2-Wheeler" ? twoWheelerVehicles : fourWheelerVehicles;
     return list.slice(0, 4);
@@ -91,9 +112,17 @@ export default function ReecommInventory() {
         </div>
 
         {/* 4-Wheeler / 2-Wheeler Toggle (shown when both types have vehicles or during initial load) */}
-        {(fourLoading || twoLoading || (fourWheelerVehicles.length > 0 && twoWheelerVehicles.length > 0)) && (
-          <div className="flex p-0.5 bg-neutral-950/80 border border-fourth/20 rounded-full w-fit mt-auto ml-auto sm:ml-0 shrink-0">
+        {showTypeToggle && (
+          <div className="relative flex p-0.5 bg-neutral-950/80 border border-fourth/20 rounded-full w-fit mt-auto ml-auto sm:ml-0 shrink-0">
+            {pill && (
+              <div
+                aria-hidden="true"
+                className="absolute bg-gradient-to-r from-sky-500 via-fourth to-blue-600 rounded-full shadow-[0_2px_10px_rgba(0,123,255,0.4)] transition-[left,top,width,height] duration-300 ease-in-out"
+                style={pill}
+              />
+            )}
             <button
+              ref={fourTabRef}
               type="button"
               onClick={() => setUserSelectedType("4-Wheeler")}
               className={cn(
@@ -103,12 +132,8 @@ export default function ReecommInventory() {
                   : "text-third hover:text-primary"
               )}
             >
-              {activeType === "4-Wheeler" && (
-                <motion.div
-                  layoutId="reecommInventoryTabBg"
-                  className="absolute inset-0 bg-gradient-to-r from-sky-500 via-fourth to-blue-600 rounded-full shadow-[0_2px_10px_rgba(0,123,255,0.4)]"
-                  transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
-                />
+              {activeType === "4-Wheeler" && !pill && (
+                <div className="absolute inset-0 bg-gradient-to-r from-sky-500 via-fourth to-blue-600 rounded-full shadow-[0_2px_10px_rgba(0,123,255,0.4)]" />
               )}
               <span className="relative z-10 flex items-center gap-1.5">
                 <Car size={18} /> 4-Wheeler
@@ -116,6 +141,7 @@ export default function ReecommInventory() {
             </button>
 
             <button
+              ref={twoTabRef}
               type="button"
               onClick={() => setUserSelectedType("2-Wheeler")}
               className={cn(
@@ -125,12 +151,8 @@ export default function ReecommInventory() {
                   : "text-third hover:text-primary"
               )}
             >
-              {activeType === "2-Wheeler" && (
-                <motion.div
-                  layoutId="reecommInventoryTabBg"
-                  className="absolute inset-0 bg-gradient-to-r from-sky-500 via-fourth to-blue-600 rounded-full shadow-[0_2px_10px_rgba(0,123,255,0.4)]"
-                  transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
-                />
+              {activeType === "2-Wheeler" && !pill && (
+                <div className="absolute inset-0 bg-gradient-to-r from-sky-500 via-fourth to-blue-600 rounded-full shadow-[0_2px_10px_rgba(0,123,255,0.4)]" />
               )}
               <span className="relative z-10 flex items-center gap-1.5">
                 <Bike size={18} /> 2-Wheeler

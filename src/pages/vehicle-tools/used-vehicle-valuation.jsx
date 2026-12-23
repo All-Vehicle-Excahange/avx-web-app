@@ -519,11 +519,11 @@ export default function UsedVehicleValuationPage() {
         <section className="relative w-full">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs sm:text-sm text-white/50 mb-4 select-none font-medium">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-            <Link href="/vehicle-tools" className="hover:text-white transition-colors">
+            <Link prefetch={false} href="/vehicle-tools" className="hover:text-white transition-colors">
               Vehicle Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />

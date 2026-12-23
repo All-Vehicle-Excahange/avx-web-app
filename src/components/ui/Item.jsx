@@ -13,7 +13,7 @@ export default function Item({ icon, label, value, href, className = "" }) {
 
   if (href) {
     return (
-      <Link href={href} className={`flex items-start gap-3 ${className}`}>
+      <Link prefetch={false} href={href} className={`flex items-start gap-3 ${className}`}>
         {content}
       </Link>
     );

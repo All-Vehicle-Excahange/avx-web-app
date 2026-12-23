@@ -105,6 +105,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
       {/* Breadcrumb: Home → Brand hub → Brand×City hub → vehicle */}
       <nav className="text-[10px] sm:text-xs text-third flex items-center gap-1.5 flex-wrap px-4 sm:px-0">
         <Link
+          prefetch={false}
           href="/"
           className="hover:text-white transition-colors duration-200 cursor-pointer uppercase tracking-wide shrink-0"
         >
@@ -113,6 +114,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
 
         <ChevronRight size={14} className="shrink-0 opacity-60" />
         <Link
+          prefetch={false}
           href={`/search/buy-used-${kindSlug}`}
           className="hover:text-white transition-colors duration-200 cursor-pointer uppercase tracking-wide shrink-0"
         >
@@ -123,6 +125,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
           <>
             <ChevronRight size={14} className="shrink-0 opacity-60" />
             <Link
+              prefetch={false}
               href={brandHubUrl}
               className="hover:text-white transition-colors duration-200 cursor-pointer uppercase tracking-wide shrink-0"
             >
@@ -135,6 +138,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
           <>
             <ChevronRight size={14} className="shrink-0 opacity-60" />
             <Link
+              prefetch={false}
               href={brandCityHubUrl}
               className="hover:text-white transition-colors duration-200 cursor-pointer uppercase tracking-wide shrink-0"
             >
@@ -147,6 +151,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
           <>
             <ChevronRight size={14} className="shrink-0 opacity-60" />
             <Link
+              prefetch={false}
               href={searchUrl}
               className="hover:text-white transition-colors duration-200 cursor-pointer uppercase tracking-wide shrink-0"
             >
@@ -162,6 +167,7 @@ export default function VehicleHeader({ vehicle, vehicleSummary, isTierActive = 
             <span className="inline-flex items-center gap-1">
               <span className="lowercase text-third font-normal">in</span>
               <Link
+                prefetch={false}
                 href={cityHubUrl}
                 className="hover:text-white transition-colors duration-200 cursor-pointer underline decoration-white/30 hover:decoration-white/80 underline-offset-2"
               >

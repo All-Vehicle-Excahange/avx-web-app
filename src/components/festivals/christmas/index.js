@@ -9,16 +9,38 @@ const ChristmasCornerDecor = dynamic(() => import("./ChristmasCornerDecor"), { s
  */
 export const ENABLE_CHRISTMAS_THEME = true;
 
+const INTERACTION_EVENTS = ["scroll", "touchstart", "pointerdown", "keydown"];
+
 export function ChristmasGlobalEffects() {
   const [showEffects, setShowEffects] = useState(false);
+  const [showSnow, setShowSnow] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Snow canvas runs a rAF loop and the corner decor loads images; reveal both
-  // after load so they don't add to TBT/LCP
+  // after load so they don't add to TBT/LCP. On phones/tablets the snow only
+  // starts after the first interaction, to keep mobile CPU free during load.
   useEffect(() => {
     if (!ENABLE_CHRISTMAS_THEME) return;
+    const mobile = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let idleId;
     let timeoutId;
-    const reveal = () => setShowEffects(true);
+    const startSnow = () => {
+      INTERACTION_EVENTS.forEach((e) => window.removeEventListener(e, startSnow));
+      if (!reducedMotion) setShowSnow(true);
+    };
+    const reveal = () => {
+      setIsMobile(mobile);
+      setShowEffects(true);
+      if (!mobile) {
+        startSnow();
+      } else {
+        INTERACTION_EVENTS.forEach((e) =>
+          window.addEventListener(e, startSnow, { once: true, passive: true }),
+        );
+      }
+    };
     const schedule = () => {
       if ("requestIdleCallback" in window) {
         idleId = window.requestIdleCallback(reveal, { timeout: 2000 });
@@ -33,6 +55,7 @@ export function ChristmasGlobalEffects() {
     }
     return () => {
       window.removeEventListener("load", schedule);
+      INTERACTION_EVENTS.forEach((e) => window.removeEventListener(e, startSnow));
       if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
       if (timeoutId) clearTimeout(timeoutId);
     };
@@ -42,7 +65,13 @@ export function ChristmasGlobalEffects() {
 
   return (
     <>
-      <SnowfallWithPile snowflakeCount={60} zIndex={50} />
+      {showSnow && (
+        <SnowfallWithPile
+          snowflakeCount={isMobile ? 20 : 60}
+          maxFps={isMobile ? 30 : 0}
+          zIndex={50}
+        />
+      )}
       <ChristmasCornerDecor zIndex={49} />
     </>
   );

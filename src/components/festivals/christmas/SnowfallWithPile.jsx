@@ -10,6 +10,8 @@ export default function SnowfallWithPile({
   maxPileHeight = 76,
   brushRadius = 40,
   zIndex = 50,
+  /** Frame cap; 0 = every animation frame. */
+  maxFps = 0,
 }) {
   const canvasRef = useRef(null);
 
@@ -168,7 +170,15 @@ export default function SnowfallWithPile({
       );
     };
 
-    const tick = () => {
+    const frameInterval = maxFps > 0 ? 1000 / maxFps : 0;
+    let lastFrameAt = 0;
+
+    const tick = (now) => {
+      if (frameInterval && now - lastFrameAt < frameInterval) {
+        animationFrameId = requestAnimationFrame(tick);
+        return;
+      }
+      lastFrameAt = now;
       ctx.clearRect(0, 0, width, height);
 
       // Update & draw each snowflake
@@ -265,12 +275,19 @@ export default function SnowfallWithPile({
 
     animationFrameId = requestAnimationFrame(tick);
 
+    const handleVisibility = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden) animationFrameId = requestAnimationFrame(tick);
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [snowflakeCount, maxPileHeight, brushRadius]);
+  }, [snowflakeCount, maxPileHeight, brushRadius, maxFps]);
 
   return (
     <canvas

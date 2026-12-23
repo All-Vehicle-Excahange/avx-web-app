@@ -219,6 +219,7 @@ export default function AccountPopup({ open, onClosePopup }) {
               {isConsultant ? (
                 <div className="flex flex-col items-center justify-center gap-1.5 pt-1">
                   <Link
+                    prefetch={false}
                     href={isCurrentPage ? "#" : profileHref}
                     onClick={(e) => {
                       if (isCurrentPage) {
@@ -262,6 +263,7 @@ export default function AccountPopup({ open, onClosePopup }) {
               ) : (
                 <div className="flex items-center justify-center">
                   <Link
+                    prefetch={false}
                     href={isCurrentPage ? "#" : profileHref}
                     onClick={(e) => {
                       if (isCurrentPage) {
@@ -733,7 +735,7 @@ function Item({ children, onClick, href }) {
   if (href) {
     return (
       <li className="hover:text-third cursor-pointer hover:underline leading-tight py-0.5">
-        <Link href={href} onClick={onClick}>
+        <Link prefetch={false} href={href} onClick={onClick}>
           {children}
         </Link>
       </li>

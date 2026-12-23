@@ -64,7 +64,7 @@ export default function VehicleToolsHubPage() {
         <Navbar scrolled={true} />
         <main className="flex-1 container mx-auto px-4 pt-24 max-w-6xl">
           <nav className="flex items-center gap-2 text-xs text-third mb-6 font-medium">
-            <Link href="/" className="hover:text-primary transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-primary transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 opacity-60" />

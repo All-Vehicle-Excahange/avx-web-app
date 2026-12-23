@@ -127,8 +127,25 @@ export default function SearchWithCard({
   initialPromoBanners = [],
   /** When false, no AdSense rail (empty/noindex/low-inventory landings). Default off. */
   adsEnabled = false,
+  /** Phone User-Agent on the server: skip the hidden desktop filter UI until a wide screen is confirmed. */
+  initialIsPhone = false,
 }) {
   const isMobile = useIsMobile();
+  // Brand & Model stays mounted either way: its BrandModelFilter loads the brand list this component depends on.
+  const [renderDesktopFilters, setRenderDesktopFilters] = useState(!initialIsPhone);
+  useEffect(() => {
+    if (renderDesktopFilters) return;
+    const media = window.matchMedia("(min-width: 1024px)");
+    if (media.matches) {
+      setRenderDesktopFilters(true);
+      return;
+    }
+    const onChange = (e) => {
+      if (e.matches) setRenderDesktopFilters(true);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [renderDesktopFilters]);
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -2962,6 +2979,7 @@ export default function SearchWithCard({
         "
       >
         <div className="relative z-10">
+          {renderDesktopFilters && (
           <div className="flex justify-between items-center">
             <h2 className="text-xl font-bold text-primary mb-4">
               Filter Your Result
@@ -2978,9 +2996,11 @@ export default function SearchWithCard({
               Clear All
             </button>
           </div>
+          )}
 
           <div className="flex flex-col gap-2">
             {/* ================= STATE & CITY SELECTOR ================= */}
+            {renderDesktopFilters && (
             <div className="space-y-4">
               {/* ---------- STATE DROPDOWN ---------- */}
               <div className="relative">
@@ -3178,6 +3198,7 @@ export default function SearchWithCard({
                 </div>
               </FilterSection>
             </div>
+            )}
 
             <FilterSection
               title="Brand & Model"
@@ -3204,6 +3225,8 @@ export default function SearchWithCard({
               />
             </FilterSection>
 
+            {renderDesktopFilters && (
+            <>
             <FilterSection
               title="Category"
               selectedCount={selectedCategories.length}
@@ -3356,6 +3379,8 @@ export default function SearchWithCard({
                 allowMultiple={true}
               />
             </FilterSection>
+            </>
+            )}
 
             {/* <div className="mt-4 flex items-center justify-between gap-3">
               <Button

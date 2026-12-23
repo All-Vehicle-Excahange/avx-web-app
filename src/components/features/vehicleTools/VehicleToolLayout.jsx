@@ -187,7 +187,7 @@ export default function VehicleToolLayout({
             <div className="max-w-5xl mx-auto relative z-10 text-center">
               {/* Breadcrumb */}
               <nav className="flex items-center justify-center gap-2 text-xs text-white/50 mb-3 select-none">
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link prefetch={false} href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
                 <ChevronRight className="w-3.5 h-3.5" />

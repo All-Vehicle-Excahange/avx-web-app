@@ -1,29 +1,34 @@
+import dynamic from "next/dynamic";
+import LazyMount from "@/components/ui/LazyMount";
 import AboutSection from "@/components/features/home/AboutSection";
-import AutoConsultPicsSection from "@/components/features/home/AutoConsultPicsSection";
-import AvxInspected from "@/components/features/home/AvxInspected";
-import CategoriesSections from "@/components/features/home/CategoriesSections";
 import ConsultBanner from "@/components/features/home/ConsultBanner";
 import DownloadAppSection from "@/components/features/home/DownloadAppSection";
 import HeroSection from "@/components/features/home/HeroSection";
 import { ChristmasDealsSection } from "@/components/festivals/christmas";
-import RecentrlySold from "@/components/features/home/RecentrlySold";
 import SayHello from "@/components/features/home/SayHello";
 // import RecentlyVisitedSection from "@/components/features/home/RecentlyVisitedSection";
 import SellVehicleBanner from "@/components/features/home/SellVehicleBanner";
 import ShowcaseSection from "@/components/features/home/ShowcaseSection";
 import StatsSection from "@/components/features/home/StateSection";
 import StorySection from "@/components/features/home/StorySection";
-import TopPicsSection from "@/components/features/home/TopPicsSection";
-import TwoWheelerSection from "@/components/features/home/TwoWheelerSection";
 import FooterLink from "@/components/layout/FooterLink";
 import Footer from "@/components/layout/Footer";
 import Layout from "@/components/layout/Layout";
 import BecameBanner from "@/components/features/home/BecameBanner";
 import Head from "next/head";
 import ReecommInventory from "@/components/features/home/ReecommInventory";
-import ReecommSponcerSection from "@/components/features/home/ReecommSponcerSection";
 import HomePopularSearches from "@/components/features/home/HomePopularSearches";
 import AdSenseAd from "@/components/common/AdSenseAd";
+
+// Client-data rails below the fold: mount (and fetch) shortly before they scroll into view.
+const HOME_LAZY_MARGIN = "800px";
+const AutoConsultPicsSection = dynamic(() => import("@/components/features/home/AutoConsultPicsSection"));
+const AvxInspected = dynamic(() => import("@/components/features/home/AvxInspected"));
+const CategoriesSections = dynamic(() => import("@/components/features/home/CategoriesSections"));
+const RecentrlySold = dynamic(() => import("@/components/features/home/RecentrlySold"));
+const TopPicsSection = dynamic(() => import("@/components/features/home/TopPicsSection"));
+const TwoWheelerSection = dynamic(() => import("@/components/features/home/TwoWheelerSection"));
+const ReecommSponcerSection = dynamic(() => import("@/components/features/home/ReecommSponcerSection"));
 
 function Home() {
   return (
@@ -176,12 +181,18 @@ function Home() {
         <ReecommInventory />
       </Layout>
 
-      <CategoriesSections />
-      <AvxInspected />
+      <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+        <CategoriesSections />
+      </LazyMount>
+      <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+        <AvxInspected />
+      </LazyMount>
 
       <Layout>
         {/* right now added dummy data We need to update data with real apis */}
-        <ReecommSponcerSection />
+        <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+          <ReecommSponcerSection />
+        </LazyMount>
       </Layout>
 
       <div className="block md:hidden">
@@ -189,11 +200,15 @@ function Home() {
       </div>
 
       <Layout>
-        <TwoWheelerSection />
+        <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+          <TwoWheelerSection />
+        </LazyMount>
       </Layout>
 
       <Layout>
-        <TopPicsSection />
+        <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+          <TopPicsSection />
+        </LazyMount>
         <AdSenseAd
           slot={process.env.NEXT_PUBLIC_ADSENSE_HOME_BANNER_SLOT}
           className="py-4 md:py-6"
@@ -203,7 +218,9 @@ function Home() {
       {/* </Layout> */}
 
       <Layout>
-        <AutoConsultPicsSection limit={8} />
+        <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+          <AutoConsultPicsSection limit={8} />
+        </LazyMount>
       </Layout>
 
       {/* <Layout>
@@ -218,7 +235,9 @@ function Home() {
       </div>
 
       <Layout>
-        <RecentrlySold />
+        <LazyMount rootMargin={HOME_LAZY_MARGIN}>
+          <RecentrlySold />
+        </LazyMount>
       </Layout>
       <StorySection fullWidth />
 
