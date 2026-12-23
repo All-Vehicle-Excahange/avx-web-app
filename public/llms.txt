@@ -1,0 +1,65 @@
+# Reecomm
+
+> Reecomm (https://www.reecomm.com) is an Indian marketplace for buying and selling verified used cars and two-wheelers (bikes and scooters). It connects buyers with inspected listings, transparent pricing, free vehicle verification tools (RC check, e-challan check, insurance, finance, PUC, and valuation), and verified auto consultants across India.
+
+## Marketplace Hubs
+
+- [Buy Used Cars in India](https://www.reecomm.com/search/buy-used-cars): Browse verified pre-owned cars across India.
+- [Buy Used Two-Wheelers in India](https://www.reecomm.com/search/buy-used-two-wheelers): Browse verified used bikes and scooters across India.
+- [Used Cars by Budget — Under 5 Lakh](https://www.reecomm.com/search/buy-used-cars-under-5-lakhs): Affordable pre-owned cars under ₹5 lakh.
+- [Used Cars by Budget — Under 10 Lakh](https://www.reecomm.com/search/buy-used-cars-under-10-lakhs): Pre-owned cars under ₹10 lakh.
+- [Used SUVs](https://www.reecomm.com/search/buy-used-suv-cars): Pre-owned SUV listings across India.
+- [Used Scooters](https://www.reecomm.com/search/buy-used-scooter-two-wheelers): Pre-owned scooters across India.
+- [Auto Consultants Directory](https://www.reecomm.com/consult/discovery): Discover verified used-vehicle consultants and dealer storefronts.
+
+## Top Locations
+
+- [Used Cars in Gujarat](https://www.reecomm.com/search/buy-used-cars-gujarat): Pre-owned cars across Gujarat.
+- [Used Cars in Ahmedabad](https://www.reecomm.com/search/buy-used-cars-ahmedabad): Verified used cars in Ahmedabad.
+- [Used Cars in Surat](https://www.reecomm.com/search/buy-used-cars-surat): Verified used cars in Surat.
+- [Used Cars in Vadodara](https://www.reecomm.com/search/buy-used-cars-vadodara): Verified used cars in Vadodara.
+- [Used Cars in Rajkot](https://www.reecomm.com/search/buy-used-cars-rajkot): Verified used cars in Rajkot.
+- [Used Cars in Delhi](https://www.reecomm.com/search/buy-used-cars-delhi): Verified used cars in Delhi.
+- [Used Cars in Rajasthan](https://www.reecomm.com/search/buy-used-cars-rajasthan): Verified used cars in Rajasthan.
+
+## Popular Brands
+
+- [Used Maruti Suzuki Cars](https://www.reecomm.com/search/buy-used-maruti-suzuki-cars)
+- [Used Hyundai Cars](https://www.reecomm.com/search/buy-used-hyundai-cars)
+- [Used Tata Cars](https://www.reecomm.com/search/buy-used-tata-cars)
+- [Used Mahindra Cars](https://www.reecomm.com/search/buy-used-mahindra-cars)
+- [Used Toyota Cars](https://www.reecomm.com/search/buy-used-toyota-cars)
+- [Used Honda Cars](https://www.reecomm.com/search/buy-used-honda-cars)
+
+## Free Vehicle Tools
+
+- [All Vehicle Tools](https://www.reecomm.com/vehicle-tools): Overview of Reecomm's free vehicle verification tools.
+- [RC Check Online](https://www.reecomm.com/vehicle-tools/rc-check): Check vehicle registration certificate (RC) details.
+- [E-Challan Check](https://www.reecomm.com/vehicle-tools/e-challan-check): Check pending traffic e-challans by registration number.
+- [Insurance Validity Check](https://www.reecomm.com/vehicle-tools/insurance-check): Verify active motor insurance status.
+- [Finance & Hypothecation Check](https://www.reecomm.com/vehicle-tools/finance-check): Check active loan or hypothecation status.
+- [PUC & Fitness Check](https://www.reecomm.com/vehicle-tools/puc-fitness-check): Check Pollution Under Control and fitness validity.
+- [Used Vehicle Valuation](https://www.reecomm.com/vehicle-tools/used-vehicle-valuation): Estimate fair market value for a used car or bike.
+
+## Guides, Trust & Company
+
+- [Blog & Buying Guides](https://www.reecomm.com/blog): Used car and two-wheeler buying guides, checklists, and RC transfer advice.
+- [Help Center & FAQs](https://www.reecomm.com/help): Answers on buying, selling, inspections, and consultant services.
+- [Inspection Process](https://www.reecomm.com/inspection-process): How Reecomm inspects vehicles before listing.
+- [Safety & Transparency](https://www.reecomm.com/safety-transparency): Verification standards and buyer protections.
+- [How Reecomm Works](https://www.reecomm.com/reecomm-works): Overview of the buying and selling flow.
+- [Sell Your Vehicle](https://www.reecomm.com/become-seller): List a used car or two-wheeler on Reecomm.
+- [Become an Auto Consultant](https://www.reecomm.com/consult): Partner with Reecomm as a verified dealer or consultant.
+- [About Reecomm](https://www.reecomm.com/aboutus): Company background and mission.
+- [Press & Media](https://www.reecomm.com/press-media): Official news and media coverage.
+
+## Sitemaps & Machine-Readable Discovery
+
+- [Sitemap Index](https://www.reecomm.com/sitemap.xml): Master index of all XML sitemaps.
+- [Vehicle Listings Sitemap](https://www.reecomm.com/api/sitemap/vehicles.xml): All active used car detail pages.
+- [Two-Wheelers Sitemap](https://www.reecomm.com/api/sitemap/two-wheelers.xml): All active used bike and scooter listings and hubs.
+- [Storefronts Sitemap](https://www.reecomm.com/api/sitemap/storefronts.xml): All verified auto consultant storefronts.
+- [Brands Sitemap](https://www.reecomm.com/api/sitemap/brands.xml): Stocked car brand hubs.
+- [Models Sitemap](https://www.reecomm.com/api/sitemap/models.xml): Stocked car model hubs.
+- [Geo-Brands Sitemap](https://www.reecomm.com/api/sitemap/geo-brands.xml): Stocked city and brand×city car hubs.
+- [Content Sitemap](https://www.reecomm.com/api/sitemap/content.xml): Blog posts and help center articles.
