@@ -424,7 +424,7 @@ function AboutBasic3({
               {data.heroTitle}
             </h2>
             <div
-              className="text-third/55 text-base sm:text-lg font-[Poppins] leading-relaxed max-w-xl"
+              className="text-third/55 text-base sm:text-lg font-secondary leading-relaxed max-w-xl"
               dangerouslySetInnerHTML={{ __html: data.heroDescription }}
             />
           </div>
@@ -452,7 +452,7 @@ function AboutBasic3({
                   {data.missionTitle}
                 </h3>
                 <div
-                  className="text-third/70 text-sm sm:text-base font-[Poppins] leading-relaxed max-w-md"
+                  className="text-third/70 text-sm sm:text-base font-secondary leading-relaxed max-w-md"
                   dangerouslySetInnerHTML={{ __html: data.missionDesc }}
                 />
               </div>
@@ -470,7 +470,7 @@ function AboutBasic3({
                   {data.visionTitle}
                 </h3>
                 <div
-                  className="text-third/70 text-sm sm:text-base font-[Poppins] leading-relaxed max-w-md"
+                  className="text-third/70 text-sm sm:text-base font-secondary leading-relaxed max-w-md"
                   dangerouslySetInnerHTML={{ __html: data.visionDesc }}
                 />
               </div>
@@ -492,7 +492,7 @@ function AboutBasic3({
               Numbers that<span className="text-primary"> speak for us</span>
             </h2>
             <div
-              className="text-third/70 text-md font-[Poppins] leading-relaxed"
+              className="text-third/70 text-md font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.aboutUsDescription }}
             />
           </div>
@@ -502,7 +502,7 @@ function AboutBasic3({
                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-primary font-[Montserrat]">
                   {item.number}
                 </h3>
-                <p className="text-third/60 text-sm sm:text-base font-[Poppins]">
+                <p className="text-third/60 text-sm sm:text-base font-secondary">
                   {item.label}
                 </p>
               </div>
@@ -521,7 +521,7 @@ function AboutBasic3({
               {data.servicesTitle}
             </h2>
             <div
-              className="text-third/70 text-md font-[Poppins] leading-relaxed"
+              className="text-third/70 text-md font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.servicesDesc }}
             />
           </div>
@@ -546,7 +546,7 @@ function AboutBasic3({
                   <h3 className="text-xl font-semibold text-primary font-[Montserrat]">
                     {service.title}
                   </h3>
-                  <p className="text-third/60 text-sm font-[Poppins] leading-relaxed">
+                  <p className="text-third/60 text-sm font-secondary leading-relaxed">
                     {service.desc}
                   </p>
                 </div>

@@ -1166,7 +1166,7 @@ export default function WhyBuyPremium2({
               {data.processTitle}
             </h2>
             <div
-              className="text-third/65 text-sm sm:text-[15px] leading-[1.8] sm:leading-[1.9] font-[Poppins]"
+              className="text-third/65 text-sm sm:text-[15px] leading-[1.8] sm:leading-[1.9] font-secondary"
               dangerouslySetInnerHTML={{ __html: data.processDescription }}
             />
           </div>
@@ -1190,7 +1190,7 @@ export default function WhyBuyPremium2({
                     {step.title}
                   </h3>
                   <div
-                    className="text-third/65 text-xs sm:text-[14px] leading-[1.7] sm:leading-[1.8] font-[Poppins]"
+                    className="text-third/65 text-xs sm:text-[14px] leading-[1.7] sm:leading-[1.8] font-secondary"
                     dangerouslySetInnerHTML={{ __html: step.description }}
                   />
                 </div>
@@ -1420,7 +1420,7 @@ export default function WhyBuyPremium2({
                   <div className="relative z-10 flex-1 mb-8">
                     <span className="absolute -top-3 -left-3 text-5xl text-primary/10 font-serif leading-none">&quot;</span>
                     <div
-                      className="font-[Poppins] text-[15px] md:text-lg leading-[1.8] text-third/80 italic pl-2"
+                      className="font-secondary text-[15px] md:text-lg leading-[1.8] text-third/80 italic pl-2"
                       dangerouslySetInnerHTML={{ __html: reviewText }}
                     />
                   </div>

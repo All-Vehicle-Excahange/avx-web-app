@@ -545,7 +545,7 @@ function AboutPro1({
           </h2>
 
           <div
-            className="mt-8 text-third/70 text-lg lg:text-xl font-[Poppins] leading-relaxed "
+            className="mt-8 text-third/70 text-lg lg:text-xl font-secondary leading-relaxed "
             dangerouslySetInnerHTML={{ __html: data.heroDescription }}
           />
         </div>
@@ -580,7 +580,7 @@ function AboutPro1({
                 </h2>
 
                 <div
-                  className="text-third/70 text-base md:text-lg font-[Poppins]"
+                  className="text-third/70 text-base md:text-lg font-secondary"
                   dangerouslySetInnerHTML={{
                     __html: data.missionDesc,
                   }}
@@ -604,7 +604,7 @@ function AboutPro1({
                 </h2>
 
                 <div
-                  className="text-third/70 text-base md:text-lg font-[Poppins]"
+                  className="text-third/70 text-base md:text-lg font-secondary"
                   dangerouslySetInnerHTML={{
                     __html: data.visionDesc,
                   }}
@@ -633,7 +633,7 @@ function AboutPro1({
               </h2>
 
               <div
-                className="text-secondary/70 text-lg font-[Poppins]"
+                className="text-secondary/70 text-lg font-secondary"
                 dangerouslySetInnerHTML={{
                   __html: data.aboutUsDescription,
                 }}
@@ -652,7 +652,7 @@ function AboutPro1({
                     {item.number}
                   </h3>
 
-                  <p className="text-secondary/60 text-sm md:text-base font-[Poppins]">
+                  <p className="text-secondary/60 text-sm md:text-base font-secondary">
                     {item.label}
                   </p>
                 </div>
@@ -675,7 +675,7 @@ function AboutPro1({
             </h2>
 
             <div
-              className="text-third/70 text-lg font-[Poppins] border-l-2 border-primary/30 pl-6"
+              className="text-third/70 text-lg font-secondary border-l-2 border-primary/30 pl-6"
               dangerouslySetInnerHTML={{ __html: data.servicesDesc }}
             />
           </div>
@@ -709,7 +709,7 @@ function AboutPro1({
                     </h3>
                   </div>
 
-                  <p className="text-third/60 text-md md:text-lg font-[Poppins] max-w-xs">
+                  <p className="text-third/60 text-md md:text-lg font-secondary max-w-xs">
                     {service.desc}
                   </p>
                 </div>

@@ -651,7 +651,7 @@ export default function AboutPremium2({
                 <div className="w-12 h-0.5 bg-fourth" />
               </div>
               <div
-                className="font-[Poppins] text-[14.5px] text-white/80 leading-[1.9]"
+                className="font-secondary text-[14.5px] text-white/80 leading-[1.9]"
                 dangerouslySetInnerHTML={{ __html: d.heroDescription }}
               />
             </div>
@@ -687,7 +687,7 @@ export default function AboutPremium2({
             </div>
             {/* <div className="max-w-md">
               <Divider />
-              <p className="text-third/70 text-[15px] leading-[1.9] font-[Poppins] mt-4">
+              <p className="text-third/70 text-[15px] leading-[1.9] font-secondary mt-4">
                 The principles behind everything we build and every decision we
                 make.
               </p>
@@ -720,7 +720,7 @@ export default function AboutPremium2({
                 </h3>
                 <div className="w-10 h-0.5 bg-fourth/60" />
                 <div
-                  className="text-third/70 text-[15px] leading-[1.9] font-[Poppins] max-w-lg"
+                  className="text-third/70 text-[15px] leading-[1.9] font-secondary max-w-lg"
                   dangerouslySetInnerHTML={{ __html: d.missionDesc }}
                 />
               </div>
@@ -750,7 +750,7 @@ export default function AboutPremium2({
                 </h3>
                 <div className="w-10 h-0.5 bg-fourth/60" />
                 <div
-                  className="text-third/70 text-[15px] leading-[1.9] font-[Poppins] max-w-lg"
+                  className="text-third/70 text-[15px] leading-[1.9] font-secondary max-w-lg"
                   dangerouslySetInnerHTML={{ __html: d.visionDesc }}
                 />
               </div>
@@ -777,7 +777,7 @@ export default function AboutPremium2({
                 </div>
                 <div className="flex flex-col justify-center max-w-md">
                   <div
-                    className="font-[Poppins] text-[14.5px] text-primary/70 leading-[1.9]"
+                    className="font-secondary text-[14.5px] text-primary/70 leading-[1.9]"
                     dangerouslySetInnerHTML={{ __html: d.aboutUsDescription }}
                   />
                 </div>
@@ -800,7 +800,7 @@ export default function AboutPremium2({
                       {stat.number}
                     </span>
                     <div className="mt-3 w-8 h-0.5 bg-primary/30 group-hover:w-14 transition-all duration-300" />
-                    <span className="block mt-2 font-[Poppins] text-[11px] text-primary/55 uppercase tracking-[0.25em] font-medium">
+                    <span className="block mt-2 font-secondary text-[11px] text-primary/55 uppercase tracking-[0.25em] font-medium">
                       {stat.label}
                     </span>
                   </div>
@@ -825,7 +825,7 @@ export default function AboutPremium2({
             </div>
             <div className="max-w-md">
               <div
-                className="font-[Poppins] text-[14.5px] text-third/70 leading-[1.9]"
+                className="font-secondary text-[14.5px] text-third/70 leading-[1.9]"
                 dangerouslySetInnerHTML={{ __html: d.servicesDesc }}
               />
             </div>

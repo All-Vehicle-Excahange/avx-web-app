@@ -70,9 +70,9 @@ export default function SearchHeader({
     const defaultTitle = isTwoWheeler ? "Used Two Wheelers" : "Used Cars";
     const defaultSuffix = isTwoWheeler ? "Bikes" : "Cars";
 
-    // When no filters are active or cleared
+    // Filters hydrate client-side, so the server render lands here and must emit the SEO H1
     if (activeFilters.length === 0) {
-      return defaultTitle;
+      return seoH1 || defaultTitle;
     }
 
     const activeBrands = activeFilters.filter(f => f.type === "brand").map(f => typeof f === "string" ? f : f.label);
@@ -158,7 +158,7 @@ export default function SearchHeader({
       return `Used ${fallbackParts} ${defaultSuffix}`;
     }
 
-    return defaultTitle;
+    return seoH1 || defaultTitle;
   }, [seoH1, activeFilters, isTwoWheeler, brandParam, bodyType, searchParams, pathname]);
 
   const handleSelectSort = (option) => {

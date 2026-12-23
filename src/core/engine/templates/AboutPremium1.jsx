@@ -592,7 +592,7 @@ export default function AboutPremium1({
               {d.heroTitle}
             </h1>
             <div
-              className="mt-6 text-third/70 text-lg font-[Poppins] leading-relaxed max-w-xl"
+              className="mt-6 text-third/70 text-lg font-secondary leading-relaxed max-w-xl"
               dangerouslySetInnerHTML={{ __html: d.heroDescription }}
             />
           </div>
@@ -682,7 +682,7 @@ export default function AboutPremium1({
                 Our <span className="text-secondary">Numbers</span>
               </h2>
               <div
-                className="text-secondary/70 text-lg font-[Poppins]"
+                className="text-secondary/70 text-lg font-secondary"
                 dangerouslySetInnerHTML={{ __html: d.aboutUsDescription }}
               />
             </div>
@@ -718,7 +718,7 @@ export default function AboutPremium1({
         </div>
       </section>
       {/* ═════════ SERVICES ═════════ */}
-      <section className="relative container w-full mt-3 md:mt-6 text-primary font-[Poppins]">
+      <section className="relative container w-full mt-3 md:mt-6 text-primary font-secondary">
         <div className="w-full">
           {/* HEADER */}
           <div className="max-w-2xl mb-16">

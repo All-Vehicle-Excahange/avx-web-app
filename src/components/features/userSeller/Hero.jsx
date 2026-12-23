@@ -167,7 +167,7 @@ function Hero() {
 
           {/* Descriptor */}
           <p
-            className={`font-[Poppins] text-sm text-third leading-relaxed max-w-xl mb-12 transition-all duration-700 delay-200 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            className={`font-secondary text-sm text-third leading-relaxed max-w-xl mb-12 transition-all duration-700 delay-200 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
           >
             Reecomm is the only place where individual sellers list vehicles
@@ -207,7 +207,7 @@ function Hero() {
                 <span className="font-[Montserrat] font-black text-2xl text-primary leading-none">
                   {badge.value}
                 </span>
-                <span className="font-[Poppins] text-[9px] tracking-[0.2em] uppercase text-third">
+                <span className="font-secondary text-[9px] tracking-[0.2em] uppercase text-third">
                   {badge.label}
                 </span>
               </div>

@@ -30,12 +30,12 @@ export default function ChristmasDealsSection() {
     <section className="relative w-screen ml-[calc(50%-50vw)] overflow-hidden pt-3 sm:pt-4 pb-8 sm:pb-10">
       {/* Full-bleed Christmas background (mobile & desktop) */}
       <img
-        src="/images/christmas/christmas-assets/christmas-bg-mobile.png"
+        src="/images/christmas/christmas-assets/christmas-bg-mobile.webp"
         alt=""
         className="pointer-events-none absolute inset-0 w-full h-full object-fill sm:hidden"
       />
       <img
-        src="/images/christmas/christmas-assets/christmas-bg.png"
+        src="/images/christmas/christmas-assets/christmas-bg.webp"
         alt=""
         className="pointer-events-none absolute inset-0 hidden w-full h-full object-fill sm:block"
       />
@@ -45,14 +45,14 @@ export default function ChristmasDealsSection() {
         {/* Centered Header with Christmas Special Ribbon & Snowflake Dividers */}
         <div className="flex flex-col items-center text-center mb-4 sm:mb-5">
           <img
-            src="/images/christmas/christmas-assets/christmas.png"
+            src="/images/christmas/christmas-assets/christmas.webp"
             alt="Christmas Special"
             className="h-24 sm:h-28 md:h-32 w-auto object-contain drop-shadow-lg mb-2"
           />
 
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <img
-              src="/images/christmas/christmas-assets/left-snowflake.png"
+              src="/images/christmas/christmas-assets/left-snowflake.webp"
               alt=""
               className="hidden sm:block h-14 md:h-20 w-auto object-contain shrink-0"
             />
@@ -65,7 +65,7 @@ export default function ChristmasDealsSection() {
               </h2>
             </div>
             <img
-              src="/images/christmas/christmas-assets/right-snowflake.png"
+              src="/images/christmas/christmas-assets/right-snowflake.webp"
               alt=""
               className="hidden sm:block h-14 md:h-20 w-auto object-contain shrink-0"
             />
@@ -96,7 +96,7 @@ export default function ChristmasDealsSection() {
           <div className="mt-5 sm:mt-6 flex justify-center">
             <Link href="/christmas-offers" className="inline-block">
               <img
-                src="/images/christmas/christmas-assets/explore-all-btn.png"
+                src="/images/christmas/christmas-assets/explore-all-btn.webp"
                 alt="EXPLORE ALL DEALS"
                 className="h-14 sm:h-16 md:h-18 w-auto object-contain drop-shadow-[0_4px_14px_rgba(220,38,38,0.45)]"
               />

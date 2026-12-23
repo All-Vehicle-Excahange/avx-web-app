@@ -67,7 +67,7 @@ export default function DocumentsRequired() {
             Documents <span className="text-fourth/80">Required.</span>
           </h2>
 
-          <p className="mt-4 text-third/75 text-sm md:text-base font-[Poppins] max-w-xl">
+          <p className="mt-4 text-third/75 text-sm md:text-base font-secondary max-w-xl">
             KYC helps Reecomm maintain listing authenticity and ensures a secure environment for all sellers.
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function DocumentsRequired() {
                   </h3>
 
                   {/* description */}
-                  <p className="text-white/70 text-xs mt-1.5 leading-relaxed font-[Poppins]">
+                  <p className="text-white/70 text-xs mt-1.5 leading-relaxed font-secondary">
                     {doc.desc}
                   </p>
 
@@ -121,7 +121,7 @@ export default function DocumentsRequired() {
           className={`mt-14 p-6 rounded-xl border-l-2 border-primary flex items-center justify-between flex-wrap gap-4 transition-all duration-1000 delay-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
         >
-          <p className="text-third text-sm md:text-base italic max-w-2xl font-[Poppins]">
+          <p className="text-third text-sm md:text-base italic max-w-2xl font-secondary">
             KYC helps Reecomm maintain listing authenticity and ensures a secure environment for all sellers.
           </p>
 

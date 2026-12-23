@@ -1450,7 +1450,7 @@ export default function WhyBuyPro2({
                   </p>
                   <div className="w-6 h-0.5 bg-fourth/40 mb-3 group-hover:w-10 transition-all duration-300" />
                   <div
-                    className="text-[13px] text-third/55 leading-[1.85] font-[Poppins]"
+                    className="text-[13px] text-third/55 leading-[1.85] font-secondary"
                     dangerouslySetInnerHTML={{ __html: step.description }}
                   />
                 </div>
@@ -1678,7 +1678,7 @@ export default function WhyBuyPro2({
                   <div className="relative z-10 flex-1 mb-8">
                     <span className="absolute -top-2 -left-2 text-4xl text-primary/10 font-serif leading-none">&quot;</span>
                     <div
-                      className="font-[Poppins] text-[15px] md:text-base leading-[1.9] text-third/80 italic pl-2"
+                      className="font-secondary text-[15px] md:text-base leading-[1.9] text-third/80 italic pl-2"
                       dangerouslySetInnerHTML={{ __html: t.review || t.reviewText }}
                     />
                   </div>

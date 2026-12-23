@@ -140,7 +140,7 @@ export default function PrivacyPolicy() {
   };
 
   return (
-    <div className="text-primary font-['Poppins'] min-h-screen">      
+    <div className="text-primary font-secondary min-h-screen">      
 
       <div className=" mx-auto">
 

@@ -38,17 +38,7 @@ import {
 } from "@/lib/amplitude";
 import { sendDeviceInfo } from "@/lib/device.util";
 
-import {
-  exo,
-  inter,
-  lexendDeca,
-  montserrat,
-  poppins,
-  raleway,
-  roboto,
-  manrope,
-  geist,
-} from "@/lib/fonts";
+import { montserrat, poppins, poppinsItalic, geist } from "@/lib/fonts";
 import { QueryClientProvider } from "@tanstack/react-query";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { checkIsMetaExist } from "@/services/user.service";
@@ -87,8 +77,7 @@ export default function App({ Component, pageProps }) {
     if (sessionStorage.getItem("christmasBellsPlayed")) return;
 
     let cancelled = false;
-    const audio = new Audio("/christmas-bells.mp3");
-    audio.volume = 0.5;
+    let audio = null;
 
     const markPlayed = () => {
       if (!cancelled) {
@@ -97,7 +86,7 @@ export default function App({ Component, pageProps }) {
     };
 
     const playOnInteraction = () => {
-      if (cancelled) return;
+      if (cancelled || !audio) return;
       audio
         .play()
         .then(markPlayed)
@@ -106,18 +95,31 @@ export default function App({ Component, pageProps }) {
       window.removeEventListener("keydown", playOnInteraction);
     };
 
-    audio
-      .play()
-      .then(markPlayed)
-      .catch(() => {
-        if (!cancelled) {
-          window.addEventListener("pointerdown", playOnInteraction, { once: true });
-          window.addEventListener("keydown", playOnInteraction, { once: true });
-        }
-      });
+    // The mp3 is ~700 KB; fetch it after the page load so it doesn't compete with LCP
+    const start = () => {
+      if (cancelled) return;
+      audio = new Audio("/christmas-bells.mp3");
+      audio.volume = 0.5;
+      audio
+        .play()
+        .then(markPlayed)
+        .catch(() => {
+          if (!cancelled) {
+            window.addEventListener("pointerdown", playOnInteraction, { once: true });
+            window.addEventListener("keydown", playOnInteraction, { once: true });
+          }
+        });
+    };
+
+    if (document.readyState === "complete") {
+      start();
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener("load", start);
       window.removeEventListener("pointerdown", playOnInteraction);
       window.removeEventListener("keydown", playOnInteraction);
     };
@@ -259,7 +261,7 @@ export default function App({ Component, pageProps }) {
     <>
       <QueryClientProvider client={queryClient}>
         <div
-          className={`${exo.variable} ${manrope.variable} ${inter.variable} ${lexendDeca.variable} ${montserrat.variable} ${poppins.variable} ${raleway.variable} ${roboto.variable} ${geist.variable} font-secondary`}
+          className={`${montserrat.variable} ${poppins.variable} ${poppinsItalic.variable} ${geist.variable} font-secondary`}
         >
           <Head>
             {/*
@@ -334,11 +336,15 @@ export default function App({ Component, pageProps }) {
             <script
               dangerouslySetInnerHTML={{
                 __html: `
-                  (function(c,l,a,r,i,t,y){
+                  window.__reecommDeferScript=window.__reecommDeferScript||function(src){
+                    var go=function(){var t=document.createElement("script");t.async=true;t.src=src;document.head.appendChild(t);};
+                    var idle=function(){"requestIdleCallback" in window?window.requestIdleCallback(go,{timeout:4000}):setTimeout(go,1);};
+                    document.readyState==="complete"?idle():window.addEventListener("load",idle,{once:true});
+                  };
+                  (function(c,a,i){
                     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                  })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "ykqzu4vpam"}");
+                    c.__reecommDeferScript("https://www.clarity.ms/tag/"+i);
+                  })(window, "clarity", "${process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "ykqzu4vpam"}");
                 `,
               }}
             />

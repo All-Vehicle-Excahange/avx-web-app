@@ -80,7 +80,7 @@ function DownloadAppComponent() {
   ];
 
   return (
-    <div className="bg-transparent min-h-screen text-primary font-[Poppins] overflow-hidden">
+    <div className="bg-transparent min-h-screen text-primary font-secondary overflow-hidden">
       {/* SECTION 1 — HERO */}
       <section className="relative overflow-hidden bg-transparent">
         <div className="container relative z-10">

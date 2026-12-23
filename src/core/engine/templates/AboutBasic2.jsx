@@ -465,7 +465,7 @@ function AboutBasic2({
           <div className="w-10 h-px bg-primary/15" />
 
           <div
-            className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]"
+            className="text-third/70 text-[15px] leading-[1.9] font-secondary"
             dangerouslySetInnerHTML={{ __html: data.heroDescription }}
           />
         </div>
@@ -484,7 +484,7 @@ function AboutBasic2({
             {/* <div
             >
               <Divider />
-              <p className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]">
+              <p className="text-third/70 text-[15px] leading-[1.9] font-secondary">
                 The principles behind everything we build and every decision we
                 make.
               </p>
@@ -509,7 +509,7 @@ function AboutBasic2({
               </div>
               <div className="w-8 h-0.5 bg-fourth/50" />
               <div
-                className="text-third/65 text-[13.5px] leading-[1.9] font-[Poppins]"
+                className="text-third/65 text-[13.5px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{ __html: data.missionDesc }}
               />
             </div>
@@ -528,7 +528,7 @@ function AboutBasic2({
               </div>
               <div className="w-8 h-0.5 bg-fourth/50" />
               <div
-                className="text-third/65 text-[13.5px] leading-[1.9] font-[Poppins]"
+                className="text-third/65 text-[13.5px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{ __html: data.visionDesc }}
               />
             </div>
@@ -545,7 +545,7 @@ function AboutBasic2({
             </h2>
             <Divider />
             <div
-              className="text-primary/80 text-[15px] leading-[1.9] font-[Poppins]"
+              className="text-primary/80 text-[15px] leading-[1.9] font-secondary"
               dangerouslySetInnerHTML={{ __html: data.aboutUsDescription }}
             />
           </div>
@@ -559,7 +559,7 @@ function AboutBasic2({
                 <span className="text-3xl font-bold text-primary font-[Montserrat]">
                   {stat.number}
                 </span>
-                <span className="text-[12px] text-primary/70 font-[Poppins] leading-normal">
+                <span className="text-[12px] text-primary/70 font-secondary leading-normal">
                   {stat.label}
                 </span>
               </div>
@@ -581,7 +581,7 @@ function AboutBasic2({
             <div>
               <Divider />
               <div
-                className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]"
+                className="text-third/70 text-[15px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{ __html: data.servicesDesc }}
               />
             </div>
@@ -619,7 +619,7 @@ function AboutBasic2({
                   <h3 className="text-[15px] font-semibold text-primary font-[Montserrat] group-hover:text-fourth transition-colors duration-300">
                     {svc.title}
                   </h3>
-                  <p className="text-third/65 text-[13px] leading-[1.8] font-[Poppins]">
+                  <p className="text-third/65 text-[13px] leading-[1.8] font-secondary">
                     {svc.desc}
                   </p>
                 </div>

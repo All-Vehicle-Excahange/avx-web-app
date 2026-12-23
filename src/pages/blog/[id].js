@@ -8,14 +8,31 @@ import Head from "next/head";
 import { MOCK_POSTS } from "@/components/features/Blog/blogData";
 import { isBlogAdEligible } from "@/lib/adsenseEligibility";
 
-function BlogDetailPage() {
-  const router = useRouter();
-  const { id } = router.query;
-
-  // Find post details for head title/description
-  const post = MOCK_POSTS.find(
+function findPost(id) {
+  if (id === undefined || id === null) return undefined;
+  return MOCK_POSTS.find(
     (p) => String(p.id) === String(id) || p.slug === `/blog/${id}` || p.slug === id
   );
+}
+
+export function getStaticPaths() {
+  return {
+    paths: MOCK_POSTS.map((p) => ({ params: { id: p.slug.replace(/^\/blog\//, "") } })),
+    fallback: "blocking",
+  };
+}
+
+export function getStaticProps({ params }) {
+  if (!findPost(params?.id)) return { notFound: true };
+  return { props: { id: params.id } };
+}
+
+function BlogDetailPage({ id: staticId }) {
+  const router = useRouter();
+  const id = staticId ?? router.query.id;
+
+  // Find post details for head title/description
+  const post = findPost(id);
   const pageTitle = post?.seoTitle || (post ? `${post.title} | Reecomm Blog` : "Blog Detail | Reecomm");
   const pageDesc = post?.seoDescription || (post ? post.description : "Read detailed articles and insights from Reecomm.");
   const canonicalUrl = post ? `https://www.reecomm.com${post.slug}` : "https://www.reecomm.com/blog";

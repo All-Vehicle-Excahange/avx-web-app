@@ -521,7 +521,7 @@ export default function AboutPro3({
             <span>{data.aboutHeroTitle}</span>
           </h2>
           <div
-            className="text-third/55 text-base sm:text-lg font-[Poppins] leading-relaxed max-w-6xl "
+            className="text-third/55 text-base sm:text-lg font-secondary leading-relaxed max-w-6xl "
             dangerouslySetInnerHTML={{ __html: data.aboutHeroDescription }}
           />
         </div>

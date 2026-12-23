@@ -72,12 +72,12 @@ export default function ChristmasOffersPage() {
       <main className="relative flex-1 overflow-x-clip pt-20 sm:pt-10 pb-16">
         {/* Full-bleed Christmas background (mobile & desktop) */}
         <img
-          src="/images/christmas/christmas-assets/christmas-bg-mobile.png"
+          src="/images/christmas/christmas-assets/christmas-bg-mobile.webp"
           alt=""
           className="pointer-events-none fixed inset-0 w-full h-full object-cover opacity-80 -z-10 sm:hidden"
         />
         <img
-          src="/images/christmas/christmas-assets/christmas-bg.png"
+          src="/images/christmas/christmas-assets/christmas-bg.webp"
           alt=""
           className="pointer-events-none fixed inset-0 hidden w-full h-full object-cover opacity-80 -z-10 sm:block"
         />
@@ -88,14 +88,14 @@ export default function ChristmasOffersPage() {
           {/* Centered Header */}
           <div className="flex flex-col items-center text-center mb-8 sm:mb-10">
             <img
-              src="/images/christmas/christmas-assets/christmas.png"
+              src="/images/christmas/christmas-assets/christmas.webp"
               alt="Christmas Special"
               className="h-24 sm:h-28 md:h-32 w-auto object-contain drop-shadow-lg mb-2"
             />
 
             <div className="flex items-center justify-center gap-3 sm:gap-5">
               <img
-                src="/images/christmas/christmas-assets/left-snowflake.png"
+                src="/images/christmas/christmas-assets/left-snowflake.webp"
                 alt=""
                 className="hidden sm:block h-14 md:h-20 w-auto object-contain shrink-0"
               />
@@ -108,7 +108,7 @@ export default function ChristmasOffersPage() {
                 </h2>
               </div>
               <img
-                src="/images/christmas/christmas-assets/right-snowflake.png"
+                src="/images/christmas/christmas-assets/right-snowflake.webp"
                 alt=""
                 className="hidden sm:block h-14 md:h-20 w-auto object-contain shrink-0"
               />

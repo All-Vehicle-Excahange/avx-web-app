@@ -595,7 +595,7 @@ export default function AboutPremium3({
               {d.heroTitle}
             </h2>
             <div
-              className="text-third/55 text-base sm:text-lg font-[Poppins] leading-relaxed max-w-6xl"
+              className="text-third/55 text-base sm:text-lg font-secondary leading-relaxed max-w-6xl"
               dangerouslySetInnerHTML={{ __html: d.heroDescription }}
             />
           </div>
@@ -628,7 +628,7 @@ export default function AboutPremium3({
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-primary font-[Montserrat] mb-3">
                   {d.missionTitle}
                 </h3>
-                <div className="text-third/70 font-[Poppins] leading-relaxed">
+                <div className="text-third/70 font-secondary leading-relaxed">
                   <div dangerouslySetInnerHTML={{ __html: d.missionDesc }} />
                 </div>
               </div>
@@ -646,7 +646,7 @@ export default function AboutPremium3({
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-primary font-[Montserrat] mb-3">
                   {d.visionTitle}
                 </h3>
-                <div className="text-third/70 font-[Poppins] leading-relaxed">
+                <div className="text-third/70 font-secondary leading-relaxed">
                   <div dangerouslySetInnerHTML={{ __html: d.visionDesc }} />
                 </div>
               </div>
@@ -671,7 +671,7 @@ export default function AboutPremium3({
                   </h2>
                 </div>
                 <div
-                  className="text-third/70 text-md font-[Poppins] leading-relaxed max-w-md"
+                  className="text-third/70 text-md font-secondary leading-relaxed max-w-md"
                   dangerouslySetInnerHTML={{ __html: d.aboutUsDescription }}
                 />
               </div>
@@ -687,7 +687,7 @@ export default function AboutPremium3({
                     <p className="text-xl sm:text-2xl lg:text-3xl font-semibold leading-none text-primary font-[Montserrat]">
                       {stat.number}
                     </p>
-                    <p className="text-third/60 text-sm font-[Poppins] leading-snug">
+                    <p className="text-third/60 text-sm font-secondary leading-snug">
                       {stat.label}
                     </p>
                   </div>
@@ -714,7 +714,7 @@ export default function AboutPremium3({
               </div>
               <div className="flex flex-col gap-4 lg:pb-2">
                 <div
-                  className="text-third/70 text-lg md:text-md font-[Poppins] leading-relaxed"
+                  className="text-third/70 text-lg md:text-md font-secondary leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: d.servicesDesc }}
                 />
               </div>
@@ -738,7 +738,7 @@ export default function AboutPremium3({
                       <div className="flex items-center justify-between px-8">
                         <div className="flex items-center gap-4">
                           <span
-                            className={`text-xs tracking-[0.4em] font-semibold font-[Poppins] transition-colors duration-300 ${isActive ? "text-third" : "text-third/30"}`}
+                            className={`text-xs tracking-[0.4em] font-semibold font-secondary transition-colors duration-300 ${isActive ? "text-third" : "text-third/30"}`}
                           >
                             0{index + 1}
                           </span>
@@ -773,7 +773,7 @@ export default function AboutPremium3({
                           </h3>
                         </div>
                         <span
-                          className={`text-sm font-[Poppins] transition-all duration-300 ${isActive ? "text-third" : "text-third/20"}`}
+                          className={`text-sm font-secondary transition-all duration-300 ${isActive ? "text-third" : "text-third/20"}`}
                         >
                           {isActive ? "—" : "+"}
                         </span>
@@ -815,7 +815,7 @@ export default function AboutPremium3({
                           />
                         ) : null;
                       })()}
-                      <span className="text-xs font-semibold font-[Poppins] tracking-wide">
+                      <span className="text-xs font-semibold font-secondary tracking-wide">
                         {service.title}
                       </span>
                       <span
@@ -853,7 +853,7 @@ export default function AboutPremium3({
                         ) : null;
                       })()}
                     </div>
-                    <p className="text-xs tracking-[0.5em] uppercase text-third/30 font-semibold font-[Poppins]">
+                    <p className="text-xs tracking-[0.5em] uppercase text-third/30 font-semibold font-secondary">
                       0{activeIndex + 1} / 0{d.services?.length || 0}
                     </p>
                   </div>
@@ -861,7 +861,7 @@ export default function AboutPremium3({
                     <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold leading-[1.05] text-primary font-[Montserrat]">
                       {d.services[activeIndex]?.title}
                     </h3>
-                    <p className="text-third/70 text-lg font-[Poppins] leading-relaxed max-w-sm">
+                    <p className="text-third/70 text-lg font-secondary leading-relaxed max-w-sm">
                       {d.services[activeIndex]?.desc}
                     </p>
                   </div>

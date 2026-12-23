@@ -184,14 +184,14 @@ export default function ChristmasVehicleCard({
       >
         {/* Snow drift sitting on the top border (starts after the badge) */}
         <img
-          src={`${ASSET}/snow-cap.png`}
+          src={`${ASSET}/snow-cap.webp`}
           alt=""
           className="pointer-events-none absolute -top-2 inset-x-0 w-full h-5 object-fill z-30 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
         />
 
         {/* Christmas Special badge (the asset already includes its Santa cap) pinned to the top-left corner */}
         <img
-          src={`${ASSET}/christmas-special.png`}
+          src={`${ASSET}/christmas-special.webp`}
           alt="Christmas Special"
           className="pointer-events-none absolute -top-3 -left-3 z-40 h-16 w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]"
         />
@@ -218,7 +218,7 @@ export default function ChristmasVehicleCard({
           {/* Discount badge */}
           <div className="pointer-events-none absolute top-2 right-2 z-20 inline-flex items-center justify-center">
             <img
-              src={`${ASSET}/percent-off.png`}
+              src={`${ASSET}/percent-off.webp`}
               alt=""
               className="h-9 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]"
             />
@@ -229,7 +229,7 @@ export default function ChristmasVehicleCard({
 
           {/* Tree */}
           <img
-            src={`${ASSET}/christmas-tree.png`}
+            src={`${ASSET}/christmas-tree.webp`}
             alt=""
             className="pointer-events-none absolute bottom-1 left-1 z-20 h-12 w-auto object-contain drop-shadow-md"
           />
@@ -237,12 +237,12 @@ export default function ChristmasVehicleCard({
           {/* Gifts + Santa */}
           <div className="pointer-events-none absolute bottom-1 right-12 z-20 flex items-end -space-x-2">
             <img
-              src={`${ASSET}/gifts.png`}
+              src={`${ASSET}/gifts.webp`}
               alt=""
               className="h-9 w-auto object-contain drop-shadow-md"
             />
             <img
-              src={`${ASSET}/santa.png`}
+              src={`${ASSET}/santa.webp`}
               alt=""
               className="h-12 w-auto object-contain drop-shadow-md"
             />
@@ -282,7 +282,7 @@ export default function ChristmasVehicleCard({
 
           {/* Snow ridge at bottom of image */}
           <img
-            src={`${ASSET}/snow-cap.png`}
+            src={`${ASSET}/snow-cap.webp`}
             alt=""
             className="pointer-events-none absolute -bottom-2 inset-x-0 w-full h-5 object-fill z-10"
           />
@@ -378,13 +378,13 @@ export default function ChristmasVehicleCard({
             </div>
 
             <img
-              src={`${ASSET}/holly.png`}
+              src={`${ASSET}/holly.webp`}
               alt=""
               className="pointer-events-none h-7 w-auto object-contain shrink-0"
             />
 
             <img
-              src={`${ASSET}/view-details-btn.png`}
+              src={`${ASSET}/view-details-btn.webp`}
               alt="View Details"
               className="h-11 md:h-12 w-auto object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(220,38,38,0.4)]"
             />
@@ -393,7 +393,7 @@ export default function ChristmasVehicleCard({
 
         {/* Snow village (absolute: adds zero height) */}
         <img
-          src={`${ASSET}/snow-village.png`}
+          src={`${ASSET}/snow-village.webp`}
           alt=""
           className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-10 object-cover object-bottom opacity-25 z-0 rounded-b-2xl"
         />

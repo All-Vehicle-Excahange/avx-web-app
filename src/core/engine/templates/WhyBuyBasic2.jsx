@@ -640,7 +640,7 @@ export default function WhyBuyHereBasic2({
             {data.whyBuyHeroTitle}
           </h1>
           <div
-            className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]"
+            className="text-third/70 text-[15px] leading-[1.9] font-secondary"
             dangerouslySetInnerHTML={{ __html: data.whyBuyHeroDescription }}
           />
         </div>
@@ -658,7 +658,7 @@ export default function WhyBuyHereBasic2({
             </div>
             <div className="flex flex-col gap-4">
               <div
-                className="text-primary/90 text-[15px] leading-[1.9] font-[Poppins]"
+                className="text-primary/90 text-[15px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{ __html: data.storyDescription }}
               />
             </div>
@@ -681,7 +681,7 @@ export default function WhyBuyHereBasic2({
             <div>
               <Divider />
               <div
-                className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]"
+                className="text-third/70 text-[15px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{
                   __html: data.vehicleSelectionDescription,
                 }}
@@ -700,7 +700,7 @@ export default function WhyBuyHereBasic2({
               {data.processTitle} <span className="text-primary">Works</span>
             </h2>
             <div
-              className="text-third/60 text-[15px] font-[Poppins] leading-relaxed max-w-md"
+              className="text-third/60 text-[15px] font-secondary leading-relaxed max-w-md"
               dangerouslySetInnerHTML={{ __html: data.processDescription }}
             />
           </div>
@@ -732,7 +732,7 @@ export default function WhyBuyHereBasic2({
                   <p className="font-[Montserrat] font-semibold text-[13px] text-fourth mb-2">
                     {s.title}
                   </p>
-                  <p className="font-[Poppins] text-[12px] text-third/65 leading-[1.8]">
+                  <p className="font-secondary text-[12px] text-third/65 leading-[1.8]">
                     {s.description}
                   </p>
                 </div>
@@ -754,7 +754,7 @@ export default function WhyBuyHereBasic2({
                 </h2>
               </div>
               <div
-                className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]"
+                className="text-third/70 text-[15px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{ __html: data.inspectionText }}
               />
             </div>
@@ -766,7 +766,7 @@ export default function WhyBuyHereBasic2({
                   key={pt}
                   className="px-6 py-4 border border-third/10 rounded-xl transition-all duration-300 hover:border-primary/25 hover:bg-primary/5"
                 >
-                  <span className="font-[Poppins] text-sm text-third/70 font-medium">
+                  <span className="font-secondary text-sm text-third/70 font-medium">
                     {pt}
                   </span>
                 </div>
@@ -789,7 +789,7 @@ export default function WhyBuyHereBasic2({
             <div>
               <Divider light />
               <div
-                className="text-primary/90 text-[15px] leading-[1.9] font-[Poppins]"
+                className="text-primary/90 text-[15px] leading-[1.9] font-secondary"
                 dangerouslySetInnerHTML={{
                   __html: data.customerCommitmentDescription,
                 }}
@@ -854,7 +854,7 @@ export default function WhyBuyHereBasic2({
                     <span className="absolute -top-2 -left-2 text-4xl text-primary/10 font-serif leading-none">
                       &quot;
                     </span>
-                    <p className="font-[Poppins] text-sm md:text-base leading-[1.86] text-third/70 italic flex-1 pl-2">
+                    <p className="font-secondary text-sm md:text-base leading-[1.86] text-third/70 italic flex-1 pl-2">
                       {t.reviewText || t.review}
                     </p>
                   </div>
@@ -870,7 +870,7 @@ export default function WhyBuyHereBasic2({
                       <p className="font-[Montserrat] font-semibold text-sm text-primary">
                         {t.reviewerName || t.name}
                       </p>
-                      <p className="font-[Poppins] text-[11px] text-third/50 uppercase tracking-wider">
+                      <p className="font-secondary text-[11px] text-third/50 uppercase tracking-wider">
                         Verified Buyer
                       </p>
                     </div>

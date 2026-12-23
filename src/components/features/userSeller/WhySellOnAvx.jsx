@@ -122,7 +122,7 @@ function WhySellOnAvx() {
               <br />
               <span className="text-fourth/80">Built for Serious Sellers.</span>
             </h2>
-            <p className="text-third text-lg font-[Poppins] max-w-xl leading-relaxed mt-4">
+            <p className="text-third text-lg font-secondary max-w-xl leading-relaxed mt-4">
               A structured marketplace designed to give you full control,
               visibility, and trust.
             </p>
@@ -161,7 +161,7 @@ function WhySellOnAvx() {
                     <div className="w-8 h-8 flex items-center justify-center border border-primary/15 group-hover:border-third/30 group-hover:bg-third/6 transition-all duration-300 text-third/50 group-hover:text-third">
                       {feature.icon}
                     </div>
-                    <span className="text-[12px] font-semibold tracking-[2.5px] uppercase text-third/35 font-[Poppins] group-hover:text-third/60 transition-colors duration-200">
+                    <span className="text-[12px] font-semibold tracking-[2.5px] uppercase text-third/35 font-secondary group-hover:text-third/60 transition-colors duration-200">
                       {feature.tag}
                     </span>
                   </div>
@@ -172,7 +172,7 @@ function WhySellOnAvx() {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-third/70 text-md leading-[1.85] font-[Poppins] max-w-sm">
+                  <p className="text-third/70 text-md leading-[1.85] font-secondary max-w-sm">
                     {feature.description}
                   </p>
 

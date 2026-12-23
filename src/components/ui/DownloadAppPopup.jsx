@@ -117,7 +117,7 @@ export default function DownloadAppPopup({ isOpen, onClose }) {
           animation: isClosing
             ? "modalCardOut 0.15s ease-in forwards"
             : "modalCardIn 0.15s ease-out",
-          backgroundImage: "url('/downlaodPopupbg.png')",
+          backgroundImage: "url('/downlaodPopupbg.webp')",
         }}
       >
         {/* CLOSE */}
@@ -515,7 +515,7 @@ export default function DownloadAppPopup({ isOpen, onClose }) {
       {/* Preload images on page load */}
       <div className="absolute w-1.5 h-1.5 opacity-0 pointer-events-none overflow-hidden">
         <Image
-          src="/downlaodPopupbg.png"
+          src="/downlaodPopupbg.webp"
           alt="preload bg"
           width={6}
           height={6}

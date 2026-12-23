@@ -604,7 +604,7 @@ export default function AboutPro2({
             {/* description */}
             <div>
               <div
-                className="font-[Poppins] text-[14px] text-white/80 leading-[1.9]"
+                className="font-secondary text-[14px] text-white/80 leading-[1.9]"
                 dangerouslySetInnerHTML={{ __html: data.aboutHeroDescription }}
               />
             </div>
@@ -626,7 +626,7 @@ export default function AboutPro2({
               </div>
               {/* <div>
                 <Divider />
-                <p className="text-third/70 text-[15px] leading-[1.9] font-[Poppins]">
+                <p className="text-third/70 text-[15px] leading-[1.9] font-secondary">
                   The principles behind everything we build and every decision
                   we make.
                 </p>
@@ -668,7 +668,7 @@ export default function AboutPro2({
                       </h3>
                       <div className="w-8 h-0.5 bg-fourth/50" />
                       <div
-                        className="text-third/65 text-[14px] leading-[1.95] font-[Poppins]"
+                        className="text-third/65 text-[14px] leading-[1.95] font-secondary"
                         dangerouslySetInnerHTML={{ __html: item.desc }}
                       />
                     </div>
@@ -701,7 +701,7 @@ export default function AboutPro2({
                 {/* right — statsDesc from json */}
                 <div className="flex flex-col justify-center px-2 lg:px-4 py-5 lg:py-8">
                   <div
-                    className="font-[Poppins] text-[13.5px] text-primary/65 leading-[1.9]"
+                    className="font-secondary text-[13.5px] text-primary/65 leading-[1.9]"
                     dangerouslySetInnerHTML={{
                       __html: data.aboutStatsDescription,
                     }}
@@ -731,7 +731,7 @@ export default function AboutPro2({
                     >
                       {stat.number}
                     </span>
-                    <span className="font-[Poppins] text-[11px] text-primary/55 uppercase tracking-widest font-medium">
+                    <span className="font-secondary text-[11px] text-primary/55 uppercase tracking-widest font-medium">
                       {stat.label}
                     </span>
                   </div>
@@ -757,7 +757,7 @@ export default function AboutPro2({
             </div>
             <div className="flex flex-col justify-center">
               <div
-                className="font-[Poppins] text-[13.5px] text-third/65 leading-[1.9]"
+                className="font-secondary text-[13.5px] text-third/65 leading-[1.9]"
                 dangerouslySetInnerHTML={{ __html: data.aboutServicesDescription }}
               />
             </div>
@@ -790,7 +790,7 @@ export default function AboutPro2({
                     {svc.title}
                   </h3>
                   {/* desc */}
-                  <p className="font-[Poppins] text-[13px] text-third/65 leading-[1.8]">
+                  <p className="font-secondary text-[13px] text-third/65 leading-[1.8]">
                     {svc.desc}
                   </p>
                 </div>

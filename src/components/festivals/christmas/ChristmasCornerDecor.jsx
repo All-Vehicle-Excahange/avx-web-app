@@ -19,7 +19,7 @@ export default function ChristmasCornerDecor({ zIndex = 49 }) {
       }}
     >
       <img
-        src="/images/christmas/christmas-assets/snowman.png"
+        src="/images/christmas/christmas-assets/snowman.webp"
         alt=""
         style={{
           height: "46px",
@@ -29,7 +29,7 @@ export default function ChristmasCornerDecor({ zIndex = 49 }) {
         }}
       />
       <img
-        src="/images/christmas/christmas-assets/christmas-tree.png"
+        src="/images/christmas/christmas-assets/christmas-tree.webp"
         alt=""
         style={{
           height: "52px",

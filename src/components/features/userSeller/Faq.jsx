@@ -146,7 +146,7 @@ export default function FAQSection() {
               </h2>
 
               <div className="space-y-8">
-                <p className="text-third/50 text-lg font-[Poppins]">
+                <p className="text-third/50 text-lg font-secondary">
                   {
                     "  Can't find the answer you're looking for? Our consultants are here to help."
                   }

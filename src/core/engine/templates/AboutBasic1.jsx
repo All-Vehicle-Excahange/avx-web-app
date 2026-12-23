@@ -462,7 +462,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
           {/* Description */}
           <div className="flex flex-col gap-5 max-w-7xl">
             <div
-              className="text-third/70 text-lg md:text-xl font-[Poppins] leading-relaxed"
+              className="text-third/70 text-lg md:text-xl font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.heroDescription }}
             />
           </div>
@@ -490,7 +490,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
             </div>
             <div className="w-full lg:w-2/3">
               <div
-                className="text-third/70 text-lg md:text-xl font-[Poppins] leading-relaxed"
+                className="text-third/70 text-lg md:text-xl font-secondary leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: data.missionDesc }}
               />
             </div>
@@ -506,7 +506,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
             </div>
             <div className="w-full lg:w-2/3">
               <div
-                className="text-third/70 text-lg md:text-xl font-[Poppins] leading-relaxed"
+                className="text-third/70 text-lg md:text-xl font-secondary leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: data.visionDesc }}
               />
             </div>
@@ -527,7 +527,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
             </h2>
 
             <div
-              className="text-secondary/70 text-lg md:text-xl font-[Poppins] leading-relaxed"
+              className="text-secondary/70 text-lg md:text-xl font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.aboutUsDescription }}
             />
           </div>
@@ -543,7 +543,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
                   {item.number}
                 </h3>
 
-                <p className="text-secondary/70 text-base font-[Poppins]">
+                <p className="text-secondary/70 text-base font-secondary">
                   {item.label}
                 </p>
               </div>
@@ -564,7 +564,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
               What <span className="text-primary">We Do</span>
             </h2>
             <div
-              className="text-third/70 text-lg md:text-xl font-[Poppins] leading-relaxed border-l-2 border-primary/30 pl-6"
+              className="text-third/70 text-lg md:text-xl font-secondary leading-relaxed border-l-2 border-primary/30 pl-6"
               dangerouslySetInnerHTML={{ __html: data.servicesDesc }}
             />
           </div>
@@ -598,7 +598,7 @@ function AboutBasic1({ data: rawData, isEditing, onUpdate, onNextTab, errors, ru
                     </h3>
                   </div>
 
-                  <p className="text-third/60 text-md md:text-lg font-[Poppins] max-w-xs">
+                  <p className="text-third/60 text-md md:text-lg font-secondary max-w-xs">
                     {service.desc}
                   </p>
                 </div>

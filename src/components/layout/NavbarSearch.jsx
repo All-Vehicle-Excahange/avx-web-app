@@ -37,6 +37,7 @@ import { GlobalSearchService } from "@/services/globalSearch.service";
 import { getTopPicsQuery } from "@/queries/user.queries";
 import { useLocationStore } from "@/stores/useLocationStore";
 import { resolveVehicleImageSrc } from "@/lib/vehicleImage";
+import { getCdnImageUrl, IMAGE_PRESETS } from "@/lib/cdnImage";
 import { generateVehicleUrl } from "@/lib/helper";
 import useEscapeKey from "@/hooks/useEscapeKey";
 import { event as metaEvent } from "@/lib/fpixel";
@@ -57,17 +58,7 @@ import {
   KNOWN_TWO_WHEELER_MODELS,
   PURE_TWO_WHEELER_BRANDS,
 } from "@/lib/searchIntent";
-import {
-  exo,
-  inter,
-  lexendDeca,
-  montserrat,
-  poppins,
-  raleway,
-  roboto,
-  manrope,
-  geist,
-} from "@/lib/fonts";
+import { montserrat, poppins, geist } from "@/lib/fonts";
 
 
 export const formatSearchBadge = (badge, isConsultant = false) => {
@@ -1229,7 +1220,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
         <div className="flex items-center gap-3 min-w-0 flex-1">
           {item.thumbnailUrl ? (
             <img
-              src={item.thumbnailUrl}
+              src={getCdnImageUrl(item.thumbnailUrl, IMAGE_PRESETS.thumb)}
+              loading="lazy"
+              decoding="async"
               alt={item.title}
               className={`w-11 h-11 object-cover border border-gray-100 shrink-0 ${
                 item.type === "CONSULTATION" ? "rounded-full" : "rounded-xl"
@@ -1629,7 +1622,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                             {brand.logo ? (
                               <div className="h-8 w-11 flex items-center justify-center">
                                 <img
-                                  src={brand.logo}
+                                  src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
+                                  loading="lazy"
+                                  decoding="async"
                                   alt={brand.makeDisplay}
                                   className="max-h-full max-w-full object-contain"
                                 />
@@ -1735,7 +1730,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <div className="w-[80px] h-[58px] rounded-lg overflow-hidden bg-gray-100 shrink-0 relative flex items-center justify-center">
                                 {imageSrc ? (
                                   <img
-                                    src={imageSrc}
+                                    src={getCdnImageUrl(imageSrc, IMAGE_PRESETS.thumb)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={title}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
@@ -1860,7 +1857,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <div className="w-[80px] h-[58px] rounded-lg overflow-hidden bg-gray-100 shrink-0 relative flex items-center justify-center">
                                 {imageSrc ? (
                                   <img
-                                    src={imageSrc}
+                                    src={getCdnImageUrl(imageSrc, IMAGE_PRESETS.thumb)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={title}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
@@ -2047,7 +2046,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               {/* Avatar */}
                               <div className="w-9 h-9 rounded-full border border-gray-100 overflow-hidden bg-white shrink-0 flex items-center justify-center shadow-xs">
                                 <img
-                                  src={logo}
+                                  src={getCdnImageUrl(logo, IMAGE_PRESETS.thumb)}
+                                  loading="lazy"
+                                  decoding="async"
                                   alt={name}
                                   className="w-full h-full object-cover"
                                   onError={(e) => {
@@ -2160,7 +2161,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
           <div
             ref={mobileModalRef}
             onMouseDown={(e) => e.stopPropagation()}
-            className={`${poppins.variable} ${geist.variable} ${exo.variable} ${manrope.variable} ${inter.variable} ${lexendDeca.variable} ${montserrat.variable} ${raleway.variable} ${roboto.variable} fixed inset-0 z-[99999] bg-white flex flex-col overscroll-contain animate-in fade-in duration-200 font-secondary text-gray-900`}
+            className={`${poppins.variable} ${geist.variable} ${montserrat.variable} fixed inset-0 z-[99999] bg-white flex flex-col overscroll-contain animate-in fade-in duration-200 font-secondary text-gray-900`}
             style={{
               fontFamily: "var(--font-poppins), sans-serif",
             }}
@@ -2341,7 +2342,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                           >
                             {brand.logo ? (
                               <img
-                                src={brand.logo}
+                                src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
+                                loading="lazy"
+                                decoding="async"
                                 alt={brand.makeDisplay || brand.makeName}
                                 className="h-7 w-auto object-contain"
                               />
@@ -2438,7 +2441,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <div className="w-[80px] h-[58px] rounded-lg overflow-hidden bg-gray-100 shrink-0 relative flex items-center justify-center">
                                 {imageSrc ? (
                                   <img
-                                    src={imageSrc}
+                                    src={getCdnImageUrl(imageSrc, IMAGE_PRESETS.thumb)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={title}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
@@ -2555,7 +2560,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <div className="w-[80px] h-[58px] rounded-lg overflow-hidden bg-gray-100 shrink-0 relative flex items-center justify-center">
                                 {imageSrc ? (
                                   <img
-                                    src={imageSrc}
+                                    src={getCdnImageUrl(imageSrc, IMAGE_PRESETS.thumb)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={title}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
@@ -2665,7 +2672,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                               <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                 <div className="w-10 h-10 rounded-full border border-gray-100 overflow-hidden bg-white shrink-0 flex items-center justify-center shadow-2xs">
                                   <img
-                                    src={logo}
+                                    src={getCdnImageUrl(logo, IMAGE_PRESETS.thumb)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={name}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
@@ -2831,7 +2840,9 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                                 <div className="flex items-center gap-3 min-w-0 flex-1">
                                   {item.thumbnailUrl ? (
                                     <img
-                                      src={item.thumbnailUrl}
+                                      src={getCdnImageUrl(item.thumbnailUrl, IMAGE_PRESETS.thumb)}
+                                      loading="lazy"
+                                      decoding="async"
                                       alt={item.title}
                                       className="w-11 h-11 object-cover rounded-xl border border-gray-100 shrink-0"
                                     />

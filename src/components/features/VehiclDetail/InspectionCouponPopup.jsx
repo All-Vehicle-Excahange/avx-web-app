@@ -52,12 +52,12 @@ export default function InspectionCouponPopup({ isOpen, onClose, coupon }) {
     >
       {/* Full Christmas gift background (mobile & desktop) */}
       <img
-        src="/images/christmas/christmas-assets/gift-bg-mobile.png"
+        src="/images/christmas/christmas-assets/gift-bg-mobile.webp"
         alt=""
         className="pointer-events-none fixed inset-0 w-full h-full object-cover sm:hidden"
       />
       <img
-        src="/images/christmas/christmas-assets/gift-bg.png"
+        src="/images/christmas/christmas-assets/gift-bg.webp"
         alt=""
         className="pointer-events-none fixed inset-0 hidden w-full h-full object-fill sm:block"
       />

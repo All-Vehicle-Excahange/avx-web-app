@@ -677,7 +677,7 @@ function WhyBuyBasic1({
           </h2>
 
           <div
-            className="max-w-2xl text-base leading-relaxed text-third md:text-lg font-[Poppins]"
+            className="max-w-2xl text-base leading-relaxed text-third md:text-lg font-secondary"
             dangerouslySetInnerHTML={{ __html: data.whyBuyHeroDescription }}
           />
         </div>
@@ -697,7 +697,7 @@ function WhyBuyBasic1({
           {/* TEXT */}
           <div className="flex flex-col gap-4 sm:gap-5">
             <div
-              className="text-secondary/80 font-[Poppins] leading-relaxed"
+              className="text-secondary/80 font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.storyDescription }}
             />
           </div>
@@ -718,7 +718,7 @@ function WhyBuyBasic1({
 
           {/* ── DESCRIPTION ───────────────── */}
           <div
-            className="flex flex-col gap-4 border-l-2 border-primary/40 pl-5 text-third text-lg font-[Poppins] leading-relaxed"
+            className="flex flex-col gap-4 border-l-2 border-primary/40 pl-5 text-third text-lg font-secondary leading-relaxed"
             dangerouslySetInnerHTML={{ __html: data.vehicleSelectionDescription }}
           />
         </div>
@@ -737,7 +737,7 @@ function WhyBuyBasic1({
             </h2>
 
             <div
-              className="text-sm sm:text-base md:text-lg text-third leading-relaxed font-[Poppins]"
+              className="text-sm sm:text-base md:text-lg text-third leading-relaxed font-secondary"
               dangerouslySetInnerHTML={{ __html: data.processDescription }}
             />
           </div>
@@ -774,7 +774,7 @@ function WhyBuyBasic1({
                   </h3>
 
                   {/* DESCRIPTION */}
-                  <p className="text-sm md:text-[15px] text-third/70 leading-relaxed font-[Poppins]">
+                  <p className="text-sm md:text-[15px] text-third/70 leading-relaxed font-secondary">
                     {step.description}
                   </p>
                 </div>
@@ -797,7 +797,7 @@ function WhyBuyBasic1({
             </h2>
 
             <div
-              className="text-third text-lg font-[Poppins] leading-relaxed"
+              className="text-third text-lg font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{ __html: data.inspectionText }}
             />
           </div>
@@ -811,7 +811,7 @@ function WhyBuyBasic1({
               >
                 <CheckCircle2 className="text-primary mt-1" size={16} />
 
-                <p className="text-third font-[Poppins] leading-relaxed">
+                <p className="text-third font-secondary leading-relaxed">
                   {pt}
                 </p>
               </div>
@@ -836,7 +836,7 @@ function WhyBuyBasic1({
             <div className="w-12 h-px bg-primary/40 mx-auto" />
 
             <div
-              className="text-third text-lg font-[Poppins] leading-relaxed"
+              className="text-third text-lg font-secondary leading-relaxed"
               dangerouslySetInnerHTML={{
                 __html: data.customerCommitmentDescription,
               }}
@@ -891,7 +891,7 @@ function WhyBuyBasic1({
                   {/* Review Text */}
                   <div className="relative">
                     <span className="absolute -top-2 -left-2 text-4xl text-secondary/10 font-serif leading-none">&quot;</span>
-                    <p className="text-secondary/80 font-[Poppins] leading-relaxed text-[15px] md:text-base italic pl-2">
+                    <p className="text-secondary/80 font-secondary leading-relaxed text-[15px] md:text-base italic pl-2">
                       {review.reviewText}
                     </p>
                   </div>

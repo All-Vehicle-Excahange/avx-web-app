@@ -1,28 +1,4 @@
-import { Exo, Inter, Lexend_Deca, Montserrat, Poppins, Raleway, Roboto, Manrope, Geist } from "next/font/google";
-
-export const exo = Exo({
-  subsets: ["latin"],
-  variable: "--font-exo",
-  display: "swap",
-});
-
-export const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-export const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-export const lexendDeca = Lexend_Deca({
-  subsets: ["latin"],
-  variable: "--font-lexend",
-  display: "swap",
-});
+import { Montserrat, Poppins, Geist } from "next/font/google";
 
 export const montserrat = Montserrat({
   subsets: ["latin"],
@@ -37,17 +13,14 @@ export const poppins = Poppins({
   display: "swap",
 });
 
-export const raleway = Raleway({
+// Registers italic faces under the same "Poppins" family so italic text keeps real italic glyphs; not preloaded because italics are rare
+export const poppinsItalic = Poppins({
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  style: "italic",
   subsets: ["latin"],
-  variable: "--font-raleway",
+  variable: "--font-poppins-italic",
   display: "swap",
-});
-
-export const roboto = Roboto({
-  weight: ["100", "300", "400", "500", "700", "900"],
-  subsets: ["latin"],
-  variable: "--font-roboto",
-  display: "swap",
+  preload: false,
 });
 
 export const geist = Geist({

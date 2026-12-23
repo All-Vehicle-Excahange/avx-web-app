@@ -211,7 +211,7 @@ export default function SplashScreen({ onComplete }) {
               </span>
               <div className="relative w-[60px] h-[28px]">
                 <Image
-                  src="/qubaLogo.png"
+                  src="/qubaLogo.webp"
                   alt="Quba Infotech Logo"
                   fill
                   className="object-contain"

@@ -1131,7 +1131,7 @@ export default function WhyBuyPremium3({
                   {data.whyBuyHeroTitle}
                 </h2>
                 <div
-                  className="text-primary/55 text-base sm:text-lg font-[Poppins] leading-relaxed"
+                  className="text-primary/55 text-base sm:text-lg font-secondary leading-relaxed"
                   dangerouslySetInnerHTML={{
                     __html: data.whyBuyHeroDescription,
                   }}
@@ -1185,12 +1185,12 @@ export default function WhyBuyPremium3({
                 </div>
                 <div className="flex flex-col gap-6">
                   {paragraphs[0] && (
-                    <p className="text-third/70 text-lg md:text-xl font-[Poppins] leading-relaxed">
+                    <p className="text-third/70 text-lg md:text-xl font-secondary leading-relaxed">
                       {paragraphs[0]}
                     </p>
                   )}
                   {paragraphs[1] && (
-                    <p className="text-third/50 text-base font-[Poppins] leading-relaxed max-w-md">
+                    <p className="text-third/50 text-base font-secondary leading-relaxed max-w-md">
                       {paragraphs[1]}
                     </p>
                   )}
@@ -1250,7 +1250,7 @@ export default function WhyBuyPremium3({
                       <span className="text-primary">Vehicle Selection</span>
                     </h2>
                     <div
-                      className="text-third/60 text-sm sm:text-base font-[Poppins] leading-relaxed"
+                      className="text-third/60 text-sm sm:text-base font-secondary leading-relaxed"
                       dangerouslySetInnerHTML={{
                         __html: data.vehicleSelectionDescription,
                       }}
@@ -1304,7 +1304,7 @@ export default function WhyBuyPremium3({
                   {data.processTitle}
                 </h2>
                 <div
-                  className="text-third/50 text-base font-[Poppins] leading-relaxed"
+                  className="text-third/50 text-base font-secondary leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: data.processDescription }}
                 />
               </div>
@@ -1414,7 +1414,7 @@ export default function WhyBuyPremium3({
                         </h3>
 
                         <div
-                          className="text-[13px] text-third/50 leading-[1.85] font-[Poppins] max-w-md"
+                          className="text-[13px] text-third/50 leading-[1.85] font-secondary max-w-md"
                           dangerouslySetInnerHTML={{ __html: step.description }}
                         />
 
@@ -1483,7 +1483,7 @@ export default function WhyBuyPremium3({
                       }}
                     >
                       <div
-                        className="text-[13px] text-third/50 leading-[1.85] font-[Poppins] px-5 pb-5 pl-17"
+                        className="text-[13px] text-third/50 leading-[1.85] font-secondary px-5 pb-5 pl-17"
                         dangerouslySetInnerHTML={{ __html: step.description }}
                       />
                     </div>
@@ -1507,7 +1507,7 @@ export default function WhyBuyPremium3({
                   {data.inspectionTitle}
                 </h2>
                 <div
-                  className="text-third/60 text-base font-[Poppins] leading-relaxed max-w-md"
+                  className="text-third/60 text-base font-secondary leading-relaxed max-w-md"
                   dangerouslySetInnerHTML={{ __html: data.inspectionText }}
                 />
               </div>
@@ -1527,7 +1527,7 @@ export default function WhyBuyPremium3({
                 <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
                 <div className="absolute inset-0 bg-linear-to-r from-black/30 to-transparent" />
                 <div className="absolute top-5 left-5 flex items-center gap-2">
-                  <span className="text-xs font-[Poppins] text-primary/80 tracking-[0.3em] uppercase">
+                  <span className="text-xs font-secondary text-primary/80 tracking-[0.3em] uppercase">
                     {String(avxInspectionActive + 1).padStart(2, "0")} —{" "}
                     {inspectionPoints[avxInspectionActive]?.split(" ")[0]}
                   </span>
@@ -1599,12 +1599,12 @@ export default function WhyBuyPremium3({
                     </div>
                     <div className="flex flex-col gap-1 flex-1 min-w-0">
                       <span
-                        className={`text-[10px] tracking-[0.3em] uppercase font-[Poppins] font-medium transition-colors duration-300 ${i === avxInspectionActive ? "text-primary/90" : "text-third/40"}`}
+                        className={`text-[10px] tracking-[0.3em] uppercase font-secondary font-medium transition-colors duration-300 ${i === avxInspectionActive ? "text-primary/90" : "text-third/40"}`}
                       >
                         {String(i + 1).padStart(2, "0")} — {point.split(" ")[0]}
                       </span>
                       <span
-                        className={`text-sm font-[Poppins] leading-snug transition-colors duration-300 ${i === avxInspectionActive ? "text-primary" : "text-third/60"}`}
+                        className={`text-sm font-secondary leading-snug transition-colors duration-300 ${i === avxInspectionActive ? "text-primary" : "text-third/60"}`}
                       >
                         {point}
                       </span>
@@ -1646,7 +1646,7 @@ export default function WhyBuyPremium3({
                 {data.customerCommitmentTitle}
               </h2>
               <div
-                className="text-white/70 text-lg md:text-xl font-[Poppins] leading-relaxed max-w-2xl"
+                className="text-white/70 text-lg md:text-xl font-secondary leading-relaxed max-w-2xl"
                 dangerouslySetInnerHTML={{
                   __html: data.customerCommitmentDescription,
                 }}
@@ -1772,7 +1772,7 @@ export default function WhyBuyPremium3({
                         <div className="relative flex-1">
                           <span className="absolute -top-3 -left-3 text-5xl text-primary/10 font-serif leading-none pointer-events-none">&quot;</span>
                           <div
-                            className="text-lg md:text-xl text-primary/80 font-[Poppins] leading-[1.7] italic pl-2"
+                            className="text-lg md:text-xl text-primary/80 font-secondary leading-[1.7] italic pl-2"
                             dangerouslySetInnerHTML={{ __html: reviewText }}
                           />
                         </div>

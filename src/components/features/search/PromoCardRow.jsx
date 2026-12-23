@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import { useQuery } from "@tanstack/react-query";
@@ -16,6 +16,7 @@ function BannerImage({
   mobileSrc,
   alt = "Search promo banner",
   redirectUrl,
+  priority = false,
 }) {
   const finalDesktop = desktopSrc || tabletSrc || mobileSrc;
   const finalTablet = tabletSrc || finalDesktop;
@@ -26,47 +27,44 @@ function BannerImage({
   const hasSeparateImages =
     finalTablet !== finalDesktop || finalMobile !== finalDesktop;
 
-  const content = (
-    <div className="relative w-full h-full">
-      {hasSeparateImages ? (
-        <>
-          {/* Desktop Banner (>= 1024px) */}
-          <Image
-            src={finalDesktop}
-            alt={alt}
-            fill
-            className="hidden lg:block object-cover object-center"
-            priority
+  let content;
+  if (hasSeparateImages) {
+    // <picture> so the browser downloads only the variant for the current breakpoint
+    const common = { alt, fill: true, sizes: "100vw", priority };
+    const desktop = getImageProps({ ...common, src: finalDesktop }).props;
+    const tablet = getImageProps({ ...common, src: finalTablet }).props;
+    const { srcSet: mobileSrcSet, ...mobile } = getImageProps({
+      ...common,
+      src: finalMobile,
+    }).props;
+
+    content = (
+      <div className="relative w-full h-full">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={desktop.srcSet || desktop.src} sizes="100vw" />
+          <source media="(min-width: 640px)" srcSet={tablet.srcSet || tablet.src} sizes="100vw" />
+          <img
+            {...mobile}
+            srcSet={mobileSrcSet}
+            className="w-full h-full object-cover object-center"
           />
-          {/* Tablet Banner (640px - 1023px) */}
-          <Image
-            src={finalTablet}
-            alt={alt ? `${alt} tablet` : "Search promo banner tablet"}
-            fill
-            className="hidden sm:block lg:hidden object-cover object-center"
-            priority
-          />
-          {/* Mobile Banner (< 640px) */}
-          <Image
-            src={finalMobile}
-            alt={alt ? `${alt} mobile` : "Search promo banner mobile"}
-            fill
-            className="block sm:hidden object-cover object-center"
-            priority
-          />
-        </>
-      ) : (
-        /* Single responsive banner for all viewports when no separate tablet/mobile URL is provided */
+        </picture>
+      </div>
+    );
+  } else {
+    content = (
+      <div className="relative w-full h-full">
         <Image
           src={finalDesktop}
           alt={alt}
           fill
+          sizes="100vw"
           className="w-full h-full object-cover object-center"
-          priority
+          priority={priority}
         />
-      )}
-    </div>
-  );
+      </div>
+    );
+  }
 
   if (redirectUrl) {
     return (
@@ -174,7 +172,7 @@ function PromoBanners() {
         loop={slidesData.length > 1}
         className="w-full h-full promo-swiper"
       >
-        {slidesData.map((slide) => (
+        {slidesData.map((slide, index) => (
           <SwiperSlide key={slide.id} className="w-full h-full relative">
             <BannerImage
               desktopSrc={slide.desktopImage}
@@ -182,6 +180,7 @@ function PromoBanners() {
               mobileSrc={slide.mobileImage}
               alt={slide.alt}
               redirectUrl={slide.redirectUrl}
+              priority={index === 0}
             />
           </SwiperSlide>
         ))}

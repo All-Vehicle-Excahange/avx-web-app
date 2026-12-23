@@ -119,7 +119,7 @@ function WhoCanSell() {
             <br />
             <span className="text-fourth/80">on Reecomm?</span>
           </h2>
-          <p className="text-third/70 text-lg font-[Poppins] leading-relaxed max-w-xl">
+          <p className="text-third/70 text-lg font-secondary leading-relaxed max-w-xl">
             Reecomm is built for real people selling their own vehicles — not dealers or aggregators.
           </p>
         </div>
@@ -150,14 +150,14 @@ function WhoCanSell() {
               </div>
 
               {/* Description */}
-              <p className="text-third/65 text-sm leading-[1.7] font-[Poppins] mb-4">
+              <p className="text-third/65 text-sm leading-[1.7] font-secondary mb-4">
                 {seller.description}
               </p>
 
               {/* Details list */}
               <div className="mt-auto space-y-2 pt-4 border-t border-primary/10">
                 {seller.details.map((detail, idx) => (
-                  <p key={idx} className="text-xs leading-relaxed font-[Poppins] text-third/80">
+                  <p key={idx} className="text-xs leading-relaxed font-secondary text-third/80">
                     <strong className="text-primary font-medium">{detail.key}:</strong> {detail.val}
                   </p>
                 ))}
@@ -172,13 +172,13 @@ function WhoCanSell() {
             <svg className="w-5 h-5 text-third shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-third/75 text-sm font-[Poppins] leading-relaxed">
+            <p className="text-third/75 text-sm font-secondary leading-relaxed">
               Individual sellers can list <span className="text-primary font-semibold">1 active vehicle at a time.</span> You can sell up to <span className="text-primary font-semibold">3 vehicles total</span> on Reecomm. Once sold, your slot reopens immediately.
             </p>
           </div>
           <button
             onClick={handleStartSelling}
-            className="shrink-0 inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 border rounded-md border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/40 transition text-sm font-semibold text-primary font-[Poppins] whitespace-nowrap"
+            className="shrink-0 inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 border rounded-md border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/40 transition text-sm font-semibold text-primary font-secondary whitespace-nowrap"
           >
             Become a Seller →
           </button>

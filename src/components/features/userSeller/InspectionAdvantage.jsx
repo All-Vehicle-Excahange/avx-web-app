@@ -104,12 +104,12 @@ export default function InspectionAdvantage() {
 
             {/* copy */}
             <div className="space-y-4">
-              <p className="text-[15px] leading-[1.8] text-third font-[Poppins]">
+              <p className="text-[15px] leading-[1.8] text-third font-secondary">
                 Buyers make decisions faster when they trust what they see.
                 Getting your vehicle inspected by Reecomm before listing removes
                 the biggest barrier in every used vehicle sale — doubt.
               </p>
-              <p className="text-[15px] leading-[1.8] text-third/85 font-[Poppins]">
+              <p className="text-[15px] leading-[1.8] text-third/85 font-secondary">
                 Inspection puts the facts on the table. No negotiation games. No
                 uncomfortable questions about condition. Buyers arrive informed
                 and ready.

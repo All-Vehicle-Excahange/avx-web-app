@@ -8,6 +8,7 @@ import {
   getAndSearchModel,
 } from "@/services/filter";
 import InputField from "@/components/ui/inputField";
+import { getCdnImageUrl, IMAGE_PRESETS } from "@/lib/cdnImage";
 
 export default function BrandModelFilter({
   selectedBrands = [],
@@ -734,7 +735,7 @@ export default function BrandModelFilter({
                           }`}
                         >
                           <img
-                            src={brand.logo}
+                            src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
                             alt={brand.label}
                             className="w-full h-full object-contain"
                             loading="lazy"
