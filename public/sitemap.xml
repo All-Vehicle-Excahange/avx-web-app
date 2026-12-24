@@ -30,7 +30,7 @@
     <loc>https://www.reecomm.com/api/sitemap/two-wheelers.xml</loc>
     <lastmod>2026-12-23T15:00:58.000Z</lastmod>
   </sitemap>
-  <!-- Search slug landings from search_index (dynamic) -->
+  <!-- Multi-filter car landings from live inventory: model/brand × budget × place, fuel/body × place (dynamic) -->
   <sitemap>
     <loc>https://www.reecomm.com/api/sitemap/search-pages.xml</loc>
     <lastmod>2026-12-23T15:00:58.000Z</lastmod>

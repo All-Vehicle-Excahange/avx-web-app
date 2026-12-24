@@ -4,7 +4,8 @@ const path = require("path");
 /**
  * Build src/data/indexableHubs.json: the /search/* hubs that are safe to list
  * in sitemaps. A hub is kept only if its live page returns 200, has no
- * noindex robots meta, and does not redirect.
+ * noindex robots meta, and does not redirect. Hubs that fail go to
+ * src/data/nonIndexableHubs.json, which search-pages.xml uses to skip them.
  *
  * Usage:
  *   node src/scripts/generateIndexableHubs.js                  (localhost:3000)
@@ -20,6 +21,7 @@ const BASE = (
 const CONCURRENCY = 12;
 const ENDPOINTS = ["brands", "models", "geo-brands", "two-wheelers", "search-pages"];
 const OUT_FILE = path.join(process.cwd(), "src", "data", "indexableHubs.json");
+const DENY_FILE = path.join(process.cwd(), "src", "data", "nonIndexableHubs.json");
 const STATE_DIR = path.join(process.cwd(), "public", "sitemaps");
 
 const LOC_RE = /<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g;
@@ -85,12 +87,15 @@ async function checkHub(p) {
   const dropped = candidates.filter((p) => results.get(p) !== "ok");
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(kept, null, 2) + "\n");
+  fs.writeFileSync(DENY_FILE, JSON.stringify(dropped, null, 2) + "\n");
 
   const tally = {};
   for (const p of dropped) tally[results.get(p)] = (tally[results.get(p)] || 0) + 1;
   console.log(`Kept ${kept.length} indexable hubs, dropped ${dropped.length}`);
   if (Object.keys(tally).length) console.log("Dropped by reason:", tally);
-  console.log(`Wrote ${path.relative(process.cwd(), OUT_FILE)}`);
+  console.log(
+    `Wrote ${path.relative(process.cwd(), OUT_FILE)} and ${path.relative(process.cwd(), DENY_FILE)}`,
+  );
 })().catch((err) => {
   console.error("generateIndexableHubs failed:", err.message);
   process.exit(1);
