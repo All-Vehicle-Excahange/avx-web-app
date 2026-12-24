@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { useQuery } from "@tanstack/react-query";
+import { getOfferVehicles } from "@/services/vehicle.service";
+
 const SnowfallWithPile = dynamic(() => import("./SnowfallWithPile"), { ssr: false });
 const ChristmasCornerDecor = dynamic(() => import("./ChristmasCornerDecor"), { ssr: false });
 
@@ -15,6 +18,16 @@ export function ChristmasGlobalEffects() {
   const [showEffects, setShowEffects] = useState(false);
   const [showSnow, setShowSnow] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
+  const { data: offerData } = useQuery({
+    queryKey: ["offer-vehicles", { pageNo: 1, size: 4 }],
+    queryFn: () => getOfferVehicles({ pageNo: 1, size: 4 }),
+    staleTime: 1000 * 60 * 5,
+    enabled: ENABLE_CHRISTMAS_THEME,
+  });
+
+  const payload = offerData?.data ?? offerData;
+  const isLive = payload?.isLive === true;
 
   // Snow canvas runs a rAF loop and the corner decor loads images; reveal both
   // after load so they don't add to TBT/LCP. On phones/tablets the snow only
@@ -61,7 +74,7 @@ export function ChristmasGlobalEffects() {
     };
   }, []);
 
-  if (!ENABLE_CHRISTMAS_THEME || !showEffects) return null;
+  if (!ENABLE_CHRISTMAS_THEME || !isLive || !showEffects) return null;
 
   return (
     <>
