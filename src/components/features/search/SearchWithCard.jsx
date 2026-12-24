@@ -3397,6 +3397,7 @@ export default function SearchWithCard({
           <AdSenseAd
             enabled={adsEnabled}
             slot={process.env.NEXT_PUBLIC_ADSENSE_SEARCH_PROMO_SLOT}
+            format="horizontal"
             className="col-span-full w-full mb-4"
           />
 
