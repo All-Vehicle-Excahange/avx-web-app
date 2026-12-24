@@ -13,6 +13,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { buildVehicleImageAlt } from "@/lib/vehicleImage";
+import { useQuery } from "@tanstack/react-query";
+import { getOfferVehicles } from "@/services/vehicle.service";
 import { generateInspectionCoupon } from "@/services/inspection.service";
 import InspectionCouponPopup from "./InspectionCouponPopup";
 
@@ -21,12 +23,21 @@ export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
   const [generatedCoupon, setGeneratedCoupon] = useState(null);
   const [showCouponPopup, setShowCouponPopup] = useState(false);
 
+  const { data: offerData } = useQuery({
+    queryKey: ["offer-vehicles", { pageNo: 1, size: 4 }],
+    queryFn: () => getOfferVehicles({ pageNo: 1, size: 4 }),
+    staleTime: 1000 * 60 * 5,
+  });
+  const isChristmasLive = (offerData?.data ?? offerData)?.isLive === true;
+
   const handleClose = useCallback(async () => {
     setIsClosing(true);
     setTimeout(() => {
       setIsClosing(false);
       onClose?.();
     }, 150);
+
+    if (!isChristmasLive) return;
 
     try {
       const res = await generateInspectionCoupon();
@@ -38,7 +49,7 @@ export default function OfferSubmittedPopup({ isOpen, onClose, vehicle }) {
     } catch (err) {
       console.error("Failed to generate inspection coupon:", err);
     }
-  }, [onClose]);
+  }, [onClose, isChristmasLive]);
 
   const handleFindNextRide = useCallback(() => {
     if (typeof window !== "undefined") {
