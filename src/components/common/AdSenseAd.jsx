@@ -17,6 +17,7 @@ const ADSENSE_CLIENT =
 export default function AdSenseAd({
   slot,
   format = "auto",
+  layout,
   fullWidthResponsive = true,
   className = "",
   style,
@@ -215,6 +216,7 @@ export default function AdSenseAd({
           data-ad-client={ADSENSE_CLIENT}
           data-ad-slot={slot}
           data-ad-format={format}
+          {...(layout ? { "data-ad-layout": layout } : {})}
           data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
         />
       </div>

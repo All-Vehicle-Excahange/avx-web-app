@@ -347,8 +347,9 @@ export default function BlogDetails({ id }) {
 
         <AdSenseAd
           slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_INARTICLE_SLOT}
+          format="horizontal"
           enabled={adsEnabled}
-          className="my-8"
+          className="w-full mx-auto my-8"
           aria-label="Advertisement"
         />
 
@@ -389,6 +390,15 @@ export default function BlogDetails({ id }) {
                   </a>
                 ))}
               </nav>
+            </div>
+
+            <div className="hidden lg:block">
+              <AdSenseAd
+                slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_SIDEBAR_SLOT}
+                enabled={adsEnabled}
+                className="w-full"
+                aria-label="Advertisement"
+              />
             </div>
           </aside>
 
@@ -454,6 +464,16 @@ export default function BlogDetails({ id }) {
                       </>
                     )}
                   </div>
+                  {idx === 1 && sections.length >= 3 && (
+                    <AdSenseAd
+                      slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_MID_ARTICLE_SLOT}
+                      format="fluid"
+                      layout="in-article"
+                      enabled={adsEnabled}
+                      className="w-full my-8"
+                      aria-label="Advertisement"
+                    />
+                  )}
                 </article>
               );
             })}
@@ -461,9 +481,10 @@ export default function BlogDetails({ id }) {
         </div>
 
         <AdSenseAd
-          slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_END_SLOT}
+          slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_MULTIPLEX_SLOT}
+          format="autorelaxed"
           enabled={adsEnabled}
-          className="mt-12 mb-4"
+          className="w-full mt-12 mb-4"
           aria-label="Advertisement"
         />
 
