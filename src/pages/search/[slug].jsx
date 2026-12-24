@@ -313,6 +313,12 @@ function SearchContent({
       )}
       <Layout>
         <LazyMount>
+          <AdSenseAd
+            enabled={adsEnabled}
+            slot={process.env.NEXT_PUBLIC_ADSENSE_SEARCH_CONSULTANTS_SLOT}
+            format="horizontal"
+            className="w-full mx-auto pt-0 pb-6 md:pb-8"
+          />
           <AutoConsualt
             limit={4}
             data={consultants}

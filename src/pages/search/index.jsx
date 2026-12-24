@@ -12,6 +12,7 @@ import ScrollDownArrow from "@/components/ui/ScrollDownArrow";
 import FooterLink from "@/components/layout/FooterLink";
 import ReletedToSearch from "@/components/features/search/ReletedToSearch";
 import AutoConsualt from "@/components/features/search/AutoConsualt";
+import AdSenseAd from "@/components/common/AdSenseAd";
 import { buildSlugFromSearchQuery } from "@/lib/seo";
 
 function Index({ seo }) {
@@ -130,6 +131,11 @@ function SearchContent({
         </Layout>
       )}
       <Layout>
+        <AdSenseAd
+          slot={process.env.NEXT_PUBLIC_ADSENSE_SEARCH_CONSULTANTS_SLOT}
+          format="horizontal"
+          className="w-full mx-auto pt-0 pb-6 md:pb-8"
+        />
         <AutoConsualt
           limit={4}
           data={consultants}
