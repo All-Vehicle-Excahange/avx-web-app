@@ -177,7 +177,7 @@ function Home() {
         <AdSenseAd
           slot={process.env.NEXT_PUBLIC_ADSENSE_HOME_BANNER_SLOT}
           format="horizontal"
-          className="w-full max-w-[970px] mx-auto pt-0 pb-6 md:pb-8"
+          className="w-full mx-auto pt-0 pb-6 md:pb-8"
         />
         <ShowcaseSection />
       </Layout>
@@ -215,7 +215,7 @@ function Home() {
           <AdSenseAd
             slot={process.env.NEXT_PUBLIC_ADSENSE_HOME_TOPPICKS_SLOT}
             format="horizontal"
-            className="w-full max-w-[970px] mx-auto pt-0 pb-6 md:pb-8"
+            className="w-full mx-auto pt-0 pb-6 md:pb-8"
           />
           <TopPicsSection />
         </LazyMount>
