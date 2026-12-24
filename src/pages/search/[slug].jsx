@@ -738,26 +738,28 @@ export async function getServerSideProps(context) {
       );
       if (cityRes.ok) {
         const cityJson = await cityRes.json();
-        const foundCity = cityJson?.data?.find(
-          (c) => c.cityName.toLowerCase() === searchLocation.toLowerCase()
+        const locationLower = searchLocation.toLowerCase();
+        // States like Delhi also have a city with the same name; the state hub wins.
+        const foundState = cityJson?.data?.find(
+          (c) => c.stateName?.toLowerCase() === locationLower
         );
-        if (foundCity) {
+        const foundCity = foundState
+          ? null
+          : cityJson?.data?.find(
+              (c) => c.cityName?.toLowerCase() === locationLower
+            );
+        if (foundState) {
+          initialFilters.stateId = foundState.stateId;
+          initialFilters.stateName = foundState.stateName;
+          initialFilters.location = foundState.stateName;
+          initialFilters.cityName = "";
+        } else if (foundCity) {
           initialFilters.cityId = foundCity.cityId;
           initialFilters.stateId = foundCity.stateId;
           initialFilters.cityName = foundCity.cityName;
           initialFilters.location = foundCity.cityName;
           if (foundCity.stateName) {
             initialFilters.stateName = foundCity.stateName;
-          }
-        } else {
-          const foundState = cityJson?.data?.find(
-            (c) => c.stateName.toLowerCase() === searchLocation.toLowerCase()
-          );
-          if (foundState) {
-            initialFilters.stateId = foundState.stateId;
-            initialFilters.stateName = foundState.stateName;
-            initialFilters.location = foundState.stateName;
-            initialFilters.cityName = "";
           }
         }
       }

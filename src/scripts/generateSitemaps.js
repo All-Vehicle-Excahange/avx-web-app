@@ -1,18 +1,21 @@
 const fs = require("fs");
 const path = require("path");
+const { generateVehicleSlug } = require("../lib/vehicleSlug");
+const { getCdnImageUrl } = require("../lib/cdnImage.cjs");
 
 /**
- * Generate per-state city sitemaps directly from live SEO vehicle inventory.
+ * Generate per-state car sitemaps directly from live SEO vehicle inventory.
  *
- * Only emits state sitemaps and city/state landing URLs that have >= 1 active
- * vehicle in live inventory (cars or two-wheelers). States with 0 vehicles are
- * never written, and any stale empty state XML files are removed.
+ * Each state file lists the state hub plus every live car listing in that
+ * state, with up to MAX_IMAGES_PER_VEHICLE <image:image> entries per listing.
+ * States with 0 cars are never written, and stale state XML files are removed.
  */
 
 const BASE_URL = "https://www.reecomm.com";
 const SEO_VEHICLES_API =
   "https://api.reecomm.online/api/v1/website/homefeed/vehicles/seo";
 const OUTPUT_DIR = path.join(process.cwd(), "public", "sitemaps");
+const MAX_IMAGES_PER_VEHICLE = 3;
 
 function slugifyPlace(name) {
   return String(name || "")
@@ -32,15 +35,70 @@ function escapeXml(str) {
     .replace(/'/g, "&apos;");
 }
 
-function buildUrlset(entries, lastmod) {
+function collectImages(vehicle) {
+  const images = [];
+  const add = (url) => {
+    if (url && typeof url === "string" && !images.includes(url)) images.push(url);
+  };
+  add(vehicle.thumbnailUrl);
+  (vehicle.imageUrls || []).forEach(add);
+  (vehicle.vehiclePhotos || []).forEach((img) =>
+    add(typeof img === "string" ? img : img?.url || img?.photoUrl),
+  );
+  (vehicle.vehicleImages || []).forEach((img) =>
+    add(typeof img === "string" ? img : img?.imageUrl || img?.url),
+  );
+  return images;
+}
+
+function buildVehicleEntry(vehicle, fallbackLastmod) {
+  const city = String(vehicle.cityName || vehicle.address?.city || "")
+    .split(",")[0]
+    .trim();
+  const fuel = String(vehicle.fuelType || "").replace(/_/g, " ");
+  const title =
+    `${vehicle.yearOfMfg || ""} ${vehicle.makerName || vehicle.makeName || ""} ${vehicle.modelName || ""} ${vehicle.variantName || ""}`
+      .replace(/\s+/g, " ")
+      .trim();
+  const caption = [title, fuel, city ? `in ${city}` : "", "| Reecomm"]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const images = collectImages(vehicle)
+    .slice(0, MAX_IMAGES_PER_VEHICLE)
+    .map((url) => getCdnImageUrl(url, { preset: "card" }) || url);
+
+  return {
+    loc: `${BASE_URL}/vehicle/details/${generateVehicleSlug(vehicle)}/${vehicle.id}`,
+    lastmod: new Date(
+      vehicle.updatedAt || vehicle.createdAt || fallbackLastmod,
+    ).toISOString(),
+    changefreq: "daily",
+    priority: "0.8",
+    images,
+    title,
+    caption,
+  };
+}
+
+function buildUrlset(entries, fallbackLastmod) {
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-  for (const { loc, changefreq, priority } of entries) {
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
+  xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+  for (const entry of entries) {
     xml += `  <url>\n`;
-    xml += `    <loc>${escapeXml(loc)}</loc>\n`;
-    xml += `    <lastmod>${lastmod}</lastmod>\n`;
-    xml += `    <changefreq>${changefreq}</changefreq>\n`;
-    xml += `    <priority>${priority}</priority>\n`;
+    xml += `    <loc>${escapeXml(entry.loc)}</loc>\n`;
+    xml += `    <lastmod>${entry.lastmod || fallbackLastmod}</lastmod>\n`;
+    xml += `    <changefreq>${entry.changefreq}</changefreq>\n`;
+    xml += `    <priority>${entry.priority}</priority>\n`;
+    for (const img of entry.images || []) {
+      xml += `    <image:image>\n`;
+      xml += `      <image:loc>${escapeXml(img)}</image:loc>\n`;
+      xml += `      <image:title>${escapeXml(entry.title)}</image:title>\n`;
+      xml += `      <image:caption>${escapeXml(entry.caption)}</image:caption>\n`;
+      xml += `    </image:image>\n`;
+    }
     xml += `  </url>\n`;
   }
   xml += `</urlset>\n`;
@@ -74,17 +132,15 @@ async function generateSitemaps() {
   const vehicles = await fetchAllLiveVehicles();
   console.log(`[generateSitemaps] Loaded ${vehicles.length} live vehicles`);
 
-  // stateSlug -> Map<loc, { loc, changefreq, priority }>
+  const now = new Date().toISOString();
+
+  // stateSlug -> Map<loc, entry>
   const byState = new Map();
 
   for (const v of vehicles) {
     const stateSlug = slugifyPlace(v.stateName || v.address?.state || "");
     if (!stateSlug) continue;
 
-    const cityRaw = String(v.cityName || v.address?.city || "")
-      .split(",")[0]
-      .trim();
-    const citySlug = slugifyPlace(cityRaw);
     const subType = String(v.vehicleSubType || "").toUpperCase();
     const isTwoWheeler =
       String(v.vehicleType || "").toUpperCase().includes("TWO") ||
@@ -103,9 +159,16 @@ async function generateSitemaps() {
     if (!urlMap.has(stateLoc)) {
       urlMap.set(stateLoc, {
         loc: stateLoc,
+        lastmod: now,
         changefreq: "daily",
         priority: "0.9",
+        isHub: true,
       });
+    }
+
+    if (v.id) {
+      const entry = buildVehicleEntry(v, now);
+      if (!urlMap.has(entry.loc)) urlMap.set(entry.loc, entry);
     }
   }
 
@@ -115,13 +178,13 @@ async function generateSitemaps() {
     .filter((f) => /^buy-used-cars-.*\.xml$/.test(f));
 
   const activeFiles = new Set();
-  const now = new Date().toISOString();
   const sortedStates = [...byState.keys()].sort();
 
   for (const stateSlug of sortedStates) {
-    const entries = [...byState.get(stateSlug).values()].sort((a, b) =>
-      a.loc.localeCompare(b.loc),
-    );
+    const entries = [...byState.get(stateSlug).values()].sort((a, b) => {
+      if (a.isHub !== b.isHub) return a.isHub ? -1 : 1;
+      return a.loc.localeCompare(b.loc);
+    });
     if (entries.length === 0) continue;
 
     const fileName = `buy-used-cars-${stateSlug}.xml`;

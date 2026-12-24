@@ -1822,12 +1822,13 @@ export default function SearchWithCard({
 
           const targetCity = selectedCityName;
           if (targetCity) {
-            const found = mapped.find(
-              (c) =>
-                c.label.trim().toLowerCase() === targetCity.trim().toLowerCase() ||
-                c.label.trim().toLowerCase().includes(targetCity.trim().toLowerCase()) ||
-                targetCity.trim().toLowerCase().includes(c.label.trim().toLowerCase())
-            );
+            const target = targetCity.trim().toLowerCase();
+            const found =
+              mapped.find((c) => c.label.trim().toLowerCase() === target) ||
+              mapped.find((c) => {
+                const label = c.label.trim().toLowerCase();
+                return label.includes(target) || target.includes(label);
+              });
             if (found && (!selectedCityId || selectedCityId !== found.value)) {
               setSelectedCityId(Number(found.value));
               setSelectedCityName(found.label);
