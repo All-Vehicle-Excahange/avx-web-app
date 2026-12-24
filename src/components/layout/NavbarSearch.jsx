@@ -1098,6 +1098,20 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
     return matched.length > 0 ? matched.slice(0, 6) : apiBrandsList.slice(0, 6);
   }, [popularMakersList, apiBrandsList]);
 
+  // Mobile popular brands selection for 8-grid (4x2 on small screens)
+  const mobilePopularBrands = useMemo(() => {
+    if (popularMakersList.length > 0) {
+      return popularMakersList.slice(0, 8);
+    }
+    const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda", "kia", "mg"];
+    const matched = apiBrandsList.filter((b) => {
+      const makeName = b.makeName?.toLowerCase() || "";
+      if (makeName === "mahindra renault") return false;
+      return popularNames.some((name) => makeName.includes(name));
+    });
+    return matched.length > 0 ? matched.slice(0, 8) : apiBrandsList.slice(0, 8);
+  }, [popularMakersList, apiBrandsList]);
+
   // ── Render Suggestions Column Content ──
   const renderSuggestionsContent = () => (
     <div className="flex flex-col w-full h-full bg-white overscroll-contain">
@@ -2173,33 +2187,63 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
           <div
             ref={mobileModalRef}
             onMouseDown={(e) => e.stopPropagation()}
-            className={`${poppins.variable} ${geist.variable} ${montserrat.variable} fixed inset-0 z-[99999] bg-white flex flex-col overscroll-contain animate-in fade-in duration-200 font-secondary text-gray-900`}
+            className={`${poppins.variable} ${geist.variable} ${montserrat.variable} fixed inset-0 z-[99999] bg-white flex flex-col overscroll-contain font-secondary text-gray-900`}
             style={{
               fontFamily: "var(--font-poppins), sans-serif",
+              animation: "mobileSearchReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards",
             }}
           >
+            <style>{`
+              @keyframes mobileSearchReveal {
+                0% {
+                  clip-path: circle(0% at 88% 5%);
+                  opacity: 0.6;
+                }
+                100% {
+                  clip-path: circle(150% at 88% 5%);
+                  opacity: 1;
+                }
+              }
+              @keyframes mobileSearchBarExpand {
+                0% {
+                  transform: scaleX(0.35);
+                  opacity: 0.4;
+                }
+                100% {
+                  transform: scaleX(1);
+                  opacity: 1;
+                }
+              }
+            `}</style>
             {/* Top Bar with Search Input & Theme-Styled Remove/Close Button */}
             <div className="flex items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3 border-b border-gray-100 bg-white shrink-0">
               {/* Search Input Box */}
-              <div className="flex-1 flex items-center h-10 sm:h-11 px-3 rounded-full bg-gray-100 border border-gray-200/80 focus-within:border-fourth/50 focus-within:bg-white focus-within:ring-2 focus-within:ring-fourth/10 transition-all">
+              <div
+                className="flex-1 flex items-center h-10 sm:h-11 px-3 rounded-full bg-gray-100 border border-gray-200/80 focus-within:border-fourth/50 focus-within:bg-white focus-within:ring-2 focus-within:ring-fourth/10 transition-all origin-right"
+                style={{
+                  animation: "mobileSearchBarExpand 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+                }}
+              >
                 <Search className="w-4 h-4 text-gray-400 mr-2 shrink-0" />
-                <input
-                  ref={mobileSearchInputRef}
-                  autoFocus
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      if (searchQuery.trim()) {
-                        executeSearch(searchQuery.trim());
-                        closeMobileSearch();
+                <div className="flex-1 h-full flex items-center overflow-hidden">
+                  <input
+                    ref={mobileSearchInputRef}
+                    autoFocus
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        if (searchQuery.trim()) {
+                          executeSearch(searchQuery.trim());
+                          closeMobileSearch();
+                        }
                       }
-                    }
-                  }}
-                  className="w-full h-full bg-transparent focus:outline-none text-[13px] font-medium text-gray-800 placeholder:text-gray-400"
-                  placeholder="Search brand, model, city..."
-                />
+                    }}
+                    className="w-[123%] sm:w-full h-full bg-transparent focus:outline-none text-[16px] sm:text-[13px] origin-left scale-[0.8125] sm:scale-100 font-medium text-gray-800 placeholder:text-gray-400"
+                    placeholder="Search brand, model, city..."
+                  />
+                </div>
                 {searchQuery && (
                   <button
                     type="button"
@@ -2332,8 +2376,8 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                       <span className="text-[12px]">Popular Brands</span>
                     </div>
                     <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                      {popularBrands.length === 0 ? (
-                        [...Array(6)].map((_, idx) => (
+                      {mobilePopularBrands.length === 0 ? (
+                        [...Array(8)].map((_, idx) => (
                           <div
                             key={`mob-popular-skel-${idx}`}
                             className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl border border-gray-100 bg-white animate-pulse"
@@ -2343,7 +2387,7 @@ export default function NavbarSearch({ heroMode = false, scrolled = false }) {
                           </div>
                         ))
                       ) : (
-                        popularBrands.map((brand, idx) => (
+                        mobilePopularBrands.map((brand, idx) => (
                           <div
                             key={`mob-brand-${idx}`}
                             onClick={() => {
