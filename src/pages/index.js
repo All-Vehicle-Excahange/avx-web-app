@@ -174,6 +174,11 @@ function Home() {
       {/* <RecentlyVisitedSection /> */}
 
       <Layout>
+        <AdSenseAd
+          slot={process.env.NEXT_PUBLIC_ADSENSE_HOME_BANNER_SLOT}
+          format="horizontal"
+          className="max-w-[970px] mx-auto pt-4 md:pt-6"
+        />
         <ShowcaseSection />
       </Layout>
 
@@ -209,10 +214,6 @@ function Home() {
         <LazyMount rootMargin={HOME_LAZY_MARGIN}>
           <TopPicsSection />
         </LazyMount>
-        <AdSenseAd
-          slot={process.env.NEXT_PUBLIC_ADSENSE_HOME_BANNER_SLOT}
-          className="py-4 md:py-6"
-        />
       </Layout>
 
       {/* </Layout> */}

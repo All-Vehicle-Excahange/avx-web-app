@@ -167,27 +167,55 @@ export default function AdSenseAd({
     );
   }
 
+  const isPending = status === "pending";
+
   return (
     <div
       className={`relative max-w-full overflow-hidden z-0 ${className || "w-full"}`.trim()}
       style={style}
       aria-label={showAd ? ariaLabel : undefined}
     >
-      <ins
-        ref={insRef}
-        className="adsbygoogle"
-        style={{
-          display: "block",
-          width: "100%",
-          maxWidth: "100%",
-          overflow: "hidden",
-          minHeight: showAd ? undefined : 90,
-        }}
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={slot}
-        data-ad-format={format}
-        data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
-      />
+      <div
+        className={`relative w-full rounded-lg overflow-hidden transition-colors ${
+          isPending
+            ? "bg-white/[0.04] border border-white/10 min-h-[90px] flex items-center justify-center"
+            : ""
+        }`}
+      >
+        {showAd && (
+          <span className="inline-block mb-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/50 bg-white/5 border border-white/10 rounded">
+            AD
+          </span>
+        )}
+        {isPending && (
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <div className="relative flex items-center justify-center w-9 h-9">
+              <span className="absolute inset-0 rounded-full border-2 border-white/15 border-t-white/60 animate-spin" />
+              <span className="text-[10px] font-bold tracking-wider text-white/60">
+                AD
+              </span>
+            </div>
+          </div>
+        )}
+        <ins
+          ref={insRef}
+          className="adsbygoogle"
+          style={{
+            display: "block",
+            width: "100%",
+            maxWidth: "100%",
+            overflow: "hidden",
+            minHeight: showAd ? undefined : 90,
+          }}
+          data-ad-client={ADSENSE_CLIENT}
+          data-ad-slot={slot}
+          data-ad-format={format}
+          data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
+        />
+      </div>
     </div>
   );
 }
