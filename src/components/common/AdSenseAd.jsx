@@ -171,19 +171,19 @@ export default function AdSenseAd({
 
   return (
     <div
-      className={`relative max-w-full overflow-hidden z-0 ${className || "w-full"}`.trim()}
+      className={`relative overflow-hidden z-0 ${className || "w-full max-w-full"}`.trim()}
       style={style}
       aria-label={showAd ? ariaLabel : undefined}
     >
       <div
-        className={`relative w-full rounded-lg overflow-hidden transition-colors ${
+        className={`relative w-full rounded-lg overflow-hidden transition-colors flex flex-col items-center ${
           isPending
-            ? "bg-white/[0.04] border border-white/10 min-h-[90px] flex items-center justify-center"
+            ? "bg-white/[0.04] border border-white/10 min-h-[90px] justify-center"
             : ""
         }`}
       >
         {showAd && (
-          <span className="inline-block mb-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/50 bg-white/5 border border-white/10 rounded">
+          <span className="pointer-events-none absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/85 bg-black/60 backdrop-blur-sm border border-white/15 rounded">
             AD
           </span>
         )}
@@ -207,6 +207,8 @@ export default function AdSenseAd({
             display: "block",
             width: "100%",
             maxWidth: "100%",
+            margin: "0 auto",
+            textAlign: "center",
             overflow: "hidden",
             minHeight: showAd ? undefined : 90,
           }}
