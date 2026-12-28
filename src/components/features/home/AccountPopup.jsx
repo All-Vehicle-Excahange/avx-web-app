@@ -688,7 +688,7 @@ export default function AccountPopup({ open, onClosePopup }) {
                   onClick={handleLogout}
                   loading={isLoggingOut}
                   loadingText="Logging out..."
-                  className="flex items-center justify-center gap-2"
+                  className="flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   {isLoggingOut ? (
                     <>

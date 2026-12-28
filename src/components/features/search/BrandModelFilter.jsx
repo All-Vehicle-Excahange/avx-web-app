@@ -735,7 +735,7 @@ export default function BrandModelFilter({
                           }`}
                         >
                           <img
-                            src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
+                            src={brand.logo}
                             alt={brand.label}
                             className="w-full h-full object-contain"
                             loading="lazy"
