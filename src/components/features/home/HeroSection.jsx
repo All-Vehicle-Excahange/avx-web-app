@@ -90,7 +90,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-x-clip overflow-y-visible bg-linear-to-b from-[#15161a] via-[#101114] to-[#0b0c0e]">
+    <section className="relative z-30 min-h-screen w-full flex flex-col justify-between items-center overflow-x-clip overflow-y-visible bg-linear-to-b from-[#15161a] via-[#101114] to-[#0b0c0e]">
       {/* Top Banner Carousel - Full height below top bar with no mask or bottom black cutoff */}
       <div
         className="absolute inset-0 z-0 overflow-hidden pointer-events-none"

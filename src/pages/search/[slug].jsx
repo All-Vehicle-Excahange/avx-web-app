@@ -222,6 +222,40 @@ function SlugSearchPage({
             }}
           />
         )}
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://www.reecomm.com",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Search",
+                  item: "https://www.reecomm.com/search",
+                },
+                ...(seo?.canonical
+                  ? [
+                      {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: seo?.h1 || seo?.title || "Used Vehicles",
+                        item: seo.canonical,
+                      },
+                    ]
+                  : []),
+              ],
+            }),
+          }}
+        />
       </Head>
       <Suspense fallback={null}>
         <SearchContent

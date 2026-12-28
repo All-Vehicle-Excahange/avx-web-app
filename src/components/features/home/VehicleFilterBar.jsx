@@ -2414,10 +2414,13 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                               >
                                 {b.logo && (
                                   <img
-                                    src={getCdnImageUrl(b.logo, IMAGE_PRESETS.thumb)}
+                                    src={b.logo}
                                     alt={b.makeDisplay}
                                     loading="lazy"
                                     decoding="async"
+                                    onError={(e) => {
+                                      e.currentTarget.style.display = "none";
+                                    }}
                                     className="w-5 h-5 object-contain rounded bg-white p-0.5 shrink-0"
                                   />
                                 )}
@@ -2938,6 +2941,8 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
 
                   <button
                     onClick={() => {
+                      setIsBrandsLoading(true);
+                      setBrandOptions([]);
                       setHeroMainTab("bikes");
                       setInternalActiveType("vehicle");
                       setVehicleType("2 Wheeler");
@@ -2989,18 +2994,38 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                     </span>
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    {(() => {
+                    {isBrandsLoading ? (
+                      Array.from({ length: 6 }).map((_, idx) => (
+                        <div
+                          key={`popular-skel-${idx}`}
+                          className="flex flex-col items-center justify-center gap-1.5 px-1.5 py-2 bg-white/10 border border-white/10 rounded-xl animate-pulse"
+                        >
+                          <div className="h-7 w-10 rounded bg-white/15" />
+                          <div className="h-2.5 w-12 rounded bg-white/15" />
+                        </div>
+                      ))
+                    ) : (() => {
                       const displayBrands = (() => {
-                        if (popularMakersList.length > 0) {
+                        if (vehicleType === "4 Wheeler" && popularMakersList.length > 0) {
                           return popularMakersList.slice(0, 6);
                         }
-                        const popularNames = ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"];
-                        const popularBrands = apiBrandsList.filter(b => {
+                        const popularNames =
+                          vehicleType === "4 Wheeler"
+                            ? ["maruti", "hyundai", "tata", "mahindra", "toyota", "honda"]
+                            : ["honda", "hero", "tvs", "bajaj", "yamaha", "royal enfield"];
+                        const sourceBrands =
+                          brandOptions.length > 0 ? brandOptions : apiBrandsList;
+                        const popularBrands = sourceBrands.filter((b) => {
                           const makeName = b.makeName?.toLowerCase() || "";
                           if (makeName === "mahindra renault") return false;
-                          return popularNames.some(name => makeName.includes(name));
+                          return popularNames.some((name) => makeName.includes(name));
                         });
-                        return popularBrands.length > 0 ? popularBrands.slice(0, 6) : apiBrandsList.slice(0, 6);
+                        if (popularBrands.length < 6) {
+                          const existingIds = new Set(popularBrands.map((b) => b.makeId));
+                          const extra = sourceBrands.filter((b) => !existingIds.has(b.makeId));
+                          return [...popularBrands, ...extra].slice(0, 6);
+                        }
+                        return popularBrands.slice(0, 6);
                       })();
 
                       return displayBrands.map((brand, idx) => (
@@ -3022,24 +3047,27 @@ export default function VehicleFilterBar({ activeType = "vehicle", isDarkBanner 
                               `/search?brand=${encodeURIComponent(brand.makeName)}`,
                             );
                           }}
-                          className="flex flex-col items-center justify-center gap-1.5 p-2 bg-[#161616] hover:bg-[#202020] border border-neutral-800/80 rounded-xl cursor-pointer transition-all group text-center"
+                          className="flex flex-col items-center justify-center gap-1 px-1.5 py-1.5 bg-white border border-white/20 hover:border-[#4da3ff] rounded-xl cursor-pointer transition-all shadow-sm group text-center"
                         >
                           {brand.logo ? (
-                            <div className="h-8 w-11 flex items-center justify-center p-0.5 bg-white rounded-lg">
+                            <div className="h-7 w-10 flex items-center justify-center">
                               <img
-                                src={getCdnImageUrl(brand.logo, IMAGE_PRESETS.thumb)}
+                                src={brand.logo}
                                 alt={brand.makeDisplay}
                                 loading="lazy"
                                 decoding="async"
-                                className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                                className="max-h-full max-w-full object-contain"
                               />
                             </div>
                           ) : (
-                            <div className="h-8 w-11 flex items-center justify-center bg-neutral-900 rounded-lg text-gray-400">
-                              <Car className="w-4 h-4" />
+                            <div className="h-7 w-10 flex items-center justify-center text-[#121212]/60">
+                              <Car className="w-3.5 h-3.5" />
                             </div>
                           )}
-                          <span className="text-[10px] font-bold text-gray-300 text-center leading-tight transition-colors truncate w-full">
+                          <span className="text-[10px] font-semibold text-[#121212] text-center leading-tight truncate w-full">
                             {brand.makeDisplay || brand.makeName}
                           </span>
                         </button>
