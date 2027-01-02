@@ -112,7 +112,23 @@ export default function AutoInquiryPopup({ isOpen, onClose, inquiry }) {
   const mainVehicleName = [v.makerName, v.modelName, v.yearOfMfg || v.year]
     .filter(Boolean)
     .join(" ");
-  const mainFuel = v.fuelType ? ` • ${v.fuelType}` : "";
+  const formatFuelType = (fuel) => {
+    if (!fuel) return "";
+    return fuel
+      .toString()
+      .replace(/_PLUS_/gi, " + ")
+      .replace(/_/g, " ")
+      .split(" ")
+      .map((word) => {
+        const upper = word.toUpperCase();
+        if (upper === "CNG" || upper === "LPG" || upper === "EV") return upper;
+        if (word === "+") return "+";
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      })
+      .join(" ");
+  };
+
+  const mainFuel = v.fuelType ? ` • ${formatFuelType(v.fuelType)}` : "";
 
   // 5-tile KPIs derived client-side from autoInquiries
   const totalCount = autoInquiries.length;

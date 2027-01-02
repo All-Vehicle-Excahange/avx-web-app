@@ -132,13 +132,15 @@ export default function VehicleSpec({
       enabled: !!vehicle?.id && open,
     });
 
-  const { data: priceData } = useQuery({
+  const { data: priceData, isLoading: isPriceLoading } = useQuery({
     ...getInspectionPricForBuyerQuery(vehicle?.id),
     enabled: !!vehicle?.id && open,
   });
 
-  const reportOnlyPrice = priceData?.reportOnlyPrice ?? 1499;
-  const videoCallWithReportPrice = priceData?.videoCallWithReportPrice ?? 1999;
+  const reportOnlyPrice = priceData?.reportOnlyPrice ?? null;
+  const videoCallWithReportPrice = priceData?.videoCallWithReportPrice ?? null;
+  const formatInspectionPrice = (price) =>
+    isPriceLoading ? "₹..." : price != null ? `₹${Number(price).toLocaleString("en-IN")}` : "—";
 
   useEffect(() => {
     const initUser = () => {
@@ -752,7 +754,7 @@ export default function VehicleSpec({
                               Complete physical inspection with digital report
                             </p>
                             <p className="text-sm font-medium mt-1">
-                              ₹{reportOnlyPrice.toLocaleString("en-IN")}{" "}
+                              {formatInspectionPrice(reportOnlyPrice)}{" "}
                               <span className="text-xs text-third font-normal">
                                 (Include GST)
                               </span>
@@ -790,7 +792,7 @@ export default function VehicleSpec({
                             </p>
                             <p className="text-sm font-medium mt-1">
                               ₹
-                              {videoCallWithReportPrice.toLocaleString("en-IN")}{" "}
+                              {formatInspectionPrice(videoCallWithReportPrice).replace("₹", "")}{" "}
                               <span className="text-xs text-third font-normal">
                                 (Include GST)
                               </span>
@@ -1082,14 +1084,14 @@ export default function VehicleSpec({
                             {discountAmount > 0 ? (
                               <>
                                 <span className="text-emerald-400 font-bold">
-                                  ₹{Math.max(0, reportOnlyPrice - discountAmount).toLocaleString("en-IN")}
+                                  {reportOnlyPrice != null ? `₹${Math.max(0, reportOnlyPrice - discountAmount).toLocaleString("en-IN")}` : formatInspectionPrice(reportOnlyPrice)}
                                 </span>{" "}
                                 <span className="text-xs text-third line-through">
-                                  ₹{reportOnlyPrice.toLocaleString("en-IN")}
+                                  {formatInspectionPrice(reportOnlyPrice)}
                                 </span>{" "}
                               </>
                             ) : (
-                              <>₹{reportOnlyPrice.toLocaleString("en-IN")} </>
+                              <>{formatInspectionPrice(reportOnlyPrice)} </>
                             )}
                             <span className="text-xs text-third font-normal">
                               (Include GST)
@@ -1120,14 +1122,14 @@ export default function VehicleSpec({
                             {discountAmount > 0 ? (
                               <>
                                 <span className="text-emerald-400 font-bold">
-                                  ₹{Math.max(0, videoCallWithReportPrice - discountAmount).toLocaleString("en-IN")}
+                                  {videoCallWithReportPrice != null ? `₹${Math.max(0, videoCallWithReportPrice - discountAmount).toLocaleString("en-IN")}` : formatInspectionPrice(videoCallWithReportPrice)}
                                 </span>{" "}
                                 <span className="text-xs text-third line-through">
-                                  ₹{videoCallWithReportPrice.toLocaleString("en-IN")}
+                                  {formatInspectionPrice(videoCallWithReportPrice)}
                                 </span>{" "}
                               </>
                             ) : (
-                              <>₹{videoCallWithReportPrice.toLocaleString("en-IN")} </>
+                              <>{formatInspectionPrice(videoCallWithReportPrice)} </>
                             )}
                             <span className="text-xs text-third font-normal">
                               (Include GST)
@@ -1317,8 +1319,8 @@ export default function VehicleSpec({
               {step === 2 && (() => {
                 const baseInspectionAmount =
                   inspectionType === "video"
-                    ? videoCallWithReportPrice
-                    : reportOnlyPrice;
+                    ? (videoCallWithReportPrice ?? 0)
+                    : (reportOnlyPrice ?? 0);
                 const selectedTotalPrice = Math.max(
                   0,
                   baseInspectionAmount - discountAmount
