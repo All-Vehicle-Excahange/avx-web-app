@@ -29,7 +29,7 @@ export default function ConsultantGridSection({
 
         <div className="flex flex-col items-start gap-2">
           <p className="mb-2 inline-block text-sm tracking-[0.4em] uppercase text-third font-semibold relative">
-            Premium
+            {title?.toLowerCase().includes("premium") ? "Premium" : "Consultants"}
             <span className="absolute left-0 -bottom-2 h-0.5 w-16 bg-linear-to-r from-neutral-100 to-transparent" />
           </p>
 
